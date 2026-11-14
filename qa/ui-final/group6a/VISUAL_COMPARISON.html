@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyLens Group 6A — Visual Comparison & Acceptance Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+        h1 { color: #38bdf8; margin-bottom: 8px; }
+        .subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+        .summary-card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 32px; border: 1px solid #334155; }
+        .badge-pass { background: #166534; color: #4ade80; padding: 4px 10px; border-radius: 9999px; font-weight: bold; font-size: 12px; display: inline-block; }
+        .section-title { font-size: 20px; font-weight: bold; color: #f1f5f9; margin-top: 32px; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+        .card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #334155; }
+        .card-body { padding: 14px; }
+        .card-title { font-weight: bold; font-size: 15px; color: #e2e8f0; }
+        .card-desc { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <h1>MoneyLens Group 6A — Finance & Savings UI Visual Report</h1>
+    <div class="subtitle">Nghiệm thu Giao diện và Chức năng Finance (Tùy chọn, Ngân sách, Ví, Danh mục) & Savings (Mục tiêu tiết kiệm)</div>
+
+    <div class="summary-card">
+        <h2>Trạng thái Tổng quan Group 6A</h2>
+        <p><span class="badge-pass">PASS 100%</span> — Tất cả 5/5 UI E2E test case Group 6A và 24/24 regression test cases đều vượt qua thành công trên emulator-5556.</p>
+        <ul>
+            <li><strong>Financial Options (SCR-23):</strong> Đơn vị & thời gian, Mặc định giao dịch, Quản lý tài chính</li>
+            <li><strong>Budget Overview & Editor (SCR-24, SCR-25):</strong> Chuyển tháng, Ngân sách tổng, Ngân sách danh mục</li>
+            <li><strong>Wallets & Transfer (SCR-26, SCR-27, SCR-28):</strong> Quản lý ví Tiền mặt/Ngân hàng, Chuyển tiền giữa các ví</li>
+            <li><strong>Categories Overview & Editor (SCR-29, SCR-30):</strong> Lọc Thu/Chi, Tìm kiếm realtime, Danh mục tùy chỉnh</li>
+            <li><strong>Savings Goals Lifecycle (SCR-35, SCR-36, SCR-37, SCR-38):</strong> Lập mục tiêu, Theo dõi tiến độ, Nạp tiền đóng góp, Hoàn thành 100%</li>
+        </ul>
+    </div>
+
+    <div class="section-title">1. Financial Options (SCR-23)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6a/financial-options-light.png" alt="Financial Options Light">
+            <div class="card-body">
+                <div class="card-title">Tùy chọn tài chính — Light Mode</div>
+                <div class="card-desc">Thiết lập đơn vị tiền tệ, mốc thời gian và mặc định ví/danh mục</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/financial-options-dark.png" alt="Financial Options Dark">
+            <div class="card-body">
+                <div class="card-title">Tùy chọn tài chính — Dark Mode</div>
+                <div class="card-desc">Giao diện tối tương thích toàn bộ hệ thống</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/financial-options-large.png" alt="Financial Options 150%">
+            <div class="card-body">
+                <div class="card-title">Tùy chọn tài chính — Font Scale 150%</div>
+                <div class="card-desc">Tự động đáp ứng kích thước chữ lớn không vỡ khung</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">2. Budget Overview & Editor (SCR-24, SCR-25)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6a/budget-overview-empty.png" alt="Budget Empty">
+            <div class="card-body">
+                <div class="card-title">Ngân sách — Trạng thái trống</div>
+                <div class="card-desc">Chưa có hạn mức ngân sách tháng</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/budget-editor-sheet.png" alt="Budget Editor Sheet">
+            <div class="card-body">
+                <div class="card-title">Thiết lập ngân sách — ModalBottomSheet</div>
+                <div class="card-desc">Form nhập hạn mức mục tiêu và ghi chú</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/budget-overview-saved.png" alt="Budget Saved">
+            <div class="card-body">
+                <div class="card-title">Ngân sách — Đã thiết lập</div>
+                <div class="card-desc">Thanh tiến độ chi tiêu thực tế so với hạn mức</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">3. Wallets Overview & Transfer (SCR-26, SCR-27, SCR-28)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6a/wallets-overview-light.png" alt="Wallets Overview Light">
+            <div class="card-body">
+                <div class="card-title">Quản lý ví — Danh sách ví</div>
+                <div class="card-desc">Tổng số dư và danh sách ví khả dụng</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/wallet-editor-sheet.png" alt="Wallet Editor Sheet">
+            <div class="card-body">
+                <div class="card-title">Thêm / Sửa ví — ModalBottomSheet</div>
+                <div class="card-desc">Nhập tên ví, loại ví (Tiền mặt/Ngân hàng/Ví điện tử) và số dư ban đầu</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/wallet-transfer-sheet.png" alt="Wallet Transfer Sheet">
+            <div class="card-body">
+                <div class="card-title">Chuyển tiền giữa ví — Form</div>
+                <div class="card-desc">Chuyển tiền từ ví nguồn sang ví nhận mà không tăng thu/chi chung</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/wallets-after-transfer.png" alt="Wallets After Transfer">
+            <div class="card-body">
+                <div class="card-title">Quản lý ví — Sau khi chuyển tiền</div>
+                <div class="card-desc">Cập nhật số dư từng ví và lưu vết chuyển ví gần đây</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">4. Categories Overview & Editor (SCR-29, SCR-30)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6a/categories-overview-light.png" alt="Categories Light">
+            <div class="card-body">
+                <div class="card-title">Quản lý danh mục — Chi tiêu / Thu nhập</div>
+                <div class="card-desc">Phân loại danh mục, tìm kiếm và trạng thái mặc định</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/category-editor-sheet.png" alt="Category Editor Sheet">
+            <div class="card-body">
+                <div class="card-title">Thêm / Sửa danh mục — ModalBottomSheet</div>
+                <div class="card-desc">Tùy chọn biểu tượng, màu sắc và thiết lập danh mục mặc định</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">5. Savings Goals Lifecycle (SCR-35, SCR-36, SCR-37, SCR-38)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6a/savings-list-empty.png" alt="Savings List Empty">
+            <div class="card-body">
+                <div class="card-title">Mục tiêu tiết kiệm — Trạng thái chưa có mục tiêu</div>
+                <div class="card-desc">Giao diện hướng dẫn tạo mục tiêu mới</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/savings-create-form.png" alt="Savings Form">
+            <div class="card-body">
+                <div class="card-title">Tạo mục tiêu tiết kiệm — Form</div>
+                <div class="card-desc">Điền tên mục tiêu, số tiền mục tiêu, số tiền có sẵn và hạn hoàn thành</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/savings-list-with-goal.png" alt="Savings List With Goal">
+            <div class="card-body">
+                <div class="card-title">Mục tiêu tiết kiệm — Danh sách</div>
+                <div class="card-desc">Hiển thị thẻ mục tiêu, tiến độ phần trăm và số tiền còn thiếu</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/savings-detail-light.png" alt="Savings Detail Light">
+            <div class="card-body">
+                <div class="card-title">Chi tiết mục tiêu — Đang tiết kiệm</div>
+                <div class="card-desc">Chi tiết tiến độ và nút nạp tiền đóng góp</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/savings-deposit-form.png" alt="Savings Deposit Form">
+            <div class="card-body">
+                <div class="card-title">Nạp tiền tiết kiệm — Form</div>
+                <div class="card-desc">Nhập số tiền đóng góp, ngày tháng và ghi chú nguồn tiền</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6a/savings-detail-completed.png" alt="Savings Detail Completed">
+            <div class="card-body">
+                <div class="card-title">Chi tiết mục tiêu — Hoàn thành 100%</div>
+                <div class="card-desc">Trạng thái "Hoàn thành 🎉" khi tích lũy đủ 100% mục tiêu</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

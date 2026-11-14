@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="272" height="272" viewBox="0 0 272 272" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="03-mascot-background">
+<path id="Vector" opacity="0.9" d="M136 272C211.111 272 272 211.111 272 136C272 60.8893 211.111 0 136 0C60.8893 0 0 60.8893 0 136C0 211.111 60.8893 272 136 272Z" fill="url(#paint0_radial_0_25)"/>
+<path id="Vector_2" opacity="0.23" d="M136 246C196.751 246 246 196.751 246 136C246 75.2487 196.751 26 136 26C75.2487 26 26 75.2487 26 136C26 196.751 75.2487 246 136 246Z" fill="#FFFDFE"/>
+<path id="Vector_3" opacity="0.27" d="M132 272C194.408 272 245 266.18 245 259C245 251.82 194.408 246 132 246C69.5918 246 19 251.82 19 259C19 266.18 69.5918 272 132 272Z" fill="#B7ABD7"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_25" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(136 108.8) scale(176.8)">
+<stop stop-color="#FCF9FF"/>
+<stop offset="1" stop-color="#E5D9FA"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,510 @@
+{
+  "a8860.png": {
+    "url": "https://www.figma.com/api/mcp/asset/722ff10e-a87d-4f79-a4f0-dec1095ca53e/a8860.png",
+    "frame": "4:81",
+    "variable": "imgImage3"
+  },
+  "ca765.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e402fc89-e6f4-4261-95dd-d37cf80260bc/ca765.svg",
+    "frame": "26:232",
+    "variable": "imgPastelDecorativeCircle"
+  },
+  "5d6c8.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e402fc89-e6f4-4261-95dd-d37cf80260bc/5d6c8.svg",
+    "frame": "26:232",
+    "variable": "imgPastelDecorativeCircle1"
+  },
+  "b4770.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e402fc89-e6f4-4261-95dd-d37cf80260bc/b4770.svg",
+    "frame": "26:232",
+    "variable": "imgPastelDecorativeCircle2"
+  },
+  "96b1e.png": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/96b1e.png",
+    "frame": "86:460",
+    "variable": "imgMascotCatCamera"
+  },
+  "829f4.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/829f4.svg",
+    "frame": "49:51",
+    "variable": "img10QuenMatKhau1"
+  },
+  "1d78a.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/1d78a.svg",
+    "frame": "49:51",
+    "variable": "imgVector"
+  },
+  "2ef6c.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/2ef6c.svg",
+    "frame": "49:51",
+    "variable": "imgVector1"
+  },
+  "0da40.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/0da40.svg",
+    "frame": "49:51",
+    "variable": "imgVector2"
+  },
+  "13734.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/13734.svg",
+    "frame": "49:51",
+    "variable": "imgVector3"
+  },
+  "65831.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/65831.svg",
+    "frame": "49:51",
+    "variable": "imgVector4"
+  },
+  "ebdcd.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/ebdcd.svg",
+    "frame": "49:51",
+    "variable": "imgVector5"
+  },
+  "bc24b.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/bc24b.svg",
+    "frame": "86:460",
+    "variable": "imgVector6"
+  },
+  "32502.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/32502.svg",
+    "frame": "86:460",
+    "variable": "imgVector7"
+  },
+  "88d38.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/88d38.svg",
+    "frame": "86:460",
+    "variable": "imgVector8"
+  },
+  "1fae5.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/1fae5.svg",
+    "frame": "86:460",
+    "variable": "imgVector9"
+  },
+  "defba.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/defba.svg",
+    "frame": "86:460",
+    "variable": "imgEditableReceipt"
+  },
+  "a9fa8.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/a9fa8.svg",
+    "frame": "86:460",
+    "variable": "imgScanFrame"
+  },
+  "f6e00.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/f6e00.svg",
+    "frame": "86:460",
+    "variable": "imgVector10"
+  },
+  "8ac39.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/8ac39.svg",
+    "frame": "86:460",
+    "variable": "imgVector11"
+  },
+  "0eea1.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/0eea1.svg",
+    "frame": "86:460",
+    "variable": "imgVector12"
+  },
+  "50a61.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/50a61.svg",
+    "frame": "86:460",
+    "variable": "imgVector13"
+  },
+  "5235a.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/5235a.svg",
+    "frame": "86:460",
+    "variable": "imgVector14"
+  },
+  "13e79.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/13e79.svg",
+    "frame": "86:460",
+    "variable": "imgVector15"
+  },
+  "aa1e9.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/aa1e9.svg",
+    "frame": "48:565",
+    "variable": "imgVector11"
+  },
+  "e7593.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/e7593.svg",
+    "frame": "48:565",
+    "variable": "imgVector12"
+  },
+  "4e9df.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/4e9df.svg",
+    "frame": "86:460",
+    "variable": "imgVector18"
+  },
+  "f554b.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/f554b.svg",
+    "frame": "48:565",
+    "variable": "imgVector14"
+  },
+  "e3d5e.png": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/e3d5e.png",
+    "frame": "48:565",
+    "variable": "imgImage1"
+  },
+  "f13fb.png": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/f13fb.png",
+    "frame": "48:565",
+    "variable": "imgImage5"
+  },
+  "a4ea5.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/a4ea5.svg",
+    "frame": "48:565",
+    "variable": "imgVector6"
+  },
+  "a8b91.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/a8b91.svg",
+    "frame": "48:565",
+    "variable": "imgVector7"
+  },
+  "ceb0d.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/ceb0d.svg",
+    "frame": "48:565",
+    "variable": "imgVector8"
+  },
+  "0b85f.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/0b85f.svg",
+    "frame": "48:565",
+    "variable": "imgVector9"
+  },
+  "c6ad9.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/c6ad9.svg",
+    "frame": "48:565",
+    "variable": "imgVector10"
+  },
+  "7c5da.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8af5f89b-8083-42d2-bc0f-05b746f035ce/7c5da.svg",
+    "frame": "48:565",
+    "variable": "imgVector13"
+  },
+  "66c51.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/66c51.svg",
+    "frame": "49:51",
+    "variable": "imgVector6"
+  },
+  "2e1aa.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/bc73a6d0-3a30-4fc2-88c2-728cb3d80c83/2e1aa.svg",
+    "frame": "49:15",
+    "variable": "imgVector7"
+  },
+  "e1467.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/e1467.svg",
+    "frame": "49:51",
+    "variable": "imgVector11"
+  },
+  "b7bda.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/b7bda.svg",
+    "frame": "49:51",
+    "variable": "imgVector12"
+  },
+  "a2700.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/bc73a6d0-3a30-4fc2-88c2-728cb3d80c83/a2700.svg",
+    "frame": "49:15",
+    "variable": "imgVector10"
+  },
+  "3eef6.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/3eef6.svg",
+    "frame": "49:51",
+    "variable": "imgVector7"
+  },
+  "f9957.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/f9957.svg",
+    "frame": "49:51",
+    "variable": "imgVector8"
+  },
+  "97b11.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/97b11.svg",
+    "frame": "49:51",
+    "variable": "imgVector9"
+  },
+  "4fb58.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/4fb58.svg",
+    "frame": "49:51",
+    "variable": "imgVector10"
+  },
+  "0d69f.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/0d69f.svg",
+    "frame": "49:51",
+    "variable": "imgVector13"
+  },
+  "1fd69.png": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/1fd69.png",
+    "frame": "54:160",
+    "variable": "imgMascotCatPng"
+  },
+  "aa481.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/aa481.svg",
+    "frame": "54:160",
+    "variable": "img00BackgroundGradient"
+  },
+  "acc15.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/acc15.svg",
+    "frame": "54:160",
+    "variable": "imgVector"
+  },
+  "106bc.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/106bc.svg",
+    "frame": "54:160",
+    "variable": "imgVector1"
+  },
+  "dacf1.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/dacf1.svg",
+    "frame": "54:160",
+    "variable": "imgVector2"
+  },
+  "aff8e.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/aff8e.svg",
+    "frame": "54:160",
+    "variable": "imgVector3"
+  },
+  "a2058.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/a2058.svg",
+    "frame": "57:254",
+    "variable": "imgVector4"
+  },
+  "be305.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/be305.svg",
+    "frame": "54:160",
+    "variable": "imgVector5"
+  },
+  "9ddf8.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/9ddf8.svg",
+    "frame": "54:160",
+    "variable": "imgVector6"
+  },
+  "57ace.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/57ace.svg",
+    "frame": "54:160",
+    "variable": "imgVector7"
+  },
+  "ff2f9.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/ff2f9.svg",
+    "frame": "54:160",
+    "variable": "imgVector8"
+  },
+  "d8d72.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/d8d72.svg",
+    "frame": "54:160",
+    "variable": "imgVector9"
+  },
+  "783d9.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/783d9.svg",
+    "frame": "54:160",
+    "variable": "imgVector10"
+  },
+  "da00c.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/da00c.svg",
+    "frame": "54:160",
+    "variable": "imgVector11"
+  },
+  "a25d8.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/a25d8.svg",
+    "frame": "54:160",
+    "variable": "imgVector12"
+  },
+  "09914.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/09914.svg",
+    "frame": "54:160",
+    "variable": "img05PrivacyNote"
+  },
+  "71f95.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/71f95.svg",
+    "frame": "54:160",
+    "variable": "imgVector13"
+  },
+  "c0f3c.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/c0f3c.svg",
+    "frame": "54:160",
+    "variable": "imgVector14"
+  },
+  "45729.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/45729.svg",
+    "frame": "54:160",
+    "variable": "imgVector15"
+  },
+  "c7fcd.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/c7fcd.svg",
+    "frame": "54:160",
+    "variable": "imgVector16"
+  },
+  "2b9e2.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/2b9e2.svg",
+    "frame": "54:160",
+    "variable": "imgVector17"
+  },
+  "82efd.png": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/82efd.png",
+    "frame": "57:254",
+    "variable": "imgRectangle"
+  },
+  "9b98b.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/9b98b.svg",
+    "frame": "55:203",
+    "variable": "img00GradientBackground"
+  },
+  "3611a.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/3611a.svg",
+    "frame": "57:254",
+    "variable": "imgVector"
+  },
+  "2a17e.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/2a17e.svg",
+    "frame": "57:254",
+    "variable": "imgVector1"
+  },
+  "5716f.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/5716f.svg",
+    "frame": "57:254",
+    "variable": "imgVector2"
+  },
+  "9a8cb.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/9a8cb.svg",
+    "frame": "57:254",
+    "variable": "imgVector3"
+  },
+  "8a7a6.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/8a7a6.svg",
+    "frame": "57:254",
+    "variable": "imgVector5"
+  },
+  "38251.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/38251.svg",
+    "frame": "55:203",
+    "variable": "img03MascotBackground"
+  },
+  "c6260.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/c6260.svg",
+    "frame": "55:203",
+    "variable": "img04DecorativeElements"
+  },
+  "70a42.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/70a42.svg",
+    "frame": "55:203",
+    "variable": "img06NotificationBell"
+  },
+  "0dd08.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/0dd08.svg",
+    "frame": "55:203",
+    "variable": "img08NoticeCard"
+  },
+  "c8ef2.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/c8ef2.svg",
+    "frame": "55:203",
+    "variable": "imgVector6"
+  },
+  "3add0.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/3add0.svg",
+    "frame": "55:203",
+    "variable": "imgVector7"
+  },
+  "e6fcb.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/e6fcb.svg",
+    "frame": "55:203",
+    "variable": "imgVector8"
+  },
+  "80d43.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/80d43.svg",
+    "frame": "55:203",
+    "variable": "imgVector9"
+  },
+  "2bdd6.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/fc9046af-b151-46af-b81a-bafebc363afa/2bdd6.svg",
+    "frame": "55:203",
+    "variable": "imgVector10"
+  },
+  "043b9.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/043b9.svg",
+    "frame": "57:254",
+    "variable": "img00BackgroundGradient"
+  },
+  "2532a.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/2532a.svg",
+    "frame": "57:254",
+    "variable": "img03DecorativeHero"
+  },
+  "da418.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/da418.svg",
+    "frame": "57:254",
+    "variable": "img05PrivacyShieldBadge"
+  },
+  "58ea0.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/58ea0.svg",
+    "frame": "57:254",
+    "variable": "img07PrivacyPrinciplesCard"
+  },
+  "289a5.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/289a5.svg",
+    "frame": "57:254",
+    "variable": "imgVector6"
+  },
+  "1fdc2.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/1fdc2.svg",
+    "frame": "57:254",
+    "variable": "imgVector7"
+  },
+  "d1d9a.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/d1d9a.svg",
+    "frame": "57:254",
+    "variable": "imgVector8"
+  },
+  "d808b.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/e9be2393-4d59-489f-ac13-375487d83f21/d808b.svg",
+    "frame": "57:254",
+    "variable": "imgVector9"
+  },
+  "74d47.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/722ff10e-a87d-4f79-a4f0-dec1095ca53e/74d47.svg",
+    "frame": "4:81",
+    "variable": "imgPastelDecorativeCircle"
+  },
+  "ca5f4.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/ca5f4.svg",
+    "frame": "4:37"
+  },
+  "1479b.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/1479b.svg",
+    "frame": "4:37"
+  },
+  "b7907.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/b7907.svg",
+    "frame": "4:37"
+  },
+  "a5485.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/a5485.svg",
+    "frame": "4:37"
+  },
+  "a6c24.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/a6c24.svg",
+    "frame": "4:37"
+  },
+  "65157.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/65157.svg",
+    "frame": "4:37"
+  },
+  "836d7.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/836d7.svg",
+    "frame": "4:37"
+  },
+  "63148.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/63148.svg",
+    "frame": "4:37"
+  },
+  "aed5e.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/aed5e.svg",
+    "frame": "4:37"
+  },
+  "25e6c.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/25e6c.svg",
+    "frame": "4:37"
+  },
+  "010f0.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/010f0.svg",
+    "frame": "4:37"
+  },
+  "b2d5b.svg": {
+    "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/b2d5b.svg",
+    "frame": "4:37"
+  }
+}

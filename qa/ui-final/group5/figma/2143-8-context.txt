@@ -1,0 +1,219 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/7267c3c1-45de-4147-bec6-3da21623fdb6";
+const imgPastelDecorativeCircle = `${assetPathPrefix}/bc669.svg`;
+
+export default function QaCommercialHomeDark() {
+  return (
+    <div className="bg-gradient-to-b from-[var(--bg\/gradient-start,#453762)] overflow-clip relative rounded-[27px] size-full to-[var(--bg\/gradient-end,#191727)] via-[45.192%] via-[var(--bg\/gradient-mid,#2b243f)]" data-node-id="2143:8" data-name="QA / Commercial Home / Dark">
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[25px] text-[12px] text-[color:var(--text\/primary,#f7f3ff)] top-[17px] w-[80px]" data-node-id="2143:9">
+        9:41
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[302px] text-[12px] text-[color:var(--text\/primary,#f7f3ff)] top-[17px] w-[64px] whitespace-pre-wrap" data-node-id="2143:10">{`▂  ▰  ▰`}</p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[25px] text-[17px] text-[color:var(--text\/secondary,#d4cce4)] top-[71px] w-[245px]" data-node-id="2143:11">
+        Xin chào,
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:ExtraBold'] font-extrabold leading-[normal] left-[25px] text-[25px] text-[color:var(--text\/primary,#f7f3ff)] top-[97px] w-[320px]" data-node-id="2143:12">
+        Bạn của MoneyLens! ✨
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[359px] text-[25px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[76px] w-[34px]" data-node-id="2143:13">
+        ♧
+      </p>
+      <a className="absolute bg-[var(--surface\/expense,#493243)] block cursor-pointer h-[151px] left-[21px] overflow-clip rounded-[24px] top-[148px] w-[348px]" data-node-id="2143:14" data-name="Card / Monthly spending">
+        <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium h-[20px] leading-[normal] left-[19px] text-[13px] text-[color:var(--text\/on-hero-secondary,#d4cce4)] text-left top-[16px] w-[235px]" data-node-id="2143:15">
+          Chi tiêu tháng 10, 2026
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:ExtraBold'] font-extrabold h-[39px] leading-[normal] left-[19px] text-[30px] text-[color:var(--text\/on-hero,#f7f3ff)] text-left top-[46px] w-[274px]" data-node-id="2143:16">
+          5.660.000đ
+        </p>
+        <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold h-[21px] leading-[normal] left-[332px] text-[12px] text-[color:var(--text\/secondary,#d4cce4)] text-right top-[17px] w-[93px]" data-node-id="2143:17">
+          71% ngân sách
+        </p>
+        <div className="absolute bg-[var(--color\/alabaster,#eeefe8)] h-[9px] left-[17px] rounded-[8px] top-[99px] w-[314px]" data-node-id="2143:22" data-name="Progress / Track" />
+        <div className="absolute bg-[var(--action\/primary,#e9acbb)] h-[9px] left-[17px] rounded-[8px] top-[99px] w-[223px]" data-node-id="2143:23" data-name="Progress / Filled" />
+        <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium h-[21px] leading-[normal] left-[19px] text-[12px] text-[color:var(--text\/secondary,#d4cce4)] text-left top-[119px] w-[192px]" data-node-id="2143:24">
+          Còn trong ngân sách
+        </p>
+        <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[25px] leading-[normal] left-[330px] text-[15px] text-[color:var(--text\/primary,#f7f3ff)] text-right top-[116px] w-[107px]" data-node-id="2143:25">
+          2.340.000đ
+        </p>
+      </a>
+      <a className="absolute bg-[var(--surface\/apricot-soft,#433629)] block cursor-pointer left-[27px] opacity-50 rounded-[14px] size-[45px] top-[341px]" data-node-id="2143:26" data-name="Icon background / Ăn uống" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[29px] leading-[normal] left-[49.5px] text-[22px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[347px] w-[45px]" data-node-id="2143:27">
+        ♨
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold h-[18px] leading-[normal] left-[50px] text-[11px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[391px] w-[60px]" data-node-id="2143:28">
+        Ăn uống
+      </p>
+      <a className="absolute bg-[var(--surface\/blue-soft,#25394c)] block cursor-pointer left-[94px] opacity-50 rounded-[14px] size-[45px] top-[341px]" data-node-id="2143:29" data-name="Icon background / Di chuyển" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[29px] leading-[normal] left-[116.5px] text-[22px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[347px] w-[45px]" data-node-id="2143:30">
+        ▰
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold h-[18px] leading-[normal] left-[117px] text-[11px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[391px] w-[60px]" data-node-id="2143:31">
+        Di chuyển
+      </p>
+      <a className="absolute bg-[var(--surface\/rose-soft,#422c3d)] block cursor-pointer left-[168px] opacity-50 rounded-[14px] size-[45px] top-[341px]" data-node-id="2143:32" data-name="Icon background / Mua sắm" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[29px] leading-[normal] left-[190.5px] text-[22px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[347px] w-[45px]" data-node-id="2143:33">
+        ▣
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold h-[18px] leading-[normal] left-[191px] text-[11px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[391px] w-[60px]" data-node-id="2143:34">
+        Mua sắm
+      </p>
+      <a className="absolute bg-[var(--surface\/lavender-soft,#342c4a)] block cursor-pointer left-[244px] opacity-50 rounded-[14px] size-[45px] top-[341px]" data-node-id="2143:35" data-name="Icon background / Giải trí" />
+      <a className="absolute bg-[var(--surface\/mint-soft,#243b35)] block cursor-pointer left-[308px] opacity-50 rounded-[14px] size-[45px] top-[341px]" data-node-id="2143:36" data-name="Icon background / Giải trí" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[29px] leading-[normal] left-[266.5px] text-[22px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[347px] w-[45px]" data-node-id="2143:37">
+        ✦
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[29px] leading-[normal] left-[330.5px] text-[24px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[347px] w-[45px]" data-node-id="2143:38">
+        +
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold h-[18px] leading-[normal] left-[267px] text-[11px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[391px] w-[60px]" data-node-id="2143:39">
+        Giải trí
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold h-[18px] leading-[normal] left-[331px] text-[11px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[391px] w-[60px]" data-node-id="2143:40">
+        Thêm
+      </p>
+      <div className="absolute bg-[var(--surface\/card,#302b43)] h-[153px] left-[21px] overflow-clip rounded-[22px] top-[423px] w-[348px]" data-node-id="2143:41" data-name="Card / Budget">
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[25px] leading-[normal] left-[16px] text-[17px] text-[color:var(--text\/primary,#f7f3ff)] top-[11px] w-[238px]" data-node-id="2143:42">
+          Lịch chi tiêu tuần
+        </p>
+        <a className="-translate-x-full -translate-y-1/2 [word-break:break-word] absolute cursor-pointer flex flex-col font-['Manrope:SemiBold'] font-semibold h-[21px] justify-center leading-[0] left-[334px] text-[#bb7398] text-[11px] text-right top-[25.5px] w-[83px]" data-node-id="2143:43">
+          <p className="leading-[normal]">Xem tháng ›</p>
+        </a>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[36.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:44">
+          <p className="leading-[normal]">T2</p>
+        </div>
+        <a className="absolute bg-[#e1efdf] block cursor-pointer h-[44px] left-[18px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:45" data-name="Home / Ngày 12" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[37px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:46">
+          <p className="leading-[normal]">12</p>
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[82.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:47">
+          <p className="leading-[normal]">T3</p>
+        </div>
+        <a className="absolute bg-[#fde7d6] block cursor-pointer h-[44px] left-[64px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:48" data-name="Home / Ngày 13" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[83px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:49">
+          <p className="leading-[normal]">13</p>
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[128.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:50">
+          <p className="leading-[normal]">T4</p>
+        </div>
+        <a className="absolute bg-[#f5d3dc] block cursor-pointer h-[44px] left-[110px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:51" data-name="Home / Ngày 14" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[129px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:52">
+          <p className="leading-[normal]">14</p>
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[174.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:53">
+          <p className="leading-[normal]">T5</p>
+        </div>
+        <a className="absolute bg-[#e1efdf] block cursor-pointer h-[44px] left-[156px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:54" data-name="Home / Ngày 15" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[175px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:55">
+          <p className="leading-[normal]">15</p>
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[220.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:56">
+          <p className="leading-[normal]">T6</p>
+        </div>
+        <a className="absolute bg-[#fde7d6] block cursor-pointer h-[44px] left-[202px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:57" data-name="Home / Ngày 16" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[221px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:58">
+          <p className="leading-[normal]">16</p>
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[266.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:59">
+          <p className="leading-[normal]">T7</p>
+        </div>
+        <a className="absolute bg-[#fde7d6] block cursor-pointer h-[44px] left-[248px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:60" data-name="Home / Ngày 17" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[267px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:61">
+          <p className="leading-[normal]">17</p>
+        </div>
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[312.5px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[54px] w-[41px]" data-node-id="2143:62">
+          <p className="leading-[normal]">CN</p>
+        </div>
+        <a className="absolute bg-[#e1efdf] block cursor-pointer h-[44px] left-[294px] rounded-[11px] top-[66px] w-[38px]" data-node-id="2143:63" data-name="Home / Ngày 18" />
+        <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Bold'] font-bold h-[34px] justify-center leading-[0] left-[313px] text-[13px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[87px] w-[38px]" data-node-id="2143:64">
+          <p className="leading-[normal]">18</p>
+        </div>
+        <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Manrope:Medium'] font-medium h-[18px] justify-center leading-[0] left-[16px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] top-[131px] w-[316px]" data-node-id="2143:65">
+          <p className="leading-[normal] whitespace-pre-wrap">{`Xanh: chi ít   Vàng: trung bình   Hồng: chi nhiều`}</p>
+        </div>
+      </div>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[25px] text-[19px] text-[color:var(--text\/primary,#f7f3ff)] top-[586px] w-[230px]" data-node-id="2143:66">
+        Giao dịch gần đây
+      </p>
+      <a className="-translate-x-full [word-break:break-word] absolute block cursor-pointer font-['Manrope:SemiBold'] font-semibold leading-[0] left-[368px] text-[12px] text-[color:var(--color\/pinkdark,#c56c88)] text-right top-[590px] w-[92px]" data-node-id="2143:67">
+        <p className="leading-[normal]">Xem tất cả</p>
+      </a>
+      <div className="absolute bg-[var(--surface\/card,#302b43)] h-[63px] left-[21px] rounded-[17px] top-[616px] w-[348px]" data-node-id="2143:68" data-name="Transaction row / Highlands Coffee" />
+      <div className="absolute bg-[var(--color\/peach,#fcebbf)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[627px]" data-node-id="2143:69" data-name="Icon background / Highlands Coffee" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[636px] w-[45px]" data-node-id="2143:70">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#f7f3ff)] top-[628px] w-[190px]" data-node-id="2143:71">
+        Highlands Coffee
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#d4cce4)] top-[650px] w-[191px]" data-node-id="2143:72">
+        Hôm nay · Ăn uống
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--text\/primary,#f7f3ff)] text-right top-[637px] w-[78px]" data-node-id="2143:73">
+        -85.000đ
+      </p>
+      <div className="absolute bg-[var(--surface\/card,#302b43)] h-[63px] left-[21px] rounded-[17px] top-[686px] w-[348px]" data-node-id="2143:74" data-name="Transaction row / Grab" />
+      <div className="absolute bg-[var(--color\/blue,#c9dceb)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[697px]" data-node-id="2143:75" data-name="Icon background / Grab" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/primary,#f7f3ff)] text-center top-[706px] w-[45px]" data-node-id="2143:76">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#f7f3ff)] top-[698px] w-[190px]" data-node-id="2143:77">
+        Grab
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#d4cce4)] top-[720px] w-[191px]" data-node-id="2143:78">
+        Hôm qua · Di chuyển
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--text\/primary,#f7f3ff)] text-right top-[707px] w-[78px]" data-node-id="2143:79">
+        -70.000đ
+      </p>
+      <div className="absolute bg-[var(--navigation\/background,#211d32)] h-[79px] left-0 top-[765px] w-[390px]" data-node-id="2143:80" data-name="Bottom Navigation" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[47.5px] text-[21px] text-[color:var(--color\/pinkdark,#c56c88)] text-center top-[782px] w-[43px]" data-node-id="2143:81">
+        ⌂
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[45px] text-[10px] text-[color:var(--color\/pinkdark,#c56c88)] text-center top-[818px] w-[76px]" data-node-id="2143:82">
+        Home
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[125.5px] text-[21px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[782px] w-[43px]" data-node-id="2143:83">
+        ▤
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[123px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[818px] w-[76px]" data-node-id="2143:84">
+        <p className="leading-[normal]">Giao dịch</p>
+      </a>
+      <div className="absolute left-[180px] size-[47px] top-[777px]" data-node-id="2143:85" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle} />
+      </div>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[203.5px] text-[23px] text-[color:var(--text\/on-primary,#292936)] text-center top-[787px] w-[45px]" data-node-id="2143:86">
+        ◎
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[201px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[818px] w-[76px]" data-node-id="2143:87">
+        <p className="leading-[normal]">Camera</p>
+      </a>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[281.5px] text-[21px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[782px] w-[43px]" data-node-id="2143:88">
+        ▥
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[279px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[818px] w-[76px]" data-node-id="2143:89">
+        <p className="leading-[normal]">Thống kê</p>
+      </a>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[359.5px] text-[21px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[782px] w-[43px]" data-node-id="2143:90">
+        ●
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[357px] text-[10px] text-[color:var(--text\/secondary,#d4cce4)] text-center top-[818px] w-[76px]" data-node-id="2143:91">
+        <p className="leading-[normal]">Tài khoản</p>
+      </a>
+      <a className="-translate-y-1/2 [word-break:break-word] absolute cursor-pointer flex flex-col font-['Manrope:Bold'] font-bold h-[24px] justify-center leading-[0] left-[25px] text-[17px] text-[color:var(--text\/primary,#f7f3ff)] top-[319px] w-[200px]" data-node-id="2143:92">
+        <p className="leading-[normal]">Thêm nhanh</p>
+      </a>
+      <a className="-translate-x-full -translate-y-1/2 [word-break:break-word] absolute cursor-pointer flex flex-col font-['Manrope:SemiBold'] font-semibold h-[20px] justify-center leading-[0] left-[365px] text-[#b8759a] text-[12px] text-right top-[319px] w-[82px]" data-node-id="2143:93">
+        <p className="leading-[normal]">Tùy chỉnh</p>
+      </a>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

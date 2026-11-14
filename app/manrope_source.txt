@@ -1,0 +1,1 @@
+Manrope variable font: https://github.com/google/fonts/tree/main/ofl/manrope (SIL Open Font License). Downloaded for MoneyLens typography.

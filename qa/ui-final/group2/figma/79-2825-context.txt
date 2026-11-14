@@ -1,0 +1,497 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/da4f2a3e-739a-45cb-8972-cd56304dfa8a";
+const imgMoneyLensCatEmbeddedAsset = `${assetPathPrefix}/96b1e.png`;
+const img01GradientBackground = `${assetPathPrefix}/4af1e.svg`;
+const imgVector = `${assetPathPrefix}/b4380.svg`;
+const imgVector1 = `${assetPathPrefix}/53117.svg`;
+const imgVector2 = `${assetPathPrefix}/57436.svg`;
+const imgVector3 = `${assetPathPrefix}/a7c59.svg`;
+const imgVector4 = `${assetPathPrefix}/4673b.svg`;
+const imgVector5 = `${assetPathPrefix}/613d0.svg`;
+const imgVector6 = `${assetPathPrefix}/78bfd.svg`;
+const imgVectorIconBack = `${assetPathPrefix}/0e99b.svg`;
+const imgVector7 = `${assetPathPrefix}/6dc22.svg`;
+const imgVector8 = `${assetPathPrefix}/384e7.svg`;
+const imgVector9 = `${assetPathPrefix}/591f8.svg`;
+const imgVector10 = `${assetPathPrefix}/a73d9.svg`;
+const imgVector11 = `${assetPathPrefix}/5359f.svg`;
+const imgVector12 = `${assetPathPrefix}/81195.svg`;
+const imgVector13 = `${assetPathPrefix}/62352.svg`;
+const imgVector14 = `${assetPathPrefix}/9b5cb.svg`;
+const imgVectorIconSparkle = `${assetPathPrefix}/68007.svg`;
+const imgVector15 = `${assetPathPrefix}/60ea8.svg`;
+const imgVector16 = `${assetPathPrefix}/be631.svg`;
+const imgVector17 = `${assetPathPrefix}/061dc.svg`;
+const imgVector18 = `${assetPathPrefix}/366be.svg`;
+const imgVector19 = `${assetPathPrefix}/9bf5b.svg`;
+const imgVector20 = `${assetPathPrefix}/64647.svg`;
+const imgVector21 = `${assetPathPrefix}/eed46.svg`;
+const imgVector22 = `${assetPathPrefix}/086d9.svg`;
+const imgVectorIconChevron = `${assetPathPrefix}/bdc46.svg`;
+const imgVector23 = `${assetPathPrefix}/d4b51.svg`;
+const imgVector24 = `${assetPathPrefix}/ad2c0.svg`;
+const imgVector25 = `${assetPathPrefix}/2f24d.svg`;
+const imgVectorIconPencil = `${assetPathPrefix}/789d3.svg`;
+const imgVector26 = `${assetPathPrefix}/db5c0.svg`;
+const imgVector27 = `${assetPathPrefix}/d5822.svg`;
+const imgVectorIconReceipt = `${assetPathPrefix}/ef4e5.svg`;
+const imgVectorIconPencil1 = `${assetPathPrefix}/0f2d9.svg`;
+const imgVector28 = `${assetPathPrefix}/9dfd0.svg`;
+const imgVector29 = `${assetPathPrefix}/cfa98.svg`;
+const imgVectorIconFood = `${assetPathPrefix}/f3fc9.svg`;
+const imgVectorIconChevron1 = `${assetPathPrefix}/6b3a5.svg`;
+const imgVector30 = `${assetPathPrefix}/451bf.svg`;
+const imgVector31 = `${assetPathPrefix}/1bd99.svg`;
+const imgVectorIconWallet = `${assetPathPrefix}/1c1e1.svg`;
+const imgVector32 = `${assetPathPrefix}/283e0.svg`;
+const imgVector33 = `${assetPathPrefix}/6898d.svg`;
+const imgVectorIconCalendar = `${assetPathPrefix}/ba50b.svg`;
+const imgVector34 = `${assetPathPrefix}/ac134.svg`;
+const imgVector35 = `${assetPathPrefix}/d4d95.svg`;
+const imgVectorIconWallet1 = `${assetPathPrefix}/2d531.svg`;
+const imgVector36 = `${assetPathPrefix}/79520.svg`;
+const imgVector37 = `${assetPathPrefix}/64ed4.svg`;
+const imgVectorIconNote = `${assetPathPrefix}/b912a.svg`;
+const imgVectorIconPencil2 = `${assetPathPrefix}/3acd0.svg`;
+const imgVectorIconShield = `${assetPathPrefix}/05943.svg`;
+const imgVector38 = `${assetPathPrefix}/4217b.svg`;
+const imgVectorIconCheck = `${assetPathPrefix}/8458a.svg`;
+const imgMoneyLens21ALuuGiaoDichThanhCongDialogFigma1 = `${assetPathPrefix}/0dd5a.svg`;
+const imgVector39 = `${assetPathPrefix}/3698a.svg`;
+const imgVector40 = `${assetPathPrefix}/75c8b.svg`;
+const imgVector41 = `${assetPathPrefix}/925e5.svg`;
+const imgVector42 = `${assetPathPrefix}/fa9be.svg`;
+const imgIconSparkle = `${assetPathPrefix}/937f0.svg`;
+const imgIconSparkle1 = `${assetPathPrefix}/c097e.svg`;
+const imgVector43 = `${assetPathPrefix}/1cbce.svg`;
+const imgIconCheck = `${assetPathPrefix}/6089e.svg`;
+const imgVector44 = `${assetPathPrefix}/bf889.svg`;
+const imgIconReceipt = `${assetPathPrefix}/c740d.svg`;
+const imgVector45 = `${assetPathPrefix}/723c6.svg`;
+
+export default function MoneyLens21ALuuGiaoDichThanhCongDialogFigma1() {
+  return (
+    <div className="relative size-full" data-node-id="79:2825" data-name="MoneyLens_21A_LuuGiaoDichThanhCong_Dialog_Figma 1">
+      <div className="absolute inset-[-2.49%_-29.23%_-7.7%_-45.64%]" data-node-id="79:2826" data-name="01-Gradient-Background">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={img01GradientBackground} />
+      </div>
+      <div className="absolute contents inset-[2.01%_1.28%_95.76%_6.15%]" data-node-id="79:2830" data-name="02-Status-Bar">
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[2.11%_86.92%_95.76%_6.15%] leading-[normal] text-[13.2px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2831">
+          9:41
+        </p>
+        <div className="absolute inset-[3.08%_18.21%_96.33%_81.03%]" data-node-id="79:2832" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+        </div>
+        <div className="absolute inset-[2.73%_16.92%_96.33%_82.31%]" data-node-id="79:2833" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
+        </div>
+        <div className="absolute inset-[2.37%_15.64%_96.33%_83.59%]" data-node-id="79:2834" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector2} />
+        </div>
+        <div className="absolute inset-[2.01%_14.36%_96.33%_84.87%]" data-node-id="79:2835" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector3} />
+        </div>
+        <div className="absolute inset-[2.13%_7.44%_96.92%_87.44%]" data-node-id="79:2836" data-name="Vector">
+          <div className="absolute inset-[-10.63%_-4.25%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector4} />
+          </div>
+        </div>
+        <div className="absolute inset-[2.07%_1.28%_96.56%_93.85%]" data-node-id="79:2837" data-name="Vector">
+          <div className="absolute inset-[-7.39%_-4.47%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector5} />
+          </div>
+        </div>
+        <div className="absolute inset-[2.43%_2.15%_96.93%_94.62%]" data-node-id="79:2838" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector6} />
+        </div>
+      </div>
+      <div className="absolute contents inset-[7.13%_34.36%_86.4%_6.15%]" data-node-id="79:2839" data-name="03-Screen-Header">
+        <div className="absolute inset-[7.82%_91.03%_90.28%_6.92%]" data-node-id="79:2840" data-name="vector-icon-back">
+          <div className="absolute inset-[-8.44%_-16.88%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconBack} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[7.13%_34.36%_89.31%_14.87%] leading-[normal] text-[21.8px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2842">
+          Xác nhận giao dịch
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[11.82%_52.82%_86.4%_6.15%] leading-[normal] text-[11.2px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2843">
+          Kiểm tra kết quả AI trước khi lưu
+        </p>
+      </div>
+      <div className="absolute contents inset-[15.68%_5.85%_81.2%_5.72%]" data-node-id="79:2844" data-name="04-Progress-Stepper">
+        <div className="absolute inset-[15.76%_5.9%_83.65%_5.9%]" data-node-id="79:2845" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector7} />
+        </div>
+        <div className="absolute inset-[15.76%_36.41%_83.65%_5.9%]" data-node-id="79:2846" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector8} />
+        </div>
+        <div className="absolute inset-[15.76%_5.9%_83.65%_63.59%]" data-node-id="79:2847" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector9} />
+        </div>
+        <div className="absolute inset-[15.68%_92.64%_83.57%_5.72%]" data-node-id="79:2848" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector10} />
+        </div>
+        <div className="absolute inset-[15.68%_49.95%_83.57%_48.41%]" data-node-id="79:2849" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector11} />
+        </div>
+        <div className="absolute inset-[15.68%_5.85%_83.57%_92.51%]" data-node-id="79:2850" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector12} />
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[17.26%_82.31%_81.2%_6.41%] leading-[normal] text-[9.3px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2851">
+          Chụp ảnh
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[17.26%_45.77%_81.2%_45.77%] leading-[normal] text-[9.3px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="79:2852">
+          Xem lại
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[17.26%_6.41%_81.2%_82.82%] leading-[normal] text-[9.3px] text-[color:var(--text\/secondary,#777890)] text-right whitespace-nowrap" data-node-id="79:2853">
+          Xác nhận
+        </p>
+      </div>
+      <div className="absolute contents inset-[20.02%_5.9%_71.33%_5.9%]" data-node-id="79:2854" data-name="05-AI-Result-Notice">
+        <div className="absolute inset-[20.02%_5.9%_71.33%_5.9%]" data-node-id="79:2855" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector13} />
+        </div>
+        <div className="absolute inset-[21.45%_79.74%_73.58%_9.49%]" data-node-id="79:2856" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector14} />
+        </div>
+        <div className="absolute inset-[22.55%_82.14%_74.68%_11.88%]" data-node-id="79:2857" data-name="vector-icon-sparkle">
+          <div className="absolute inset-[-4.75%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconSparkle} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[21.68%_39.74%_76.18%_22.82%] leading-[normal] text-[13px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2859">
+          AI đã phân tích hóa đơn
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[24.17%_45.9%_74.17%_22.82%] leading-[normal] text-[10px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2860">
+          Thông tin có thể chỉnh sửa
+        </p>
+        <div className="absolute inset-[26.07%_10%_71.92%_72.05%]" data-node-id="79:2861" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector15} />
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[26.36%_14.1%_72.22%_76.15%] leading-[normal] text-[#5f9774] text-[9px] text-center whitespace-nowrap" data-node-id="79:2862">
+          Hoàn tất
+        </p>
+      </div>
+      <div className="absolute contents inset-[29.86%_5.9%_60.19%_5.9%]" data-node-id="79:2863" data-name="06-Receipt-Preview">
+        <div className="absolute inset-[29.86%_5.9%_60.19%_5.9%]" data-node-id="79:2864" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector16} />
+        </div>
+        <div className="absolute inset-[31.4%_75.64%_61.73%_8.72%]" data-node-id="79:2865" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector17} />
+        </div>
+        <div className="absolute inset-[32.23%_79.74%_62.56%_12.56%]" data-node-id="79:2866" data-name="Vector">
+          <div className="absolute inset-[-1.14%_-1.67%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector18} />
+          </div>
+        </div>
+        <div className="absolute inset-[33.18%_81.28%_66.47%_13.85%]" data-node-id="79:2867" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector19} />
+        </div>
+        <div className="absolute inset-[34.12%_82.05%_65.64%_13.85%]" data-node-id="79:2868" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector20} />
+        </div>
+        <div className="absolute inset-[34.83%_81.54%_64.93%_13.85%]" data-node-id="79:2869" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector21} />
+        </div>
+        <div className="absolute inset-[35.9%_82.05%_63.74%_13.85%]" data-node-id="79:2870" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector22} />
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[31.42%_47.95%_67.16%_27.95%] leading-[normal] text-[8.8px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2871">
+          HÓA ĐƠN · 18/10/2026
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[33.41%_44.1%_64.45%_27.95%] leading-[normal] text-[13px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2872">
+          Highlands Coffee
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[36.09%_41.79%_62.37%_27.95%] leading-[normal] text-[9.4px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2873">
+          3 sản phẩm được nhận diện
+        </p>
+        <div className="absolute inset-[33.53%_10.34%_65.16%_88.24%]" data-node-id="79:2874" data-name="vector-icon-chevron">
+          <div className="absolute inset-[-6.79%_-13.57%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconChevron} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[40.52%_6.15%_56.73%_6.41%]" data-node-id="79:2876" data-name="07-Form-Heading">
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[40.55%_53.85%_56.73%_6.41%] leading-[normal] text-[16.8px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2877">
+          Thông tin giao dịch
+        </p>
+        <div className="absolute inset-[40.52%_6.15%_56.75%_70.26%]" data-node-id="79:2878" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector23} />
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[41.08%_12.95%_57.26%_77.05%] leading-[normal] text-[#bc7597] text-[10.3px] text-center whitespace-nowrap" data-node-id="79:2879">
+          Chi tiêu
+        </p>
+      </div>
+      <div className="absolute contents inset-[44.08%_5.9%_47.27%_5.9%]" data-node-id="79:2880" data-name="08-Amount-Editable">
+        <div className="absolute inset-[44.08%_5.9%_47.27%_5.9%]" data-node-id="79:2881" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector24} />
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[45.57%_80.51%_52.89%_10.26%] leading-[normal] text-[9.4px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2882">
+          SỐ TIỀN
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[47.87%_60.77%_48.1%_10%] leading-[normal] text-[25px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2883">
+          185.000đ
+        </p>
+        <div className="absolute inset-[46.21%_10%_50.36%_82.56%]" data-node-id="79:2884" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector25} />
+        </div>
+        <div className="absolute inset-[47.21%_12.01%_51.32%_84.66%]" data-node-id="79:2885" data-name="vector-icon-pencil">
+          <div className="absolute inset-[-6.09%_-5.79%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconPencil} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[54.03%_5.9%_39.22%_5.9%]" data-node-id="79:2887" data-name="09-Name-Editable">
+        <div className="absolute inset-[54.03%_5.9%_39.22%_5.9%]" data-node-id="79:2888" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector26} />
+        </div>
+        <div className="absolute inset-[55.33%_82.56%_40.76%_9.23%]" data-node-id="79:2889" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector27} />
+        </div>
+        <div className="absolute inset-[56.34%_85.38%_41.88%_12.05%]" data-node-id="79:2890" data-name="vector-icon-receipt">
+          <div className="absolute inset-[-5.28%_-7.92%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconReceipt} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[55.18%_64.36%_43.28%_20.51%] leading-[normal] text-[9.3px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2892">
+          Tên giao dịch
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[57.05%_52.56%_40.94%_20.51%] leading-[normal] text-[12.5px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2893">
+          Highlands Coffee
+        </p>
+        <div className="absolute inset-[56.53%_9.88%_42.16%_87.14%]" data-node-id="79:2894" data-name="vector-icon-pencil">
+          <div className="absolute inset-[-6.09%_-5.79%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconPencil1} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[62.09%_51.79%_30.33%_5.9%]" data-node-id="79:2896" data-name="10-Category-Editable">
+        <div className="absolute inset-[62.09%_51.79%_30.33%_5.9%]" data-node-id="79:2897" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector28} />
+        </div>
+        <div className="absolute inset-[63.51%_83.59%_32.94%_8.72%]" data-node-id="79:2898" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector29} />
+        </div>
+        <div className="absolute inset-[64.59%_86.13%_33.9%_11.35%]" data-node-id="79:2899" data-name="vector-icon-food">
+          <div className="absolute inset-[-5.28%_-6.84%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconFood} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[63.51%_70.26%_35.07%_18.46%] leading-[normal] text-[9px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2901">
+          Danh mục
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[65.6%_68.97%_32.38%_18.46%] leading-[normal] text-[12.3px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2902">
+          Ăn uống
+        </p>
+        <div className="absolute inset-[64.83%_54.36%_34.14%_44.52%]" data-node-id="79:2903" data-name="vector-icon-chevron">
+          <div className="absolute inset-[-6.79%_-13.57%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconChevron1} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[62.09%_5.9%_30.33%_51.54%]" data-node-id="79:2905" data-name="11-Wallet-Editable">
+        <div className="absolute inset-[62.09%_5.9%_30.33%_51.54%]" data-node-id="79:2906" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector30} />
+        </div>
+        <div className="absolute inset-[63.51%_37.69%_32.94%_54.62%]" data-node-id="79:2907" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector31} />
+        </div>
+        <div className="absolute inset-[64.5%_39.64%_33.81%_56.51%]" data-node-id="79:2908" data-name="vector-icon-wallet">
+          <div className="absolute inset-[-5.28%_-5%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconWallet} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[63.51%_20.77%_35.07%_64.36%] leading-[normal] text-[9px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2911">
+          Ví thanh toán
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[65.6%_22.31%_32.38%_64.36%] leading-[normal] text-[12.3px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2912">
+          Tiền mặt
+        </p>
+        <div className="absolute inset-[64.83%_8.46%_34.14%_90.42%]" data-node-id="79:2913" data-name="vector-icon-chevron">
+          <div className="absolute inset-[-6.79%_-13.57%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconChevron1} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[70.97%_51.79%_21.92%_5.9%]" data-node-id="79:2915" data-name="12-Date-Editable">
+        <div className="absolute inset-[70.97%_51.79%_21.92%_5.9%]" data-node-id="79:2916" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector32} />
+        </div>
+        <div className="absolute inset-[72.39%_83.59%_24.05%_8.72%]" data-node-id="79:2917" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector33} />
+        </div>
+        <div className="absolute inset-[73.37%_85.71%_25.03%_10.83%]" data-node-id="79:2918" data-name="vector-icon-calendar">
+          <div className="absolute inset-[-5.28%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconCalendar} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[72.16%_65.13%_26.42%_18.46%] leading-[normal] text-[9px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2921">
+          Ngày giao dịch
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[74.4%_64.36%_23.59%_18.46%] leading-[normal] text-[12.1px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2922">
+          18/10/2026
+        </p>
+        <div className="absolute inset-[73.47%_54.36%_25.49%_44.52%]" data-node-id="79:2923" data-name="vector-icon-chevron">
+          <div className="absolute inset-[-6.79%_-13.57%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconChevron1} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[70.97%_5.9%_21.92%_51.54%]" data-node-id="79:2925" data-name="13-Method-Editable">
+        <div className="absolute inset-[70.97%_5.9%_21.92%_51.54%]" data-node-id="79:2926" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector34} />
+        </div>
+        <div className="absolute inset-[72.39%_37.95%_24.05%_54.36%]" data-node-id="79:2927" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector35} />
+        </div>
+        <div className="absolute inset-[73.37%_39.87%_25.03%_56.47%]" data-node-id="79:2928" data-name="vector-icon-wallet">
+          <div className="absolute inset-[-5.28%_-5%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconWallet1} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[72.16%_21.28%_26.42%_64.36%] leading-[normal] text-[9px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2931">
+          Phương thức
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[74.4%_22.56%_23.59%_64.36%] leading-[normal] text-[12.1px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2932">
+          Tiền mặt
+        </p>
+        <div className="absolute inset-[73.47%_8.46%_25.49%_90.42%]" data-node-id="79:2933" data-name="vector-icon-chevron">
+          <div className="absolute inset-[-6.79%_-13.57%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconChevron1} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[79.5%_5.9%_14.57%_5.9%]" data-node-id="79:2935" data-name="14-Note-Editable">
+        <div className="absolute inset-[79.5%_5.9%_14.57%_5.9%]" data-node-id="79:2936" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector36} />
+        </div>
+        <div className="absolute inset-[80.57%_82.56%_15.64%_9.23%]" data-node-id="79:2937" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector37} />
+        </div>
+        <div className="absolute inset-[81.64%_85.13%_16.94%_11.79%]" data-node-id="79:2938" data-name="vector-icon-note">
+          <div className="absolute inset-[-5.94%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconNote} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[80.81%_48.21%_17.54%_20.26%] leading-[normal] text-[10px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2940">
+          Ghi chú (không bắt buộc)
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[82.7%_48.72%_15.64%_20.26%] leading-[normal] text-[10px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="79:2941">
+          Cà phê, bánh mì, sữa tươi
+        </p>
+        <div className="absolute inset-[81.41%_10.14%_17.28%_86.88%]" data-node-id="79:2942" data-name="vector-icon-pencil">
+          <div className="absolute inset-[-6.09%_-5.79%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconPencil2} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[86.31%_47.69%_11.8%_6.96%]" data-node-id="79:2944" data-name="15-Privacy-Note">
+        <div className="absolute inset-[86.31%_89.78%_12.02%_6.96%]" data-node-id="79:2945" data-name="vector-icon-shield">
+          <div className="absolute inset-[-4.75%_-5.28%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconShield} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[86.66%_47.69%_11.8%_12.31%] leading-[normal] text-[9.6px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="79:2948">
+          Chỉ lưu sau khi bạn nhấn xác nhận
+        </p>
+      </div>
+      <div className="absolute contents inset-[89.34%_5.9%_4.38%_5.9%]" data-node-id="79:2949" data-name="16-Save-Transaction-Button">
+        <div className="absolute inset-[89.34%_5.9%_4.38%_5.9%]" data-node-id="79:2950" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector38} />
+        </div>
+        <div className="absolute inset-[92.03%_64.31%_6.89%_32.25%]" data-node-id="79:2951" data-name="vector-icon-check">
+          <div className="absolute inset-[-13.68%_-9.29%]">
+            <img alt="" className="block max-w-none size-full" src={imgVectorIconCheck} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[91.47%_33.85%_6.16%_41.54%] leading-[normal] text-[15px] text-[color:var(--text\/on-primary,#292936)] text-center whitespace-nowrap" data-node-id="79:2953">
+          Lưu giao dịch
+        </p>
+      </div>
+      <div className="absolute contents inset-[97.26%_28.59%_1.32%_28.59%]" data-node-id="79:2954" data-name="17-Footer-Action">
+        <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[97.26%_28.59%_1.32%_28.59%] leading-[normal] text-[9.1px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="79:2955">
+          Chụp lại hoặc sửa thông tin trước khi lưu
+        </p>
+      </div>
+      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMoneyLens21ALuuGiaoDichThanhCongDialogFigma1} />
+      <div className="absolute contents inset-[24.05%_6.41%_24.29%_6.41%]" data-node-id="79:2958" data-name="21-Success-Dialog-Card">
+        <div className="absolute inset-[24.05%_6.41%_24.29%_6.41%]" data-node-id="79:2959" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector39} />
+        </div>
+        <div className="absolute inset-[26.3%_32.31%_57.35%_32.31%]" data-node-id="79:2960" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector40} />
+        </div>
+        <div className="absolute inset-[27.84%_34.62%_69.08%_58.72%]" data-node-id="79:2961" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector41} />
+        </div>
+        <div className="absolute inset-[29.27%_62.05%_69.08%_34.36%]" data-node-id="79:2962" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector42} />
+        </div>
+        <div className="absolute inset-[27.37%_33.33%_56.64%_33.08%]" data-node-id="79:2963" data-name="MoneyLens-Cat-embedded-asset">
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMoneyLensCatEmbeddedAsset} />
+          </div>
+        </div>
+        <div className="absolute inset-[31.28%_65.9%_66.35%_28.97%]" data-node-id="79:2964" data-name="icon-sparkle">
+          <div className="absolute inset-[-5.25%]">
+            <img alt="" className="block max-w-none size-full" src={imgIconSparkle} />
+          </div>
+        </div>
+        <div className="absolute inset-[36.9%_29.59%_61.42%_66.77%]" data-node-id="79:2966" data-name="icon-sparkle">
+          <div className="absolute inset-[-4.75%]">
+            <img alt="" className="block max-w-none size-full" src={imgIconSparkle1} />
+          </div>
+        </div>
+        <div className="absolute inset-[40.28%_34.36%_56.16%_57.95%]" data-node-id="79:2968" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector43} />
+        </div>
+        <div className="absolute inset-[41.62%_36.86%_57.54%_60.45%]" data-node-id="79:2969" data-name="icon-check">
+          <div className="absolute inset-[-18.42%_-12.5%]">
+            <img alt="" className="block max-w-none size-full" src={imgIconCheck} />
+          </div>
+        </div>
+      </div>
+      <div className="[word-break:break-word] absolute contents inset-[44.25%_20.38%_44.16%_20.38%] leading-[normal] text-center whitespace-nowrap" data-node-id="79:2971" data-name="22-Success-Dialog-Text">
+        <p className="absolute font-['Manrope:Bold'] font-bold inset-[44.25%_20.38%_52.78%_20.38%] text-[18.5px] text-[color:var(--text\/primary,#292936)]" data-node-id="79:2972">
+          Lưu giao dịch thành công!
+        </p>
+        <p className="absolute font-['Manrope:Bold'] font-bold inset-[48.02%_27.95%_49.96%_27.95%] text-[12.7px] text-[color:var(--text\/secondary,#777890)]" data-node-id="79:2973">
+          185.000đ · Highlands Coffee
+        </p>
+        <p className="absolute font-['Manrope:Regular'] font-normal inset-[51.46%_26.92%_46.65%_26.92%] text-[11.7px] text-[color:var(--text\/secondary,#777890)]" data-node-id="79:2974">
+          Đã thêm vào danh sách Giao dịch.
+        </p>
+        <p className="absolute font-['Manrope:Regular'] font-normal inset-[53.95%_27.44%_44.16%_27.44%] text-[11.7px] text-[color:var(--text\/secondary,#777890)]" data-node-id="79:2975">
+          Bạn có thể xem và chỉnh sửa sau.
+        </p>
+      </div>
+      <div className="absolute contents inset-[59.24%_12.82%_27.73%_12.82%]" data-node-id="79:2976" data-name="23-Success-Dialog-Buttons">
+        <a className="absolute block cursor-pointer inset-[59.24%_12.82%_34.83%_12.82%]" data-node-id="79:2977" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector44} />
+        </a>
+        <div className="absolute inset-[61.11%_70.38%_36.94%_26.79%]" data-node-id="79:2978" data-name="icon-receipt">
+          <div className="absolute inset-[-6.11%_-9.17%]">
+            <img alt="" className="block max-w-none size-full" src={imgIconReceipt} />
+          </div>
+        </div>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[61.26%_34.36%_36.49%_41.54%] leading-[0] text-[14px] text-center text-white whitespace-nowrap" data-node-id="79:2980">
+          <p className="leading-[normal]">Xem giao dịch</p>
+        </a>
+        <a className="absolute block cursor-pointer inset-[66.47%_12.82%_27.73%_12.82%]" data-node-id="79:2981" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector45} />
+        </a>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[68.4%_39.36%_29.35%_39.36%] leading-[0] text-[13.7px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="79:2982">
+          <p className="leading-[normal]">Về trang chủ</p>
+        </a>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

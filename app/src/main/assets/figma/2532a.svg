@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="280" height="244" viewBox="0 0 280 244" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="03-Decorative-hero">
+<path id="Vector" opacity="0.91" d="M140 244C207.379 244 262 189.379 262 122C262 54.6213 207.379 0 140 0C72.6213 0 18 54.6213 18 122C18 189.379 72.6213 244 140 244Z" fill="url(#paint0_radial_0_12)"/>
+<path id="Vector_2" opacity="0.24" d="M140 219C193.572 219 237 175.572 237 122C237 68.4284 193.572 25 140 25C86.4284 25 43 68.4284 43 122C43 175.572 86.4284 219 140 219Z" fill="white"/>
+<path id="Vector_3" opacity="0.21" d="M141 229C201.199 229 250 224.075 250 218C250 211.925 201.199 207 141 207C80.801 207 32 211.925 32 218C32 224.075 80.801 229 141 229Z" fill="#B7ABD7"/>
+<path id="Vector_4" d="M15 35L19 46L29 50L19 54L15 65L11 54L0 50L11 46L15 35Z" fill="#FFD073"/>
+<path id="Vector_5" d="M267 188L271 197L280 201L271 205L267 214L263 205L254 201L263 197L267 188Z" fill="#F1ADC0"/>
+<path id="Vector_6" opacity="0.65" d="M37 186C39.7614 186 42 183.761 42 181C42 178.239 39.7614 176 37 176C34.2386 176 32 178.239 32 181C32 183.761 34.2386 186 37 186Z" fill="#A69BE4"/>
+<path id="Vector_7" opacity="0.88" d="M250 25C255.333 16.3333 260.333 16.6667 265 26C269.667 17.3333 274.333 17.6667 279 27C279 35 274.333 43 265 51C255 43 250 34.3333 250 25Z" fill="#E9ACBB"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_12" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140 104.92) scale(153.72)">
+<stop stop-color="#FEFCFF"/>
+<stop offset="1" stop-color="#E9E0FC"/>
+</radialGradient>
+</defs>
+</svg>

@@ -1,0 +1,170 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/1015ccbd-dd7d-4fbb-8dff-fea571decc19";
+const imgPastelDecorativeCircle = `${assetPathPrefix}/bc669.svg`;
+
+export default function Screen5GiaoDch() {
+  return (
+    <div className="bg-gradient-to-b from-[var(--bg\/gradient-start,#b8a9ed)] overflow-clip relative rounded-[27px] size-full to-[var(--bg\/gradient-end,#fffdf9)] via-[45.192%] via-[var(--bg\/gradient-mid,#f2e5f4)]" data-node-id="4:203" data-name="Screen / 5 - Giao dịch">
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[25px] text-[12px] text-[color:var(--text\/primary,#292936)] top-[17px] w-[80px]" data-node-id="4:204">
+        9:41
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[302px] text-[12px] text-[color:var(--text\/primary,#292936)] top-[17px] w-[64px] whitespace-pre-wrap" data-node-id="4:205">{`▂  ▰  ▰`}</p>
+      <p className="[word-break:break-word] absolute font-['Manrope:ExtraBold'] font-extrabold leading-[normal] left-[24px] text-[25px] text-[color:var(--text\/primary,#292936)] top-[81px] w-[270px]" data-node-id="4:206">
+        Giao dịch
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358.5px] text-[23px] text-[color:var(--text\/secondary,#777890)] text-center top-[80px] w-[35px]" data-node-id="4:207">
+        ♧
+      </p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[54px] left-[22px] rounded-[16px] top-[133px] w-[346px]" data-node-id="4:208" data-name="Search bar" />
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[38px] text-[13px] text-[color:var(--text\/secondary,#777890)] top-[149px] w-[302px] whitespace-pre-wrap" data-node-id="4:209">{`⌕  Tìm giao dịch hoặc số tiền...`}</p>
+      <div className="absolute bg-[var(--surface\/rose-soft,#fce8ed)] h-[31px] left-[22px] rounded-[14px] top-[206px] w-[76px]" data-node-id="4:210" data-name="Chip / Tất cả" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold leading-[normal] left-[60px] text-[11px] text-[color:var(--text\/primary,#292936)] text-center top-[213px] w-[76px]" data-node-id="4:211">
+        Tất cả
+      </p>
+      <div className="absolute bg-[var(--surface\/apricot-soft,#fff1dc)] h-[31px] left-[105px] rounded-[14px] top-[206px] w-[77px]" data-node-id="4:212" data-name="Chip / Ăn uống" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold leading-[normal] left-[143.5px] text-[11px] text-[color:var(--text\/primary,#292936)] text-center top-[213px] w-[77px]" data-node-id="4:213">
+        Ăn uống
+      </p>
+      <div className="absolute bg-[var(--surface\/blue-soft,#e7f1f8)] h-[31px] left-[188px] rounded-[14px] top-[206px] w-[91px]" data-node-id="4:214" data-name="Chip / Di chuyển" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold leading-[normal] left-[233.5px] text-[11px] text-[color:var(--text\/primary,#292936)] text-center top-[213px] w-[91px]" data-node-id="4:215">
+        Di chuyển
+      </p>
+      <div className="absolute bg-[var(--surface\/lavender-soft,#f0ebfc)] h-[31px] left-[285px] rounded-[14px] top-[206px] w-[83px]" data-node-id="4:216" data-name="Chip / Mua sắm" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:SemiBold'] font-semibold leading-[normal] left-[326.5px] text-[11px] text-[color:var(--text\/primary,#292936)] text-center top-[213px] w-[83px]" data-node-id="4:217">
+        Mua sắm
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[22px] text-[17px] text-[color:var(--text\/primary,#292936)] top-[259px] w-[300px] whitespace-pre-wrap" data-node-id="4:218">{`Tháng 10, 2026    ⌄`}</p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[63px] left-[21px] rounded-[17px] top-[293px] w-[348px]" data-node-id="4:219" data-name="Transaction row / Highlands Coffee" />
+      <div className="absolute bg-[var(--color\/peach,#fcebbf)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[304px]" data-node-id="4:220" data-name="Icon background / Highlands Coffee" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[313px] w-[45px]" data-node-id="4:221">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#292936)] top-[305px] w-[190px]" data-node-id="4:222">
+        Highlands Coffee
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#777890)] top-[327px] w-[191px]" data-node-id="4:223">
+        Hôm nay · Ăn uống
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--status\/expense,#a33c60)] text-right top-[314px] w-[78px]" data-node-id="4:224">
+        -85.000đ
+      </p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[63px] left-[21px] rounded-[17px] top-[363px] w-[348px]" data-node-id="4:225" data-name="Transaction row / Dove Shampoo" />
+      <div className="absolute bg-[var(--color\/pink,#e9acbb)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[374px]" data-node-id="4:226" data-name="Icon background / Dove Shampoo" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[383px] w-[45px]" data-node-id="4:227">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#292936)] top-[375px] w-[190px]" data-node-id="4:228">
+        Dove Shampoo
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#777890)] top-[397px] w-[191px]" data-node-id="4:229">
+        Hôm qua · Mua sắm
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--status\/expense,#a33c60)] text-right top-[384px] w-[78px]" data-node-id="4:230">
+        -120.000đ
+      </p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[63px] left-[21px] rounded-[17px] top-[433px] w-[348px]" data-node-id="4:231" data-name="Transaction row / Grab" />
+      <div className="absolute bg-[var(--color\/blue,#c9dceb)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[444px]" data-node-id="4:232" data-name="Icon background / Grab" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[453px] w-[45px]" data-node-id="4:233">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#292936)] top-[445px] w-[190px]" data-node-id="4:234">
+        Grab
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#777890)] top-[467px] w-[191px]" data-node-id="4:235">
+        02/10 · Di chuyển
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--status\/expense,#a33c60)] text-right top-[454px] w-[78px]" data-node-id="4:236">
+        -70.000đ
+      </p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[63px] left-[21px] rounded-[17px] top-[503px] w-[348px]" data-node-id="4:237" data-name="Transaction row / Nhà sách Fahasa" />
+      <div className="absolute bg-[var(--color\/lavender,#ddd4f2)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[514px]" data-node-id="4:238" data-name="Icon background / Nhà sách Fahasa" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[523px] w-[45px]" data-node-id="4:239">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#292936)] top-[515px] w-[190px]" data-node-id="4:240">
+        Nhà sách Fahasa
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#777890)] top-[537px] w-[191px]" data-node-id="4:241">
+        01/10 · Giáo dục
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--status\/expense,#a33c60)] text-right top-[524px] w-[78px]" data-node-id="4:242">
+        -150.000đ
+      </p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[63px] left-[21px] rounded-[17px] top-[573px] w-[348px]" data-node-id="4:243" data-name="Transaction row / Lương tháng 10" />
+      <div className="absolute bg-[var(--color\/green,#8fbc93)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[584px]" data-node-id="4:244" data-name="Icon background / Lương tháng 10" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[593px] w-[45px]" data-node-id="4:245">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#292936)] top-[585px] w-[190px]" data-node-id="4:246">
+        Lương tháng 10
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#777890)] top-[607px] w-[191px]" data-node-id="4:247">
+        01/10 · Thu nhập
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold h-[18px] leading-[normal] left-[360px] text-[12px] text-[color:var(--status\/income,#27684b)] text-right top-[594px] w-[107px]" data-node-id="4:248">
+        +12.500.000đ
+      </p>
+      <div className="absolute bg-[var(--surface\/card,white)] h-[63px] left-[21px] rounded-[17px] top-[643px] w-[348px]" data-node-id="4:249" data-name="Transaction row / CGV Cinema" />
+      <div className="absolute bg-[var(--color\/peach,#fcebbf)] left-[32px] opacity-50 rounded-[15px] size-[45px] top-[654px]" data-node-id="4:250" data-name="Icon background / CGV Cinema" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[54.5px] text-[22px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[663px] w-[45px]" data-node-id="4:251">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[91px] text-[14px] text-[color:var(--text\/primary,#292936)] top-[655px] w-[190px]" data-node-id="4:252">
+        CGV Cinema
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[91px] text-[11px] text-[color:var(--text\/secondary,#777890)] top-[677px] w-[191px]" data-node-id="4:253">
+        28/09 · Giải trí
+      </p>
+      <p className="-translate-x-full [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[358px] text-[12px] text-[color:var(--status\/expense,#a33c60)] text-right top-[664px] w-[78px]" data-node-id="4:254">
+        -180.000đ
+      </p>
+      <div className="absolute bg-[var(--navigation\/background,white)] h-[79px] left-0 top-[765px] w-[390px]" data-node-id="4:255" data-name="Bottom Navigation" />
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[47.5px] text-[21px] text-[color:var(--text\/secondary,#777890)] text-center top-[782px] w-[43px]" data-node-id="4:256">
+        ⌂
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[45px] text-[10px] text-[color:var(--navigation\/inactive,#777890)] text-center top-[818px] w-[76px]" data-node-id="4:257">
+        <p className="leading-[normal]">Home</p>
+      </a>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[125.5px] text-[21px] text-[color:var(--color\/pinkdark,#c56c88)] text-center top-[782px] w-[43px]" data-node-id="4:258">
+        ▤
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[123px] text-[10px] text-[color:var(--navigation\/active,#c46c8a)] text-center top-[818px] w-[76px]" data-node-id="4:259">
+        Giao dịch
+      </p>
+      <div className="absolute left-[180px] size-[47px] top-[777px]" data-node-id="4:260" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle} />
+      </div>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[203.5px] text-[23px] text-[color:var(--text\/on-pastel,#292936)] text-center top-[787px] w-[45px]" data-node-id="4:261">
+        ◎
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[201px] text-[10px] text-[color:var(--navigation\/inactive,#777890)] text-center top-[818px] w-[76px]" data-node-id="4:262">
+        <p className="leading-[normal]">Camera</p>
+      </a>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[281.5px] text-[21px] text-[color:var(--text\/secondary,#777890)] text-center top-[782px] w-[43px]" data-node-id="4:263">
+        ▥
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[279px] text-[10px] text-[color:var(--navigation\/inactive,#777890)] text-center top-[818px] w-[76px]" data-node-id="4:264">
+        <p className="leading-[normal]">Thống kê</p>
+      </a>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[359.5px] text-[21px] text-[color:var(--text\/secondary,#777890)] text-center top-[782px] w-[43px]" data-node-id="4:265">
+        ●
+      </p>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Medium'] font-medium leading-[0] left-[357px] text-[10px] text-[color:var(--navigation\/inactive,#777890)] text-center top-[818px] w-[76px]" data-node-id="4:266">
+        <p className="leading-[normal]">Tài khoản</p>
+      </a>
+      <a className="absolute bg-[#e8abc2] block cursor-pointer left-[292px] rounded-[21px] size-[42px] top-[70px]" data-node-id="2075:40" data-name="CTA / Thêm giao dịch thủ công">
+        <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:ExtraBold'] font-extrabold leading-[normal] left-[21px] text-[#292936] text-[28px] text-center top-0 w-[42px]" data-node-id="2075:41">
+          +
+        </p>
+      </a>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

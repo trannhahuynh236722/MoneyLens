@@ -1,0 +1,438 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/72fd2ecd-97e4-455c-acc2-dc1772b82c69";
+const imgRectangle = `${assetPathPrefix}/23cb6.png`;
+const img00Background = `${assetPathPrefix}/f0a93.svg`;
+const imgVector = `${assetPathPrefix}/b024d.svg`;
+const imgVector1 = `${assetPathPrefix}/97863.svg`;
+const imgVector2 = `${assetPathPrefix}/6c3af.svg`;
+const imgVector3 = `${assetPathPrefix}/a7c59.svg`;
+const imgVector4 = `${assetPathPrefix}/cc8ee.svg`;
+const imgVector5 = `${assetPathPrefix}/f8133.svg`;
+const imgVector6 = `${assetPathPrefix}/144d9.svg`;
+const imgVector7 = `${assetPathPrefix}/36636.svg`;
+const imgGroup = `${assetPathPrefix}/2a6da.svg`;
+const imgVector8 = `${assetPathPrefix}/2f3bf.svg`;
+const imgVector9 = `${assetPathPrefix}/78eb4.svg`;
+const imgVector10 = `${assetPathPrefix}/f7cde.svg`;
+const imgVector11 = `${assetPathPrefix}/6ada1.svg`;
+const imgGroup1 = `${assetPathPrefix}/dd290.svg`;
+const imgGroup2 = `${assetPathPrefix}/13cbc.svg`;
+const imgVector12 = `${assetPathPrefix}/ea755.svg`;
+const imgVector13 = `${assetPathPrefix}/eccec.svg`;
+const imgGroup3 = `${assetPathPrefix}/dbce8.svg`;
+const imgGroup4 = `${assetPathPrefix}/0317e.svg`;
+const imgVector14 = `${assetPathPrefix}/00db3.svg`;
+const imgVector15 = `${assetPathPrefix}/76979.svg`;
+const imgGroup5 = `${assetPathPrefix}/8da19.svg`;
+const imgVector16 = `${assetPathPrefix}/f1e54.svg`;
+const imgGroup6 = `${assetPathPrefix}/232e6.svg`;
+const imgVector17 = `${assetPathPrefix}/ef8c8.svg`;
+const imgVector18 = `${assetPathPrefix}/24074.svg`;
+const imgGroup7 = `${assetPathPrefix}/73ea8.svg`;
+const imgGroup8 = `${assetPathPrefix}/01dde.svg`;
+const imgVector19 = `${assetPathPrefix}/d448e.svg`;
+const imgVector20 = `${assetPathPrefix}/df255.svg`;
+const imgGroup9 = `${assetPathPrefix}/c6e1c.svg`;
+const imgGroup10 = `${assetPathPrefix}/d2b6b.svg`;
+const imgVector21 = `${assetPathPrefix}/0c310.svg`;
+const imgGroup11 = `${assetPathPrefix}/0cc2e.svg`;
+const imgGroup12 = `${assetPathPrefix}/ce2a9.svg`;
+const imgVector22 = `${assetPathPrefix}/023ef.svg`;
+const imgVector23 = `${assetPathPrefix}/bf09f.svg`;
+const imgGroup13 = `${assetPathPrefix}/2dbc3.svg`;
+const imgGroup14 = `${assetPathPrefix}/d2b91.svg`;
+const imgVector24 = `${assetPathPrefix}/25a9f.svg`;
+const imgGroup15 = `${assetPathPrefix}/9e25e.svg`;
+const imgGroup16 = `${assetPathPrefix}/bb953.svg`;
+const imgVector25 = `${assetPathPrefix}/9a735.svg`;
+const imgVector26 = `${assetPathPrefix}/95081.svg`;
+const imgGroup17 = `${assetPathPrefix}/67339.svg`;
+const imgGroup18 = `${assetPathPrefix}/447b2.svg`;
+const imgGroup19 = `${assetPathPrefix}/b43ab.svg`;
+const imgVector27 = `${assetPathPrefix}/2915d.svg`;
+const imgGroup20 = `${assetPathPrefix}/52bde.svg`;
+const imgVector28 = `${assetPathPrefix}/fe9da.svg`;
+const imgVector29 = `${assetPathPrefix}/6e09b.svg`;
+const imgVector30 = `${assetPathPrefix}/13e6e.svg`;
+const imgVector31 = `${assetPathPrefix}/893bf.svg`;
+
+export default function MoneyLens16HoSoThemGiaoDienFigma1() {
+  return (
+    <div className="relative size-full" data-node-id="77:1725" data-name="MoneyLens_16_HoSo_ThemGiaoDien_Figma 1">
+      <div className="absolute inset-[-3.2%_-27.69%_0_-41.03%]" data-node-id="77:1726" data-name="00_Background">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={img00Background} />
+      </div>
+      <div className="absolute contents inset-[1.78%_1.54%_95.5%_5.64%]" data-node-id="77:1731" data-name="01_Status_bar">
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[2.37%_87.44%_95.5%_5.64%] leading-[normal] text-[13px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1732">
+          9:41
+        </p>
+        <div className="absolute inset-[2.96%_16.67%_96.56%_82.56%]" data-node-id="77:1733" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+        </div>
+        <div className="absolute inset-[2.61%_15.38%_96.56%_83.85%]" data-node-id="77:1734" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
+        </div>
+        <div className="absolute inset-[2.25%_14.1%_96.56%_85.13%]" data-node-id="77:1735" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector2} />
+        </div>
+        <div className="absolute inset-[1.78%_12.82%_96.56%_86.41%]" data-node-id="77:1736" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector3} />
+        </div>
+        <div className="absolute inset-[2.37%_8.46%_96.92%_87.95%]" data-node-id="77:1737" data-name="Vector">
+          <div className="absolute inset-[-13.33%_-5.71%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector4} />
+          </div>
+        </div>
+        <div className="absolute inset-[2.25%_1.54%_96.45%_93.08%]" data-node-id="77:1738" data-name="Vector">
+          <div className="absolute inset-[-7.27%_-3.81%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector5} />
+          </div>
+        </div>
+        <div className="absolute inset-[2.61%_2.31%_96.8%_93.85%]" data-node-id="77:1739" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector6} />
+        </div>
+      </div>
+      <div className="absolute contents inset-[7.11%_5.13%_86.26%_5.64%]" data-node-id="77:1740" data-name="02_Header">
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[7.23%_62.56%_88.39%_5.64%] leading-[normal] text-[27px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1741">
+          Tài khoản
+        </p>
+        <p className="[word-break:break-word] absolute bottom-[86.26%] font-['Manrope:Regular'] font-normal leading-[normal] left-[5.64%] right-1/2 text-[11px] text-[color:var(--text\/secondary,#777890)] top-[11.97%] whitespace-nowrap" data-node-id="77:1742">
+          Không gian tài chính của riêng bạn
+        </p>
+        <div className="absolute inset-[7.11%_5.13%_88.39%_85.13%]" data-node-id="77:1743" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector7} />
+        </div>
+        <div className="absolute inset-[8.5%_8.38%_89.8%_88.38%]" data-node-id="77:1744" data-name="Group">
+          <div className="absolute inset-[-5.49%_-6.25%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[15.88%_5.13%_68.72%_5.13%]" data-node-id="77:1746" data-name="03_Profile_Card">
+        <div className="absolute inset-[15.88%_5.13%_68.72%_5.13%]" data-node-id="77:1747" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector8} />
+        </div>
+        <div className="absolute inset-[17.77%_64.62%_70.62%_10.26%]" data-node-id="77:1748" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector9} />
+        </div>
+        <div className="absolute inset-[17.54%_67.18%_80.33%_28.21%]" data-node-id="77:1749" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector10} />
+        </div>
+        <div className="absolute inset-[18.6%_66.15%_70.5%_11.54%]" data-node-id="77:1750" data-name="Rectangle">
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgRectangle} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[18.36%_24.87%_78.91%_38.21%] leading-[normal] text-[17px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1751">
+          Nguyễn Minh Anh
+        </p>
+        <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[21.8%_33.33%_76.54%_38.21%] leading-[normal] text-[10px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1752">
+          minhanh@example.com
+        </p>
+        <div className="absolute inset-[25.24%_23.08%_71.68%_37.44%]" data-node-id="77:1753" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector11} />
+        </div>
+        <div className="absolute inset-[26.15%_56.84%_72.48%_40.43%]" data-node-id="77:1754" data-name="Group">
+          <div className="absolute inset-[-5.41%_-5.88%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup1} />
+          </div>
+        </div>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[26.18%_34.62%_72.16%_45.64%] leading-[0] text-[#af6689] text-[10px] whitespace-nowrap" data-node-id="77:1757">
+          <p className="leading-[normal]">Chỉnh sửa hồ sơ</p>
+        </a>
+        <div className="absolute inset-[22.99%_10.56%_75.83%_88.17%]" data-node-id="77:1758" data-name="Group">
+          <div className="absolute inset-[-7.86%_-15.71%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup2} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[32.7%_5.13%_43.96%_5.13%]" data-node-id="77:1760" data-name="04_Finance">
+        <div className="absolute contents inset-[32.7%_57.69%_64.57%_5.9%]" data-node-id="77:1761" data-name="Finance_Header">
+          <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[32.7%_57.69%_64.57%_5.9%] leading-[normal] text-[17px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1762">
+            Tài chính của bạn
+          </p>
+        </div>
+        <div className="absolute inset-[36.61%_5.13%_43.96%_5.13%]" data-node-id="77:1763" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector12} />
+        </div>
+        <div className="absolute contents inset-[38.03%_11.24%_57.58%_7.95%]" data-node-id="77:1764" data-name="04_1_Tùy_chọn_tài_chính">
+          <div className="absolute inset-[38.03%_83.08%_57.82%_7.95%]" data-node-id="77:1765" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector13} />
+          </div>
+          <div className="absolute inset-[39.45%_85.53%_59.05%_10.41%]" data-node-id="77:1766" data-name="Group">
+            <div className="absolute inset-[-6.25%_-5%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup3} />
+            </div>
+          </div>
+          <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[38.29%_50.77%_59.69%_20.26%] leading-[normal] text-[12.8px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1769">
+            Tùy chọn tài chính
+          </p>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Regular'] font-normal inset-[40.64%_42.31%_57.58%_20.26%] leading-[0] text-[11px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1770">
+            <p className="leading-[normal]">Tiền tệ, thời gian, ví mặc định</p>
+          </a>
+          <div className="absolute inset-[39.84%_11.24%_59.27%_87.79%]" data-node-id="77:1771" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup4} />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-[43.25%_9.74%_56.75%_20.51%]" data-node-id="77:1773" data-name="Vector">
+          <div className="absolute inset-[-0.5px_-0.18%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector14} />
+          </div>
+        </div>
+        <div className="absolute contents inset-[44.31%_11.24%_51.3%_7.95%]" data-node-id="77:1774" data-name="04_2_Danh_mục_chi_tiêu">
+          <div className="absolute inset-[44.31%_83.08%_51.54%_7.95%]" data-node-id="77:1775" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector15} />
+          </div>
+          <div className="absolute inset-[45.82%_85.74%_53.05%_10.61%]" data-node-id="77:1776" data-name="Group">
+            <div className="absolute inset-[-8.33%_-5.56%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup5} />
+            </div>
+          </div>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[44.57%_51.28%_53.41%_20.26%] leading-[0] text-[12.8px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1778">
+            <p className="leading-[normal]">Danh mục chi tiêu</p>
+          </a>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[46.92%_48.97%_51.3%_20.26%] leading-[normal] text-[11px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1779">
+            Quản lý nhóm thu và chi
+          </p>
+          <div className="absolute inset-[46.11%_11.24%_52.99%_87.79%]" data-node-id="77:1780" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup4} />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-[49.53%_9.74%_50.47%_20.51%]" data-node-id="77:1782" data-name="Vector">
+          <div className="absolute inset-[-0.5px_-0.18%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector14} />
+          </div>
+        </div>
+        <div className="absolute contents inset-[50.59%_11.24%_45.02%_7.95%]" data-node-id="77:1783" data-name="04_3_Mục_tiêu_tiết_kiệm">
+          <div className="absolute inset-[50.59%_83.08%_45.26%_7.95%]" data-node-id="77:1784" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector16} />
+          </div>
+          <div className="absolute inset-[51.82%_85.74%_46.49%_10.61%]" data-node-id="77:1785" data-name="Group">
+            <div className="absolute inset-[-5.56%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup6} />
+            </div>
+          </div>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[50.85%_51.28%_47.13%_20.26%] leading-[0] text-[12.8px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1789">
+            <p className="leading-[normal]">Mục tiêu tiết kiệm</p>
+          </a>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[53.2%_45.64%_45.02%_20.26%] leading-[normal] text-[11px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1790">
+            Theo dõi mục tiêu của bạn
+          </p>
+          <div className="absolute inset-[52.39%_11.24%_46.71%_87.79%]" data-node-id="77:1791" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup4} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[56.87%_5.13%_10.19%_5.13%]" data-node-id="77:1793" data-name="05_Settings">
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[56.87%_44.1%_40.4%_5.9%] leading-[normal] text-[17px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1794">{`Cài đặt & quyền riêng tư`}</p>
+        <div className="absolute inset-[60.55%_5.13%_10.19%_5.13%]" data-node-id="77:1795" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector17} />
+        </div>
+        <div className="absolute contents inset-[61.73%_11.24%_34%_7.69%]" data-node-id="77:1796" data-name="05_1_bell">
+          <div className="absolute inset-[61.73%_83.59%_34.24%_7.69%]" data-node-id="77:1797" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector18} />
+          </div>
+          <div className="absolute inset-[62.93%_86.41%_35.46%_10.51%]" data-node-id="77:1798" data-name="Group">
+            <div className="absolute inset-[-5.49%_-6.25%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup7} />
+            </div>
+          </div>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[61.88%_63.59%_36.1%_19.74%] leading-[0] text-[12.7px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1800">
+            <p className="leading-[normal]">Thông báo</p>
+          </a>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[64.22%_43.59%_34%_19.74%] leading-[normal] text-[11px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1801">
+            Nhắc ngân sách và giao dịch
+          </p>
+          <div className="absolute inset-[63.18%_11.24%_35.93%_87.79%]" data-node-id="77:1802" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup8} />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-[66.47%_9.49%_33.53%_20%]" data-node-id="77:1804" data-name="Vector">
+          <div className="absolute inset-[-0.45px_-0.16%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector19} />
+          </div>
+        </div>
+        <div className="absolute contents inset-[67.46%_11.24%_28.27%_7.69%]" data-node-id="77:1805" data-name="05_2_shield">
+          <div className="absolute inset-[67.46%_83.59%_28.51%_7.69%]" data-node-id="77:1806" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector20} />
+          </div>
+          <div className="absolute inset-[68.59%_86.22%_29.54%_10.32%]" data-node-id="77:1807" data-name="Group">
+            <div className="absolute inset-[-4.76%_-5.56%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup9} />
+            </div>
+          </div>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[67.62%_67.44%_30.37%_19.74%] leading-[0] text-[12.7px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1809">
+            <p className="leading-[normal]">Bảo mật</p>
+          </a>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[69.95%_44.87%_28.27%_19.74%] leading-[normal] text-[11px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1810">
+            Mật khẩu và khóa ứng dụng
+          </p>
+          <div className="absolute inset-[68.91%_11.24%_30.19%_87.79%]" data-node-id="77:1811" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup10} />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-[72.2%_9.49%_27.8%_20%]" data-node-id="77:1813" data-name="Vector">
+          <div className="absolute inset-[-0.45px_-0.16%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector19} />
+          </div>
+        </div>
+        <div className="absolute contents inset-[73.2%_11.24%_22.54%_7.69%]" data-node-id="77:1814" data-name="05_3_bot">
+          <div className="absolute inset-[73.2%_83.59%_22.77%_7.69%]" data-node-id="77:1815" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector21} />
+          </div>
+          <div className="absolute inset-[74.41%_86.41%_24.08%_10.51%]" data-node-id="77:1816" data-name="Group">
+            <div className="absolute inset-[-5.29%_-6.25%_-5.88%_-6.25%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup11} />
+            </div>
+          </div>
+          <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[73.35%_50.51%_24.63%_19.74%] leading-[normal] text-[12.7px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1821">{`AI & Quyền riêng tư`}</p>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[75.69%_51.79%_22.54%_19.74%] leading-[normal] text-[11px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1822">
+            Kiểm soát dữ liệu và AI
+          </p>
+          <div className="absolute inset-[74.65%_11.24%_24.46%_87.79%]" data-node-id="77:1823" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup12} />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-[77.94%_9.49%_22.06%_20%]" data-node-id="77:1825" data-name="Vector">
+          <div className="absolute inset-[-0.45px_-0.16%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector19} />
+          </div>
+        </div>
+        <div className="absolute inset-[78.22%_6.92%_16.56%_6.92%]" data-node-id="77:1826" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector22} />
+        </div>
+        <div className="absolute contents inset-[78.93%_11.24%_17.04%_7.69%]" data-node-id="77:1827" data-name="05_4_Theme_Mode">
+          <div className="absolute inset-[78.93%_83.59%_17.04%_7.69%]" data-node-id="77:1828" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector23} />
+          </div>
+          <div className="absolute inset-[80.15%_86.03%_18.16%_10.13%]" data-node-id="77:1829" data-name="Group">
+            <div className="absolute inset-[-5.26%_-5%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup13} />
+            </div>
+          </div>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[79.09%_49.74%_18.9%_19.74%] leading-[0] text-[12.7px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1835">
+            <p className="leading-[normal]">{`Giao diện & Hiển thị`}</p>
+          </a>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[81.42%_49.49%_17.16%_19.74%] leading-[normal] text-[9px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1836">
+            Sáng, tối hoặc theo hệ thống
+          </p>
+          <div className="absolute inset-[80.38%_11.24%_18.72%_87.79%]" data-node-id="77:1837" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup14} />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-[83.67%_9.49%_16.33%_20%]" data-node-id="77:1839" data-name="Vector">
+          <div className="absolute inset-[-0.45px_-0.16%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector19} />
+          </div>
+        </div>
+        <div className="absolute contents inset-[84.67%_11.24%_11.3%_7.69%]" data-node-id="77:1840" data-name="05_5_download">
+          <div className="absolute inset-[84.67%_83.59%_11.3%_7.69%]" data-node-id="77:1841" data-name="Vector">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector24} />
+          </div>
+          <div className="absolute inset-[85.88%_86.6%_12.52%_10.71%]" data-node-id="77:1842" data-name="Group">
+            <div className="absolute inset-[-5.56%_-7.14%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup15} />
+            </div>
+          </div>
+          <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[84.82%_61.54%_13.16%_19.74%] leading-[0] text-[12.7px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="77:1844">
+            <p className="leading-[normal]">Xuất dữ liệu</p>
+          </a>
+          <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[87.16%_52.05%_11.42%_19.74%] leading-[normal] text-[9px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="77:1845">
+            Tải bản sao dữ liệu của bạn
+          </p>
+          <div className="absolute inset-[86.11%_11.24%_12.99%_87.79%]" data-node-id="77:1846" data-name="Group">
+            <div className="absolute inset-[-7.86%_-15.71%]">
+              <img alt="" className="block max-w-none size-full" src={imgGroup16} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute contents inset-[91.59%_0_0_0]" data-node-id="77:1848" data-name="09_Thanh_dieu_huong">
+        <div className="absolute inset-[91.59%_0_0_0]" data-node-id="77:1849" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector25} />
+        </div>
+        <div className="absolute inset-[91.59%_0_8.41%_0]" data-node-id="77:1850" data-name="Vector">
+          <div className="absolute inset-[-0.5px_-0.13%]">
+            <img alt="" className="block max-w-none size-full" src={imgVector26} />
+          </div>
+        </div>
+        <div className="absolute inset-[93.43%_88.09%_4.65%_8.09%]" data-node-id="77:1851" data-name="Group">
+          <div className="absolute inset-[-5.41%_-5.88%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup17} />
+          </div>
+        </div>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Regular'] font-normal inset-[97%_86.67%_1.46%_6.67%] leading-[0] text-[9.3px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="77:1854">
+          <p className="leading-[normal]">Home</p>
+        </a>
+        <div className="absolute inset-[93.69%_68.75%_5.07%_27.21%]" data-node-id="77:1855" data-name="Group">
+          <div className="absolute inset-[-8.33%_-5.56%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup18} />
+          </div>
+        </div>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Regular'] font-normal inset-[97%_65.64%_1.46%_24.1%] leading-[0] text-[9.3px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="77:1857">
+          <p className="leading-[normal]">Giao dịch</p>
+        </a>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Regular'] font-normal inset-[97%_45.64%_1.46%_45.64%] leading-[0] text-[9.3px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="77:1861">
+          <p className="leading-[normal]">Camera</p>
+        </a>
+        <div className="absolute inset-[93.59%_28.17%_4.86%_68.69%]" data-node-id="77:1862" data-name="Group">
+          <div className="absolute inset-[-10%_-10.71%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup19} />
+          </div>
+        </div>
+        <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Regular'] font-normal inset-[97%_24.62%_1.46%_65.13%] leading-[0] text-[9.3px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="77:1864">
+          <p className="leading-[normal]">Thống kê</p>
+        </a>
+        <div className="absolute inset-[91.82%_4.36%_3.2%_84.87%]" data-node-id="77:1865" data-name="Vector">
+          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector27} />
+        </div>
+        <div className="absolute inset-[93.43%_7.84%_4.65%_88.35%]" data-node-id="77:1866" data-name="Group">
+          <div className="absolute inset-[-5.41%_-5.88%]">
+            <img alt="" className="block max-w-none size-full" src={imgGroup20} />
+          </div>
+        </div>
+        <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[97%_4.23%_1.46%_84.74%] leading-[normal] text-[#8870c8] text-[9.3px] text-center whitespace-nowrap" data-node-id="77:1869">
+          Tài khoản
+        </p>
+      </div>
+      <div className="absolute inset-[90.17%_42.56%_3.2%_43.08%]" data-node-id="77:1874" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector28} />
+      </div>
+      <div className="absolute inset-[92.42%_45.9%_4.86%_46.41%]" data-node-id="77:1875" data-name="Vector">
+        <div className="absolute inset-[-5.43%_-4.17%]">
+          <img alt="" className="block max-w-none size-full" src={imgVector29} />
+        </div>
+      </div>
+      <div className="absolute inset-[91.94%_48.72%_7.46%_48.21%]" data-node-id="77:1876" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector30} />
+      </div>
+      <div className="absolute inset-[92.89%_47.95%_5.45%_48.46%]" data-node-id="77:1877" data-name="Vector">
+        <div className="absolute inset-[-7.86%]">
+          <img alt="" className="block max-w-none size-full" src={imgVector31} />
+        </div>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

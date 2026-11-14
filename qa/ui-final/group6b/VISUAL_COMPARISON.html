@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyLens Group 6B — Visual Comparison & Acceptance Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+        h1 { color: #38bdf8; margin-bottom: 8px; }
+        .subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+        .summary-card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 32px; border: 1px solid #334155; }
+        .badge-pass { background: #166534; color: #4ade80; padding: 4px 10px; border-radius: 9999px; font-weight: bold; font-size: 12px; display: inline-block; }
+        .section-title { font-size: 20px; font-weight: bold; color: #f1f5f9; margin-top: 32px; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .card { background: #1e293b; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+        .card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #334155; }
+        .card-body { padding: 14px; }
+        .card-title { font-weight: bold; font-size: 15px; color: #e2e8f0; }
+        .card-desc { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <h1>MoneyLens Group 6B — Camera, OCR & AI Confirmation Visual Report</h1>
+    <div class="subtitle">Nghiệm thu Giao diện và Luồng xử lý Camera, Xem lại Hóa đơn, Bóc tách ML Kit OCR, Xác nhận AI và Hộp thoại Lưu thành công</div>
+
+    <div class="summary-card">
+        <h2>Trạng thái Tổng quan Group 6B</h2>
+        <p><span class="badge-pass">PASS 100%</span> — Tất cả 5/5 UI E2E test case Group 6B và 27/27 regression test cases đều vượt qua thành công trên emulator-5556.</p>
+        <ul>
+            <li><strong>Camera Scanner Viewfinder (SCR-33 / 78:2354):</strong> Live CameraX preview, khung căn chỉnh hóa đơn, nút chụp ảnh, bật/tắt Flash, đổi ống kính Kính trước/sau</li>
+            <li><strong>Receipt Review & OCR (SCR-40 / 78:2593):</strong> Xem lại ảnh, xoay ảnh 90°, bóc tách chữ tự động bằng Google ML Kit OCR, sửa thông tin nháp và xem văn bản gốc</li>
+            <li><strong>AI Confirmation (SCR-41 / 79:2694):</strong> Xem lại thumbnail hóa đơn, điền số tiền, tên cửa hàng, ngày tháng, chọn danh mục chi tiêu, chọn ví và ghi chú</li>
+            <li><strong>Save Success Dialog (SCR-18 / 79:2825):</strong> Modal đè trên màn hình AI Confirmation khi lưu thành công, nút "Xem giao dịch" mở đúng trang chi tiết ID vừa lưu</li>
+            <li><strong>Snap Inbox (SCR-42 / 79:3002):</strong> Thẻ tổng quan ảnh chờ, danh sách ảnh, lọc trạng thái và nút mở Camera chụp mới</li>
+        </ul>
+    </div>
+
+    <div class="section-title">1. Camera Viewfinder & Permission (SCR-33)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6b/camera-permission-light.png" alt="Camera Permission">
+            <div class="card-body">
+                <div class="card-title">Cấp quyền Camera — Permission Education</div>
+                <div class="card-desc">Giao diện hướng dẫn cấp quyền trước khi sử dụng ống kính</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/camera-viewfinder-light.png" alt="Camera Viewfinder Light">
+            <div class="card-body">
+                <div class="card-title">Camera Viewfinder — Frame Ống kính Live</div>
+                <div class="card-desc">Khung căn chỉnh hóa đơn, nút chụp ảnh, nút Flash và đổi Camera</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/camera-viewfinder-dark.png" alt="Camera Viewfinder Dark">
+            <div class="card-body">
+                <div class="card-title">Camera Viewfinder — Dark Mode</div>
+                <div class="card-desc">Giao diện tối tương thích toàn bộ hệ thống</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">2. Receipt Review & ML Kit OCR (SCR-40)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6b/receipt-review-light.png" alt="Receipt Review Light">
+            <div class="card-body">
+                <div class="card-title">Xem lại hóa đơn & OCR — Light Mode</div>
+                <div class="card-desc">Ảnh xem lại, nút xoay 90°, nhãn tin cậy AI và các ô thông tin bóc tách</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/receipt-review-dark.png" alt="Receipt Review Dark">
+            <div class="card-body">
+                <div class="card-title">Xem lại hóa đơn & OCR — Dark Mode</div>
+                <div class="card-desc">Hiển thị chuẩn màu nền tối</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">3. AI Confirmation & Form (SCR-41)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6b/ai-confirmation-light.png" alt="AI Confirmation Light">
+            <div class="card-body">
+                <div class="card-title">Xác nhận giao dịch AI — Initial Draft</div>
+                <div class="card-desc">Thẻ ảnh hóa đơn thu nhỏ và các trường dữ liệu được điền sẵn</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/ai-confirmation-configured.png" alt="AI Confirmation Configured">
+            <div class="card-body">
+                <div class="card-title">Xác nhận giao dịch AI — Chọn danh mục & ví</div>
+                <div class="card-desc">Đã gắn danh mục "Ăn uống" và ví "Tiền mặt" hợp lệ trước khi lưu</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/ai-confirmation-dark.png" alt="AI Confirmation Dark">
+            <div class="card-body">
+                <div class="card-title">Xác nhận giao dịch AI — Dark Mode</div>
+                <div class="card-desc">Giao diện tối tương thích toàn bộ hệ thống</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">4. Save Success Dialog (SCR-18)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6b/save-success-dialog-light.png" alt="Save Success Dialog">
+            <div class="card-body">
+                <div class="card-title">Hộp thoại Lưu thành công — Modal (Figma 79:2825)</div>
+                <div class="card-desc">Modal nổi hiển thị số tiền, tên giao dịch, linh vật và nút điều hướng</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/transaction-detail-from-success.png" alt="Transaction Detail">
+            <div class="card-body">
+                <div class="card-title">Chi tiết giao dịch — Sau khi lưu thành công</div>
+                <div class="card-desc">Mở đúng chi tiết ID giao dịch vừa được tạo từ AI Confirmation</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">5. Snap Inbox (SCR-42)</div>
+    <div class="grid">
+        <div class="card">
+            <img src="../screenshots/group6b/snap-inbox-light.png" alt="Snap Inbox Light">
+            <div class="card-body">
+                <div class="card-title">Snap Inbox — Light Mode</div>
+                <div class="card-desc">Kho ảnh hóa đơn chờ xử lý, tabs phân loại và nút chụp ảnh mới</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="../screenshots/group6b/snap-inbox-dark.png" alt="Snap Inbox Dark">
+            <div class="card-body">
+                <div class="card-title">Snap Inbox — Dark Mode</div>
+                <div class="card-desc">Hiển thị chuẩn màu nền tối</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

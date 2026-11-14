@@ -1,0 +1,134 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/7458af06-83e7-40a5-a1be-6bad227e5ad1";
+const imgImage1 = `${assetPathPrefix}/e3d5e.png`;
+const imgImage5 = `${assetPathPrefix}/f13fb.png`;
+const img08Onboarding031 = `${assetPathPrefix}/829f4.svg`;
+const imgVector = `${assetPathPrefix}/1d78a.svg`;
+const imgVector1 = `${assetPathPrefix}/2ef6c.svg`;
+const imgVector2 = `${assetPathPrefix}/0da40.svg`;
+const imgVector3 = `${assetPathPrefix}/13734.svg`;
+const imgVector4 = `${assetPathPrefix}/65831.svg`;
+const imgVector5 = `${assetPathPrefix}/ebdcd.svg`;
+const imgVector6 = `${assetPathPrefix}/a4ea5.svg`;
+const imgVector7 = `${assetPathPrefix}/a8b91.svg`;
+const imgVector8 = `${assetPathPrefix}/ceb0d.svg`;
+const imgVector9 = `${assetPathPrefix}/0b85f.svg`;
+const imgVector10 = `${assetPathPrefix}/c6ad9.svg`;
+const imgVector11 = `${assetPathPrefix}/aa1e9.svg`;
+const imgVector12 = `${assetPathPrefix}/e7593.svg`;
+const imgVector13 = `${assetPathPrefix}/7c5da.svg`;
+const imgVector14 = `${assetPathPrefix}/f554b.svg`;
+
+export default function Component08Onboarding031() {
+  return (
+    <div className="relative size-full" data-node-id="48:565" data-name="08_Onboarding_03 1">
+      <img alt="" className="absolute block inset-0 max-w-none size-full" src={img08Onboarding031} />
+      <div className="absolute inset-[-2.13%_-16.41%_79.38%_67.18%]" data-node-id="48:567" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
+      </div>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[2.73%_86.92%_95.38%_6.67%] leading-[normal] text-[12px] text-[color:var(--text\/primary,#292936)] whitespace-nowrap" data-node-id="48:568">
+        9:41
+      </p>
+      <div className="absolute inset-[3.32%_17.18%_95.97%_81.54%]" data-node-id="48:569" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
+      </div>
+      <div className="absolute inset-[2.96%_15.13%_95.97%_83.59%]" data-node-id="48:570" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector2} />
+      </div>
+      <div className="absolute inset-[2.61%_13.08%_95.97%_85.64%]" data-node-id="48:571" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector3} />
+      </div>
+      <div className="absolute inset-[2.84%_8.46%_96.45%_88.72%]" data-node-id="48:572" data-name="Vector">
+        <div className="absolute inset-[-14.17%_-7.73%]">
+          <img alt="" className="block max-w-none size-full" src={imgVector4} />
+        </div>
+      </div>
+      <div className="absolute inset-[2.96%_2.56%_95.97%_93.08%]" data-node-id="48:573" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector5} />
+      </div>
+      <a className="[word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold inset-[8.06%_11.79%_89.69%_76.41%] leading-[0] text-[14px] text-[color:var(--text\/secondary,#777890)] text-right whitespace-nowrap" data-node-id="48:574">
+        <p className="leading-[normal]">Bỏ qua</p>
+      </a>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[16.59%_19.62%_79.03%_19.62%] leading-[normal] text-[27px] text-[color:var(--text\/primary,#292936)] text-center whitespace-nowrap" data-node-id="48:575">
+        Nhớ bạn đã mua gì
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[23.34%_27.56%_74.41%_27.31%] leading-[normal] text-[14px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="48:576">
+        Lưu giao dịch kèm hình ảnh,
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Regular'] font-normal inset-[26.18%_22.44%_71.56%_22.44%] leading-[normal] text-[14px] text-[color:var(--text\/secondary,#777890)] text-center whitespace-nowrap" data-node-id="48:577">
+        tìm lại khoản chi chỉ trong vài giây.
+      </p>
+      <div className="absolute inset-[38.15%_13.85%_27.25%_11.28%]" data-node-id="48:578" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector6} />
+      </div>
+      <div className="absolute inset-[38.98%_57.44%_46.21%_8.97%]" data-node-id="48:579" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector7} />
+      </div>
+      <div className="absolute inset-[40.4%_60.51%_51.3%_12.05%]" data-node-id="48:580" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector8} />
+      </div>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[42.18%_69.74%_53.79%_21.54%] leading-[normal] text-[34px] text-[color:var(--text\/primary,#292936)] text-center whitespace-nowrap" data-node-id="48:581">
+        ☕
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[50.24%_79.49%_47.63%_12.82%] leading-[normal] text-[13px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="48:582">
+        Cafe
+      </p>
+      <div className="absolute inset-[41.11%_9.49%_44.08%_56.92%]" data-node-id="48:583" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector7} />
+      </div>
+      <div className="absolute inset-[42.54%_12.56%_49.17%_60%]" data-node-id="48:584" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector9} />
+      </div>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[44.31%_22.31%_50.24%_70.26%] leading-[normal] text-[34px] text-[color:var(--text\/primary,#292936)] text-center whitespace-nowrap" data-node-id="48:585">
+        ▣
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[52.37%_23.59%_45.5%_60.77%] leading-[normal] text-[13px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="48:586">
+        Shopping
+      </p>
+      <div className="absolute inset-[65.17%_14.62%_20.02%_51.79%]" data-node-id="48:587" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector7} />
+      </div>
+      <div className="absolute inset-[66.59%_17.69%_25.12%_54.87%]" data-node-id="48:588" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector10} />
+      </div>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[68.36%_27.44%_26.18%_65.13%] leading-[normal] text-[34px] text-[color:var(--text\/primary,#292936)] text-center whitespace-nowrap" data-node-id="48:589">
+        ▧
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold inset-[76.42%_31.03%_21.45%_55.64%] leading-[normal] text-[13px] text-[color:var(--text\/secondary,#777890)] whitespace-nowrap" data-node-id="48:590">
+        Hóa đơn
+      </p>
+      <div className="absolute inset-[89.28%_55.77%_9.66%_41.92%]" data-node-id="48:592" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector11} />
+      </div>
+      <div className="absolute inset-[89.28%_50.13%_9.66%_47.56%]" data-node-id="48:593" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector11} />
+      </div>
+      <div className="absolute inset-[89.28%_44.49%_9.66%_53.21%]" data-node-id="48:594" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector12} />
+      </div>
+      <a className="absolute block cursor-pointer inset-[86.73%_5.64%_7.11%_81.03%]" data-node-id="48:595" data-name="Vector">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector13} />
+      </a>
+      <div className="absolute inset-[88.86%_9.74%_9.24%_84.87%]" data-node-id="48:596" data-name="Vector">
+        <div className="absolute inset-[-8.12%_-6.19%]">
+          <img alt="" className="block max-w-none size-full" src={imgVector14} />
+        </div>
+      </div>
+      <div className="absolute aspect-[1412/1114] left-[63.08%] right-[17.69%] top-[361px]" data-node-id="49:9" data-name="image 1">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} />
+      </div>
+      <div className="absolute aspect-[1254/1254] left-[60.77%] right-[26.15%] top-[571px]" data-node-id="87:673" data-name="image 5">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage5} />
+      </div>
+      <a className="absolute bg-[rgba(255,255,255,0)] block cursor-pointer h-[48px] left-[286px] top-[54px] w-[88px]" data-node-id="2160:13" data-name="Hit area / Skip onboarding" />
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

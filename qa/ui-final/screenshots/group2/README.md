@@ -1,0 +1,1 @@
+New full-window captures from production MainActivity and MoneyLensNavHost with namespaced real SharedPreferences fixture and original app assets. Existing app preference maps are asserted unchanged. Figma source contexts and PNG base64 originals are under ../../group2/figma/.

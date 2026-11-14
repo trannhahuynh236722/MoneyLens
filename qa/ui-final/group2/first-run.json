@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Shell session 'shell-27' not found (it may have already finished and been cleaned up). Active sessions: [shell-6, shell-29, shell-30, shell-31, shell-32]"
+    }
+  ],
+  "isError": true
+}

@@ -1,0 +1,47 @@
+{
+  "fileKey": "CmDmzWMP3cNRcMowllAMQH",
+  "date": "2026-11-06",
+  "method": "Read-only Plugin API: load exact source font, exportAsync PNG at scale 3. Exact original bytes stored as Base64 for IDE-safe import; decoded off main thread.",
+  "sizing": "Auth width/height below are source text boxes. PNG export is cropped to visible glyph bounds. Runtime uses absoluteRenderBounds: person 10.68x12.83, password 13.16x12.73, login-back 10.32x16.22 dp; email 17x17 dp.",
+  "artwork": [
+    {
+      "file": "cafe-original.png.base64",
+      "node": "48:581",
+      "frame": "48:565",
+      "sourceBounds": {
+        "x": 84,
+        "y": 356,
+        "width": 34,
+        "height": 34
+      },
+      "pngWidth": 102,
+      "pngHeight": 102,
+      "bytes": 13395,
+      "note": "Asset-download endpoint returned blank 190-byte PNG. Loaded-font Plugin API export returned visible colored cup and steam."
+    },
+    {
+      "file": "auth-person-original.png.base64",
+      "node": "49:32",
+      "width": 17,
+      "height": 23
+    },
+    {
+      "file": "auth-email-original.png.base64",
+      "node": "49:35",
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "auth-password-original.png.base64",
+      "node": "49:38",
+      "width": 15,
+      "height": 23
+    },
+    {
+      "file": "auth-login-back-original.png.base64",
+      "node": "4:84",
+      "width": 32,
+      "height": 46
+    }
+  ]
+}

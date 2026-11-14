@@ -1,0 +1,110 @@
+const assetPathPrefix = "https://www.figma.com/api/mcp/asset/0df274ed-0969-4eed-968a-9d0a8b161f14";
+const imgPastelDecorativeCircle = `${assetPathPrefix}/ca5f4.svg`;
+const imgPastelDecorativeCircle1 = `${assetPathPrefix}/1479b.svg`;
+const imgPastelDecorativeCircle2 = `${assetPathPrefix}/b7907.svg`;
+const imgPastelDecorativeCircle3 = `${assetPathPrefix}/a5485.svg`;
+const imgPastelDecorativeCircle4 = `${assetPathPrefix}/a6c24.svg`;
+const imgEllipse1 = `${assetPathPrefix}/65157.svg`;
+const imgEllipse3 = `${assetPathPrefix}/836d7.svg`;
+const imgEllipse7 = `${assetPathPrefix}/63148.svg`;
+const imgEllipse5 = `${assetPathPrefix}/aed5e.svg`;
+const imgEllipse4 = `${assetPathPrefix}/25e6c.svg`;
+const imgEllipse6 = `${assetPathPrefix}/010f0.svg`;
+const imgPastelDecorativeCircle5 = `${assetPathPrefix}/b2d5b.svg`;
+
+export default function Screen2Onboarding01() {
+  return (
+    <div className="bg-gradient-to-b from-[var(--bg\/gradient-start,#b8a9ed)] overflow-clip relative rounded-[27px] size-full to-[var(--bg\/gradient-end,#fffdf9)] via-[45%] via-[var(--bg\/gradient-mid,#f2e5f4)]" data-node-id="4:37" data-name="Screen / 2 - Onboarding 01">
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[25px] text-[12px] text-[color:var(--text\/primary,#292936)] top-[17px] w-[80px]" data-node-id="4:38">
+        9:41
+      </p>
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[302px] text-[12px] text-[color:var(--text\/primary,#292936)] top-[17px] w-[64px] whitespace-pre-wrap" data-node-id="4:39">{`▂  ▰  ▰`}</p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:ExtraBold'] font-extrabold leading-[normal] left-[195px] text-[31px] text-[color:var(--text\/primary,#292936)] text-center top-[139px] w-[322px]" data-node-id="4:41">
+        Quản lý tiền
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:ExtraBold'] font-extrabold leading-[normal] left-[195px] text-[31px] text-[color:var(--text\/primary,#292936)] text-center top-[181px] w-[322px]" data-node-id="4:42">
+        dễ dàng hơn
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[195px] text-[16px] text-[color:var(--text\/secondary,#777890)] text-center top-[238px] w-[330px]" data-node-id="4:43">
+        Thu chi rõ ràng, dễ kiểm soát
+      </p>
+      <p className="-translate-x-1/2 [word-break:break-word] absolute font-['Manrope:Medium'] font-medium leading-[normal] left-[195px] text-[16px] text-[color:var(--text\/secondary,#777890)] text-center top-[264px] w-[330px]" data-node-id="4:44">
+        ngân sách trong một nơi.
+      </p>
+      <div className="absolute left-[23px] size-[335px] top-[333px]" data-node-id="4:45" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle} />
+      </div>
+      <div className="absolute left-[148px] size-[187px] top-[377px]" data-node-id="4:46" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle1} />
+      </div>
+      <div className="absolute bg-[var(--color\/surface,white)] h-[152px] left-[151px] rounded-[24px] top-[385px] w-[180px]" data-node-id="4:47" data-name="Editable chart card" />
+      <p className="[word-break:break-word] absolute font-['Manrope:Bold'] font-bold leading-[normal] left-[167px] text-[13px] text-[color:var(--text\/primary,#292936)] top-[406px] w-[148px]" data-node-id="4:48">
+        Thống kê chi tiêu
+      </p>
+      <div className="absolute bg-[var(--color\/pink,#e9acbb)] h-[63px] left-[172px] rounded-[5px] top-[491px] w-[15px]" data-node-id="4:49" data-name="Bar 0" />
+      <div className="absolute bg-[var(--color\/blue,#c9dceb)] h-[78px] left-[199px] rounded-[5px] top-[476px] w-[15px]" data-node-id="4:50" data-name="Bar 1" />
+      <div className="absolute bg-[var(--color\/green,#8fbc93)] h-[93px] left-[226px] rounded-[5px] top-[461px] w-[15px]" data-node-id="4:51" data-name="Bar 2" />
+      <div className="absolute bg-[var(--color\/peach,#fcebbf)] h-[63px] left-[253px] rounded-[5px] top-[491px] w-[15px]" data-node-id="4:52" data-name="Bar 3" />
+      <div className="absolute bg-[var(--color\/lavender,#ddd4f2)] h-[78px] left-[280px] rounded-[5px] top-[476px] w-[15px]" data-node-id="4:53" data-name="Bar 4" />
+      <div className="absolute left-[164px] size-[9px] top-[741px]" data-node-id="4:74" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle2} />
+      </div>
+      <div className="absolute left-[186px] size-[7px] top-[741px]" data-node-id="4:75" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle3} />
+      </div>
+      <div className="absolute left-[208px] size-[7px] top-[741px]" data-node-id="4:76" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle3} />
+      </div>
+      <a className="absolute block cursor-pointer left-[310px] size-[56px] top-[720px]" data-node-id="4:78" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle4} />
+      </a>
+      <a className="-translate-x-1/2 [word-break:break-word] absolute block cursor-pointer font-['Manrope:Bold'] font-bold leading-[0] left-[337.5px] text-[29px] text-[color:var(--color\/surface,white)] text-center top-[727px] w-[43px]" data-node-id="4:79">
+        <p className="leading-[normal]">→</p>
+      </a>
+      <div className="absolute left-[19px] size-[180px] top-[547px]" data-node-id="32:42">
+        <div className="absolute inset-[55.86%_63.08%_5%_0.96%]">
+          <img alt="" className="block max-w-none size-full" src={imgEllipse1} />
+        </div>
+      </div>
+      <div className="absolute left-[19px] size-[180px] top-[547px]" data-node-id="32:44">
+        <div className="absolute bottom-1/2 left-1/2 right-0 top-0">
+          <img alt="" className="block max-w-none size-full" src={imgEllipse3} />
+        </div>
+      </div>
+      <div className="absolute left-[19px] size-[180px] top-[547px]" data-node-id="34:56">
+        <div className="absolute inset-[49.94%_0_0_28.47%]">
+          <img alt="" className="block max-w-none size-full" src={imgEllipse7} />
+        </div>
+      </div>
+      <div className="absolute left-[19px] size-[180px] top-[547px]" data-node-id="32:46">
+        <div className="absolute inset-[24.16%_75.68%_38%_0]">
+          <img alt="" className="block max-w-none size-full" src={imgEllipse5} />
+        </div>
+      </div>
+      <div className="absolute left-[19px] size-[180px] top-[547px]" data-node-id="32:45">
+        <div className="absolute bottom-[61.92%] left-[4.12%] right-1/2 top-0">
+          <img alt="" className="block max-w-none size-full" src={imgEllipse4} />
+        </div>
+      </div>
+      <div className="absolute h-[42.5px] left-[291.5px] top-[4.5px] w-[98.5px]" data-node-id="34:53">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgEllipse6} />
+      </div>
+      <a className="-translate-x-full [word-break:break-word] absolute block cursor-pointer font-['Manrope:SemiBold'] font-semibold leading-[0] left-[365px] text-[14px] text-[color:var(--color\/background,#fafaf7)] text-right top-[16px] w-[68px]" data-node-id="4:40">
+        <p className="leading-[normal]">Bỏ qua</p>
+      </a>
+      <div className="absolute h-[286px] left-[280px] top-[72px] w-[285px]" data-node-id="34:55" data-name="Pastel decorative circle">
+        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgPastelDecorativeCircle5} />
+      </div>
+      <a className="absolute bg-[rgba(255,255,255,0)] block cursor-pointer h-[48px] left-[286px] top-[5px] w-[88px]" data-node-id="2160:9" data-name="Hit area / Skip onboarding" />
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+The generated code contains image and SVG URL constants, e.g. const image = `${assetPathPrefix}/<asset file name>`, where assetPathPrefix is declared once at the top of the code and every asset URL interpolates it. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

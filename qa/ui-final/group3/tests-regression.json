@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"exitCode\": \"0\",\n  \"status\": \"finished\",\n  \"signal\": \"(none)\",\n  \"command\": \"adb -s emulator-5556 shell am instrument -w -e class com.moneylens.app.Group3UiTest,com.moneylens.app.Group2AppUiTest,com.moneylens.app.BottomNavigationUiAuditTest,com.moneylens.app.TransactionSafetyGateTest com.moneylens.app.test/androidx.test.runner.AndroidJUnitRunner\",\n  \"directory\": \"D:/doan2\",\n  \"stdout\": \"(no new output since last read)\",\n  \"stderr\": \"(captured in stdout)\",\n  \"screen\": \"com.moneylens.app.Group3UiTest:........\\ncom.moneylens.app.Group2AppUiTest:.....\\ncom.moneylens.app.BottomNavigationUiAuditTest:...\\ncom.moneylens.app.TransactionSafetyGateTest:...........\\n\\nTime: 99.512\\n\\nOK (27 tests)\",\n  \"error\": \"(none)\",\n  \"isSandboxed\": false,\n  \"isTruncated\": false,\n  \"totalLines\": 0,\n  \"wallTimeMs\": 101215,\n  \"outputFile\": \"C:\\\\Users\\\\Tran Huynh Chi\\\\.android\\\\studio\\\\agent\\\\conversations\\\\MoneyLens-73077aab0d5a797faf3f2aeddb4390\\\\b32a9bd2-8145-46c2-b47e-4e7a09019d64\\\\session\\\\agent\\\\shell-logs\\\\shell-67.log\",\n  \"hint\": \"The full, un-truncated output is available on disk at `C:\\\\Users\\\\Tran Huynh Chi\\\\.android\\\\studio\\\\agent\\\\conversations\\\\MoneyLens-73077aab0d5a797faf3f2aeddb4390\\\\b32a9bd2-8145-46c2-b47e-4e7a09019d64\\\\session\\\\agent\\\\shell-logs\\\\shell-67.log`.\"\n}"
+    }
+  ],
+  "isError": false
+}
