@@ -18,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.moneylens.app.ui.components.*
+import com.moneylens.app.ui.screens.savings.SavingsReminder
 
 /** Permission reflects Android state. Reminder scheduling is deliberately unavailable. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,6 +36,9 @@ fun NotificationSettingsScreen(onBack: () -> Unit, onPermission: () -> Unit) {
     }
     var notice by remember { mutableStateOf<String?>(null) }
     var quiet by remember { mutableStateOf(false) }
+    var savingsEnabled by remember { mutableStateOf(SavingsReminder.enabled(context)) }
+    var reminderHour by remember { mutableIntStateOf(SavingsReminder.hour(context)) }
+    var reminderMinute by remember { mutableIntStateOf(SavingsReminder.minute(context)) }
     MoneyLensBackground {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(23.dp, 16.dp, 23.dp, 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -56,7 +60,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit, onPermission: () -> Unit) {
                     }
                     Box(Modifier.size(82.dp)) {
                         FigmaAsset("8116d.svg", Modifier.fillMaxSize())
-                        FigmaAsset("96b1e.png", Modifier.align(Alignment.Center).size(77.dp, 78.dp))
+                        FigmaAsset("moneylens_buddy_white.png", Modifier.align(Alignment.Center).size(77.dp, 78.dp))
                         FigmaAsset("1a09f.svg", Modifier.align(Alignment.TopEnd).size(14.dp))
                     }
                 }
@@ -71,13 +75,34 @@ fun NotificationSettingsScreen(onBack: () -> Unit, onPermission: () -> Unit) {
                     Text(if (permissionGranted) "Đã cấp quyền" else "Chưa cấp quyền", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } }
-            item { Row(Modifier.fillMaxWidth()) { Text("Nhắc nhở cho bạn", Modifier.weight(1f), fontSize = 16.2.sp, fontWeight = FontWeight.Bold); Text("4 loại", fontSize = 10.2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+            item {
+                Surface(shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text("Nhắc mục tiêu tiết kiệm mỗi ngày", fontWeight = FontWeight.Bold)
+                                Text("Một lời nhắc nhẹ nhàng, không chứa dữ liệu tài khoản", fontSize = 11.sp)
+                            }
+                            Switch(checked = savingsEnabled, onCheckedChange = {
+                                SavingsReminder.set(context, it, reminderHour, reminderMinute)
+                                savingsEnabled = it
+                            })
+                        }
+                        TextButton(onClick = {
+                            android.app.TimePickerDialog(context, { _, h, m ->
+                                reminderHour = h; reminderMinute = m
+                                SavingsReminder.set(context, savingsEnabled, h, m)
+                            }, reminderHour, reminderMinute, true).show()
+                        }) { Text("Giờ nhắc: %02d:%02d".format(reminderHour, reminderMinute)) }
+                    }
+                }
+            }
+            item { Row(Modifier.fillMaxWidth()) { Text("Nhắc nhở cho bạn", Modifier.weight(1f), fontSize = 16.2.sp, fontWeight = FontWeight.Bold); Text("3 loại", fontSize = 10.2.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
             item { Surface(shape = RoundedCornerShape(22.dp), color = MaterialTheme.colorScheme.surface) {
                 Column(Modifier.padding(horizontal = 12.dp)) {
                     val rows = listOf(
                         Triple("Giao dịch", "Khi có khoản thu / chi mới", "ac435.svg"),
                         Triple("Ngân sách", "Khi sắp chạm giới hạn chi", "06fd5.svg"),
-                        Triple("Mục tiêu tiết kiệm", "Nhắc bạn góp tiền đúng kế hoạch", "34fc3.svg"),
                         Triple("Tổng kết hằng tuần", "Báo cáo ngắn mỗi cuối tuần", "063e8.svg"))
                     val tiles = listOf("c6cec.svg", "17796.svg", "b3516.svg", "112f6.svg")
                     rows.forEachIndexed { index, (title, subtitle, icon) ->
@@ -94,9 +119,9 @@ fun NotificationSettingsScreen(onBack: () -> Unit, onPermission: () -> Unit) {
                     NotificationRow("Tin mới & cập nhật", "Thông tin về tính năng mới", "4952d.svg", "553e9.svg") { notice = "Tin mới & cập nhật chưa hỗ trợ. Không đăng ký nhận tin." }
                 }
             } }
-            item { Button(onClick = { notice = "Chưa hỗ trợ lưu cài đặt nhắc nhở. Quyền Android được quản lý riêng; không có lịch thông báo nào được tạo." },
+            item { Button(onClick = { notice = "Cài đặt nhắc mục tiêu đã được lưu tự động. Các loại thông báo khác chưa hỗ trợ lịch nhắc." },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 53.dp), shape = RoundedCornerShape(14.dp)) { Text("Lưu thay đổi", fontWeight = FontWeight.Bold) } }
-            item { Text("Nhắc nhở tự động chưa được hỗ trợ. Bạn có thể quản lý quyền thông báo Android bất cứ lúc nào.", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item { Text("Nhắc mục tiêu tiết kiệm được lưu trên thiết bị. Quyền thông báo Android được quản lý riêng.", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
     notice?.let { MoneyLensNotice(it) { notice = null } }

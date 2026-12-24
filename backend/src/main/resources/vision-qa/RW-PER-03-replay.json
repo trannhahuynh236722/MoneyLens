@@ -1,0 +1,14 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"captureType\": \"PRODUCT\",\n  \"name\": \"Xịt khóa nền Sea Makeup\",\n  \"type\": \"Xịt khóa nền\",\n  \"category\": \"212\",\n  \"brand\": \"Sea Makeup\",\n  \"description\": \"Bình xịt khóa nền trang điểm màu hồng nhạt, dung tích 100 ml / 3.51 fl. oz, có chữ in màu tối 'Sea Makeup' và 'Stayput Glow Fix Setting Spray'.\",\n  \"priceEvidencePresent\": false,\n  \"visiblePriceText\": \"\"\n}"
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ]
+}

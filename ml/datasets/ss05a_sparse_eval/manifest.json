@@ -1,0 +1,1803 @@
+{
+  "benchmark_name": "ss05a_sparse_eval",
+  "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST",
+  "disclaimer": "Synthetic tabletop compositions from MIT GroceryStoreDataset test split; not real-world camera scenes.",
+  "scenes": [
+    {
+      "scene_id": "sparse_000",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_000_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_001",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_001_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_002",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_002_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_003",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_003_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_004",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_004_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_005",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_005_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_006",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_006_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_007",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_007_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_008",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_008_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_009",
+      "bucket": "negative_0",
+      "num_items": 0,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_009_negative_0.jpg",
+      "bboxes": [],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_010",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_010_single_1.jpg",
+      "bboxes": [
+        [
+          0.30312,
+          0.24063,
+          0.93437,
+          0.87187
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_011",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_011_single_1.jpg",
+      "bboxes": [
+        [
+          0.25,
+          0.18438,
+          0.90312,
+          0.8375
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_012",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_012_single_1.jpg",
+      "bboxes": [
+        [
+          0.49375,
+          0.2875,
+          0.92188,
+          0.71562
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_013",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_013_single_1.jpg",
+      "bboxes": [
+        [
+          0.14062,
+          0.375,
+          0.68125,
+          0.91563
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_014",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_014_single_1.jpg",
+      "bboxes": [
+        [
+          0.35938,
+          0.5,
+          0.6625,
+          0.80312
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_015",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_015_single_1.jpg",
+      "bboxes": [
+        [
+          0.45312,
+          0.24063,
+          0.86875,
+          0.65625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_016",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_016_single_1.jpg",
+      "bboxes": [
+        [
+          0.2375,
+          0.42188,
+          0.63438,
+          0.81875
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_017",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_017_single_1.jpg",
+      "bboxes": [
+        [
+          0.025,
+          0.35313,
+          0.62187,
+          0.95
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_018",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_018_single_1.jpg",
+      "bboxes": [
+        [
+          0.15313,
+          0.275,
+          0.77187,
+          0.89375
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_019",
+      "bucket": "single_1",
+      "num_items": 1,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_019_single_1.jpg",
+      "bboxes": [
+        [
+          0.51562,
+          0.16562,
+          0.97813,
+          0.62813
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_020",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_020_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.2875,
+          0.26562,
+          0.69375,
+          0.67188
+        ],
+        [
+          0.5,
+          0.56563,
+          0.84375,
+          0.90938
+        ],
+        [
+          0.6125,
+          0.1,
+          0.86875,
+          0.35625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_021",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_021_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.09062,
+          0.12812,
+          0.50938,
+          0.54688
+        ],
+        [
+          0.03125,
+          0.62187,
+          0.29688,
+          0.8875
+        ],
+        [
+          0.27813,
+          0.44062,
+          0.70937,
+          0.87187
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_022",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_022_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.5125,
+          0.04063,
+          0.90625,
+          0.43438
+        ],
+        [
+          0.14062,
+          0.225,
+          0.5625,
+          0.64687
+        ],
+        [
+          0.37812,
+          0.52187,
+          0.75625,
+          0.9
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_023",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_023_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.39687,
+          0.51875,
+          0.65938,
+          0.78125
+        ],
+        [
+          0.61562,
+          0.54688,
+          0.98125,
+          0.9125
+        ],
+        [
+          0.09375,
+          0.17188,
+          0.525,
+          0.60313
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_024",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_024_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.57188,
+          0.12812,
+          0.88438,
+          0.44062
+        ],
+        [
+          0.12812,
+          0.67188,
+          0.38125,
+          0.925
+        ],
+        [
+          0.27187,
+          0.425,
+          0.66875,
+          0.82188
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_025",
+      "bucket": "sparse_2_3",
+      "num_items": 2,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_025_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.0625,
+          0.32812,
+          0.42188,
+          0.6875
+        ],
+        [
+          0.36562,
+          0.04375,
+          0.63438,
+          0.3125
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_026",
+      "bucket": "sparse_2_3",
+      "num_items": 2,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_026_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.25312,
+          0.075,
+          0.68437,
+          0.50625
+        ],
+        [
+          0.25625,
+          0.47813,
+          0.62813,
+          0.85
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_027",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_027_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.30938,
+          0.1625,
+          0.65,
+          0.50313
+        ],
+        [
+          0.63438,
+          0.09688,
+          0.94063,
+          0.40313
+        ],
+        [
+          0.05,
+          0.57188,
+          0.44062,
+          0.9625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_028",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_028_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.2875,
+          0.42812,
+          0.59062,
+          0.73125
+        ],
+        [
+          0.52812,
+          0.51562,
+          0.875,
+          0.8625
+        ],
+        [
+          0.06875,
+          0.625,
+          0.40937,
+          0.96562
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_029",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_029_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.54375,
+          0.25,
+          0.88125,
+          0.5875
+        ],
+        [
+          0.14062,
+          0.22812,
+          0.37188,
+          0.45937
+        ],
+        [
+          0.5,
+          0.525,
+          0.91875,
+          0.94375
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_030",
+      "bucket": "sparse_2_3",
+      "num_items": 2,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_030_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.62813,
+          0.38125,
+          0.9375,
+          0.69063
+        ],
+        [
+          0.59375,
+          0.04375,
+          0.8875,
+          0.3375
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_031",
+      "bucket": "sparse_2_3",
+      "num_items": 2,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_031_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.23125,
+          0.4625,
+          0.64687,
+          0.87813
+        ],
+        [
+          0.12812,
+          0.0375,
+          0.48438,
+          0.39375
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_032",
+      "bucket": "sparse_2_3",
+      "num_items": 2,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_032_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.65312,
+          0.5,
+          0.89062,
+          0.7375
+        ],
+        [
+          0.66563,
+          0.08438,
+          0.9125,
+          0.33125
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_033",
+      "bucket": "sparse_2_3",
+      "num_items": 2,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_033_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.46563,
+          0.38438,
+          0.74687,
+          0.66563
+        ],
+        [
+          0.0875,
+          0.55625,
+          0.50938,
+          0.97813
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_034",
+      "bucket": "sparse_2_3",
+      "num_items": 3,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_034_sparse_2_3.jpg",
+      "bboxes": [
+        [
+          0.13125,
+          0.525,
+          0.46875,
+          0.8625
+        ],
+        [
+          0.125,
+          0.09375,
+          0.43125,
+          0.4
+        ],
+        [
+          0.45937,
+          0.49375,
+          0.80625,
+          0.84062
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_035",
+      "bucket": "basket_4_6",
+      "num_items": 5,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_035_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.2,
+          0.43125,
+          0.48125,
+          0.7125
+        ],
+        [
+          0.42188,
+          0.63438,
+          0.64687,
+          0.85938
+        ],
+        [
+          0.675,
+          0.64687,
+          0.94063,
+          0.9125
+        ],
+        [
+          0.68125,
+          0.25938,
+          0.875,
+          0.45312
+        ],
+        [
+          0.55937,
+          0.50938,
+          0.725,
+          0.675
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_036",
+      "bucket": "basket_4_6",
+      "num_items": 4,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_036_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.5625,
+          0.2875,
+          0.76875,
+          0.49375
+        ],
+        [
+          0.11563,
+          0.49688,
+          0.41875,
+          0.8
+        ],
+        [
+          0.27187,
+          0.12812,
+          0.58437,
+          0.44062
+        ],
+        [
+          0.66563,
+          0.45937,
+          0.94375,
+          0.7375
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_037",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_037_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.5,
+          0.27813,
+          0.8125,
+          0.59062
+        ],
+        [
+          0.23125,
+          0.1375,
+          0.53438,
+          0.44062
+        ],
+        [
+          0.04063,
+          0.6375,
+          0.3125,
+          0.90938
+        ],
+        [
+          0.625,
+          0.66875,
+          0.925,
+          0.96875
+        ],
+        [
+          0.1625,
+          0.3875,
+          0.45937,
+          0.68437
+        ],
+        [
+          0.35,
+          0.55,
+          0.66563,
+          0.86562
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_038",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_038_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.4625,
+          0.54688,
+          0.6875,
+          0.77187
+        ],
+        [
+          0.02813,
+          0.04375,
+          0.30938,
+          0.325
+        ],
+        [
+          0.15937,
+          0.35,
+          0.34687,
+          0.5375
+        ],
+        [
+          0.7625,
+          0.70625,
+          0.97188,
+          0.91563
+        ],
+        [
+          0.42188,
+          0.7875,
+          0.59062,
+          0.95625
+        ],
+        [
+          0.6375,
+          0.46563,
+          0.825,
+          0.65312
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_039",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_039_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.51875,
+          0.15937,
+          0.74062,
+          0.38125
+        ],
+        [
+          0.49688,
+          0.64375,
+          0.7875,
+          0.93437
+        ],
+        [
+          0.34375,
+          0.45937,
+          0.5375,
+          0.65312
+        ],
+        [
+          0.75938,
+          0.39375,
+          0.95312,
+          0.5875
+        ],
+        [
+          0.1125,
+          0.11563,
+          0.37188,
+          0.375
+        ],
+        [
+          0.0625,
+          0.59688,
+          0.35,
+          0.88438
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_040",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_040_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.44375,
+          0.59688,
+          0.70937,
+          0.8625
+        ],
+        [
+          0.69688,
+          0.38125,
+          0.96875,
+          0.65312
+        ],
+        [
+          0.40313,
+          0.34063,
+          0.6625,
+          0.6
+        ],
+        [
+          0.04688,
+          0.65625,
+          0.25625,
+          0.86562
+        ],
+        [
+          0.18125,
+          0.21563,
+          0.39687,
+          0.43125
+        ],
+        [
+          0.61562,
+          0.14062,
+          0.78125,
+          0.30625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_041",
+      "bucket": "basket_4_6",
+      "num_items": 4,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_041_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.64687,
+          0.67812,
+          0.84062,
+          0.87187
+        ],
+        [
+          0.40937,
+          0.17813,
+          0.60938,
+          0.37812
+        ],
+        [
+          0.325,
+          0.6625,
+          0.55625,
+          0.89375
+        ],
+        [
+          0.66563,
+          0.24688,
+          0.825,
+          0.40625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_042",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_042_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.625,
+          0.425,
+          0.87813,
+          0.67812
+        ],
+        [
+          0.53125,
+          0.60313,
+          0.70312,
+          0.775
+        ],
+        [
+          0.21563,
+          0.36875,
+          0.43438,
+          0.5875
+        ],
+        [
+          0.59688,
+          0.04688,
+          0.88438,
+          0.33437
+        ],
+        [
+          0.08125,
+          0.575,
+          0.3625,
+          0.85625
+        ],
+        [
+          0.20938,
+          0.07187,
+          0.44688,
+          0.30938
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_043",
+      "bucket": "basket_4_6",
+      "num_items": 5,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_043_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.3625,
+          0.22187,
+          0.62813,
+          0.4875
+        ],
+        [
+          0.05,
+          0.06563,
+          0.36562,
+          0.38125
+        ],
+        [
+          0.5,
+          0.45625,
+          0.76562,
+          0.72188
+        ],
+        [
+          0.375,
+          0.65312,
+          0.6375,
+          0.91563
+        ],
+        [
+          0.14375,
+          0.5625,
+          0.34375,
+          0.7625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_044",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_044_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.5,
+          0.56875,
+          0.71875,
+          0.7875
+        ],
+        [
+          0.26562,
+          0.55,
+          0.44062,
+          0.725
+        ],
+        [
+          0.23125,
+          0.25625,
+          0.53125,
+          0.55625
+        ],
+        [
+          0.53438,
+          0.27813,
+          0.82812,
+          0.57188
+        ],
+        [
+          0.025,
+          0.62187,
+          0.28125,
+          0.87813
+        ],
+        [
+          0.65938,
+          0.6375,
+          0.94688,
+          0.925
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_045",
+      "bucket": "basket_4_6",
+      "num_items": 4,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_045_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.52187,
+          0.25938,
+          0.84062,
+          0.57812
+        ],
+        [
+          0.14688,
+          0.31875,
+          0.36875,
+          0.54063
+        ],
+        [
+          0.63438,
+          0.53438,
+          0.95,
+          0.85
+        ],
+        [
+          0.26875,
+          0.5625,
+          0.575,
+          0.86875
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_046",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_046_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.325,
+          0.03438,
+          0.5875,
+          0.29688
+        ],
+        [
+          0.74062,
+          0.09375,
+          0.91875,
+          0.27187
+        ],
+        [
+          0.09062,
+          0.5875,
+          0.39687,
+          0.89375
+        ],
+        [
+          0.52187,
+          0.55312,
+          0.7875,
+          0.81875
+        ],
+        [
+          0.05312,
+          0.0625,
+          0.23438,
+          0.24375
+        ],
+        [
+          0.20312,
+          0.1875,
+          0.36875,
+          0.35313
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_047",
+      "bucket": "basket_4_6",
+      "num_items": 5,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_047_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.34687,
+          0.15937,
+          0.54375,
+          0.35625
+        ],
+        [
+          0.53438,
+          0.65,
+          0.83125,
+          0.94688
+        ],
+        [
+          0.08125,
+          0.74687,
+          0.26875,
+          0.93437
+        ],
+        [
+          0.24063,
+          0.70312,
+          0.50938,
+          0.97188
+        ],
+        [
+          0.55312,
+          0.26875,
+          0.8,
+          0.51562
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_048",
+      "bucket": "basket_4_6",
+      "num_items": 4,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_048_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.2375,
+          0.4625,
+          0.475,
+          0.7
+        ],
+        [
+          0.05,
+          0.33437,
+          0.2375,
+          0.52187
+        ],
+        [
+          0.02813,
+          0.71562,
+          0.24375,
+          0.93125
+        ],
+        [
+          0.4375,
+          0.55312,
+          0.65,
+          0.76562
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_049",
+      "bucket": "basket_4_6",
+      "num_items": 6,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_049_basket_4_6.jpg",
+      "bboxes": [
+        [
+          0.48125,
+          0.6125,
+          0.7,
+          0.83125
+        ],
+        [
+          0.34063,
+          0.19062,
+          0.55,
+          0.4
+        ],
+        [
+          0.0625,
+          0.35938,
+          0.3375,
+          0.63438
+        ],
+        [
+          0.36562,
+          0.42188,
+          0.56875,
+          0.625
+        ],
+        [
+          0.11875,
+          0.6625,
+          0.34687,
+          0.89062
+        ],
+        [
+          0.03438,
+          0.04063,
+          0.25,
+          0.25625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_050",
+      "bucket": "crowded_7_10",
+      "num_items": 10,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_050_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.41875,
+          0.7125,
+          0.60313,
+          0.89687
+        ],
+        [
+          0.6875,
+          0.46875,
+          0.91875,
+          0.7
+        ],
+        [
+          0.12812,
+          0.7625,
+          0.3375,
+          0.97188
+        ],
+        [
+          0.425,
+          0.28125,
+          0.59375,
+          0.45
+        ],
+        [
+          0.0875,
+          0.025,
+          0.24688,
+          0.18438
+        ],
+        [
+          0.15313,
+          0.25,
+          0.28125,
+          0.37812
+        ],
+        [
+          0.72188,
+          0.7625,
+          0.9125,
+          0.95312
+        ],
+        [
+          0.68125,
+          0.06875,
+          0.88125,
+          0.26875
+        ],
+        [
+          0.2375,
+          0.08125,
+          0.44062,
+          0.28437
+        ],
+        [
+          0.06875,
+          0.53438,
+          0.30312,
+          0.76875
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_051",
+      "bucket": "crowded_7_10",
+      "num_items": 9,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_051_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.21563,
+          0.21875,
+          0.35,
+          0.35313
+        ],
+        [
+          0.34375,
+          0.50938,
+          0.53438,
+          0.7
+        ],
+        [
+          0.475,
+          0.11875,
+          0.68125,
+          0.325
+        ],
+        [
+          0.74375,
+          0.43125,
+          0.91875,
+          0.60625
+        ],
+        [
+          0.57812,
+          0.62187,
+          0.7875,
+          0.83125
+        ],
+        [
+          0.175,
+          0.44062,
+          0.38438,
+          0.65
+        ],
+        [
+          0.58125,
+          0.29688,
+          0.75938,
+          0.475
+        ],
+        [
+          0.39062,
+          0.74687,
+          0.52187,
+          0.87813
+        ],
+        [
+          0.05312,
+          0.175,
+          0.2125,
+          0.33437
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_052",
+      "bucket": "crowded_7_10",
+      "num_items": 7,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_052_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.74375,
+          0.01875,
+          0.89062,
+          0.16562
+        ],
+        [
+          0.45,
+          0.22812,
+          0.64375,
+          0.42188
+        ],
+        [
+          0.73438,
+          0.19062,
+          0.95937,
+          0.41563
+        ],
+        [
+          0.14375,
+          0.47813,
+          0.37812,
+          0.7125
+        ],
+        [
+          0.65,
+          0.43438,
+          0.79688,
+          0.58125
+        ],
+        [
+          0.35313,
+          0.05937,
+          0.525,
+          0.23125
+        ],
+        [
+          0.43438,
+          0.49062,
+          0.60625,
+          0.6625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_053",
+      "bucket": "crowded_7_10",
+      "num_items": 10,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_053_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.10625,
+          0.44062,
+          0.29688,
+          0.63125
+        ],
+        [
+          0.67188,
+          0.54063,
+          0.8875,
+          0.75625
+        ],
+        [
+          0.64687,
+          0.4125,
+          0.7875,
+          0.55312
+        ],
+        [
+          0.42812,
+          0.4625,
+          0.56563,
+          0.6
+        ],
+        [
+          0.4375,
+          0.69688,
+          0.61562,
+          0.875
+        ],
+        [
+          0.22187,
+          0.10312,
+          0.42812,
+          0.30938
+        ],
+        [
+          0.68437,
+          0.19687,
+          0.84688,
+          0.35938
+        ],
+        [
+          0.42188,
+          0.24688,
+          0.63125,
+          0.45625
+        ],
+        [
+          0.03125,
+          0.7875,
+          0.20312,
+          0.95937
+        ],
+        [
+          0.18125,
+          0.73125,
+          0.37812,
+          0.92812
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_054",
+      "bucket": "crowded_7_10",
+      "num_items": 7,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_054_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.46563,
+          0.7125,
+          0.7,
+          0.94688
+        ],
+        [
+          0.675,
+          0.81875,
+          0.80937,
+          0.95312
+        ],
+        [
+          0.22812,
+          0.24375,
+          0.375,
+          0.39062
+        ],
+        [
+          0.69063,
+          0.58437,
+          0.88125,
+          0.775
+        ],
+        [
+          0.52812,
+          0.35313,
+          0.69688,
+          0.52187
+        ],
+        [
+          0.73125,
+          0.075,
+          0.96875,
+          0.3125
+        ],
+        [
+          0.04375,
+          0.475,
+          0.27187,
+          0.70312
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_055",
+      "bucket": "crowded_7_10",
+      "num_items": 9,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_055_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.05312,
+          0.76562,
+          0.26562,
+          0.97813
+        ],
+        [
+          0.8125,
+          0.28125,
+          0.95937,
+          0.42812
+        ],
+        [
+          0.29063,
+          0.05,
+          0.5,
+          0.25938
+        ],
+        [
+          0.68125,
+          0.13125,
+          0.87813,
+          0.32812
+        ],
+        [
+          0.50938,
+          0.06563,
+          0.64062,
+          0.19687
+        ],
+        [
+          0.21875,
+          0.30312,
+          0.45625,
+          0.54063
+        ],
+        [
+          0.3375,
+          0.50625,
+          0.5375,
+          0.70625
+        ],
+        [
+          0.23438,
+          0.71562,
+          0.45625,
+          0.9375
+        ],
+        [
+          0.66875,
+          0.35625,
+          0.81563,
+          0.50313
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_056",
+      "bucket": "crowded_7_10",
+      "num_items": 9,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_056_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.54688,
+          0.45,
+          0.72813,
+          0.63125
+        ],
+        [
+          0.4,
+          0.74687,
+          0.625,
+          0.97188
+        ],
+        [
+          0.2375,
+          0.3875,
+          0.38125,
+          0.53125
+        ],
+        [
+          0.3875,
+          0.0625,
+          0.59375,
+          0.26875
+        ],
+        [
+          0.08125,
+          0.22187,
+          0.29688,
+          0.4375
+        ],
+        [
+          0.63125,
+          0.21875,
+          0.79063,
+          0.37812
+        ],
+        [
+          0.75938,
+          0.10312,
+          0.97188,
+          0.31562
+        ],
+        [
+          0.62187,
+          0.68125,
+          0.83437,
+          0.89375
+        ],
+        [
+          0.41875,
+          0.275,
+          0.61562,
+          0.47187
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_057",
+      "bucket": "crowded_7_10",
+      "num_items": 7,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_057_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.67188,
+          0.58437,
+          0.80937,
+          0.72188
+        ],
+        [
+          0.19687,
+          0.44375,
+          0.36875,
+          0.61562
+        ],
+        [
+          0.1125,
+          0.6375,
+          0.3,
+          0.825
+        ],
+        [
+          0.34375,
+          0.11875,
+          0.50938,
+          0.28437
+        ],
+        [
+          0.77812,
+          0.65625,
+          0.96562,
+          0.84375
+        ],
+        [
+          0.51562,
+          0.16875,
+          0.70625,
+          0.35938
+        ],
+        [
+          0.02813,
+          0.2125,
+          0.22187,
+          0.40625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_058",
+      "bucket": "crowded_7_10",
+      "num_items": 7,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_058_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.05937,
+          0.35,
+          0.275,
+          0.56563
+        ],
+        [
+          0.775,
+          0.32188,
+          0.95,
+          0.49688
+        ],
+        [
+          0.0875,
+          0.66563,
+          0.30625,
+          0.88438
+        ],
+        [
+          0.15625,
+          0.09062,
+          0.30312,
+          0.2375
+        ],
+        [
+          0.5125,
+          0.14375,
+          0.69063,
+          0.32188
+        ],
+        [
+          0.52812,
+          0.60625,
+          0.7125,
+          0.79063
+        ],
+        [
+          0.4375,
+          0.40313,
+          0.63438,
+          0.6
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    },
+    {
+      "scene_id": "sparse_059",
+      "bucket": "crowded_7_10",
+      "num_items": 8,
+      "image_path": "ml/datasets/ss05a_sparse_eval/images/sparse_059_crowded_7_10.jpg",
+      "bboxes": [
+        [
+          0.43125,
+          0.84375,
+          0.56563,
+          0.97813
+        ],
+        [
+          0.625,
+          0.37188,
+          0.83437,
+          0.58125
+        ],
+        [
+          0.40625,
+          0.3,
+          0.55937,
+          0.45312
+        ],
+        [
+          0.15,
+          0.28125,
+          0.31562,
+          0.44688
+        ],
+        [
+          0.15313,
+          0.0375,
+          0.30312,
+          0.1875
+        ],
+        [
+          0.44688,
+          0.5625,
+          0.61562,
+          0.73125
+        ],
+        [
+          0.8375,
+          0.59062,
+          0.97188,
+          0.725
+        ],
+        [
+          0.69063,
+          0.14062,
+          0.9125,
+          0.3625
+        ]
+      ],
+      "data_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST"
+    }
+  ]
+}

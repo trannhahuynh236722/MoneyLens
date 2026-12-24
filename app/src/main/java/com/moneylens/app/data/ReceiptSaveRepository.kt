@@ -1,6 +1,10 @@
 package com.moneylens.app.data
 
 import android.content.Context
+import com.moneylens.app.data.smartsnap.PendingPriceLearning
+import com.moneylens.app.data.smartsnap.PriceLearningJournal
+import com.moneylens.app.data.smartsnap.SnapDraftResult
+import com.moneylens.app.data.smartsnap.reviewedPrices
 import com.moneylens.app.ui.screens.transaction.TransactionTypeUi
 import com.moneylens.app.ui.screens.transaction.TransactionUi
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +38,11 @@ class ReceiptSaveRepository(
         merchantName: String?,
         noteText: String?,
         selectedWalletId: String?,
-        photoPath: String
+        photoPath: String,
+        isProductScan: Boolean = false,
+        items: List<com.moneylens.app.ui.screens.transaction.TransactionItemUi> = emptyList(),
+        receiptBreakdown: com.moneylens.app.ui.screens.transaction.ReceiptBreakdownUi? = null,
+        priceDraft: SnapDraftResult? = null
     ): ReceiptSaveResult = saveMutex.withLock {
         // 1. Store Loading & Error State Check
         if (transactionStore.loading || financeStore?.loading == true) {
@@ -47,12 +55,20 @@ class ReceiptSaveRepository(
             return ReceiptSaveResult.Error("Lỗi dữ liệu tài chính: ${financeStore.error}")
         }
 
-        val idempotencyKey = "draft_$draftId"
+        val idempotencyKey = if (isProductScan) "product_$draftId" else "draft_$draftId"
 
         val finance = financeStore
             ?: return ReceiptSaveResult.Error("Không có dữ liệu ví.")
         if (selectedWalletId.isNullOrBlank() || finance.state.wallets.none { it.id == selectedWalletId && !it.archived }) {
             return ReceiptSaveResult.Error("Ví thanh toán không tồn tại hoặc đã bị lưu trữ.")
+        }
+
+        val journal by lazy { PriceLearningJournal(context) }
+
+        suspend fun learnPrice(saved: TransactionUi) {
+            if (priceDraft?.accountKey != "local") return
+            journal.confirm("local", PriceLearningJournal.localAttempt(idempotencyKey, saved.id),
+                saved.id, saved.items, saved.title, saved.amount.toBigDecimal()) { true }
         }
 
         suspend fun completeExisting(existing: TransactionUi): ReceiptSaveResult {
@@ -99,6 +115,7 @@ class ReceiptSaveRepository(
             if (finance.state.assignments[existing.id] != selectedWalletId) {
                 return ReceiptSaveResult.Error("Không xác minh được ví giao dịch.")
             }
+            learnPrice(existing)
             return ReceiptSaveResult.Success(existing.id)
         }
         transactionStore.transactions.find { it.idempotencyKey == idempotencyKey }?.let {
@@ -200,7 +217,9 @@ class ReceiptSaveRepository(
             iconKey = categoryObj.icon,
             hasImage = persistentPhotoSaved,
             note = noteText?.trim()?.ifBlank { null },
-            idempotencyKey = idempotencyKey
+            idempotencyKey = idempotencyKey,
+            items = items,
+            receiptBreakdown = receiptBreakdown
         )
 
         // 7. Multi-step Save & Rollback Error Handling
@@ -208,6 +227,14 @@ class ReceiptSaveRepository(
             if (transactionStore.transactions.none { it.id == uniqueTxId && it.hasImage }) {
                 newlyCreatedPhotoFile?.delete()
             }
+        }
+        if (priceDraft?.accountKey == "local" && !journal.prepare(PendingPriceLearning(
+                "local", PriceLearningJournal.localAttempt(idempotencyKey, uniqueTxId), uniqueTxId,
+                selectedWalletId, priceDraft.transactionDateIso, savedItem.merchant,
+                priceDraft.reviewedPrices(items, savedItem.title, amount.toBigDecimal(), categoryName = categoryObj.name)
+            ))) {
+            cleanUnreferencedPhoto()
+            return ReceiptSaveResult.Error("Không thể lưu bằng chứng giá trước khi tạo giao dịch.")
         }
         when (val result = transactionStore.insertNewTransaction(savedItem)) {
             is TransactionSaveResult.Inserted -> Unit
@@ -246,6 +273,8 @@ class ReceiptSaveRepository(
             }
         }
 
+
+        learnPrice(savedItem)
 
         // Clean up temporary cache receipt file on success ONLY if inside cacheDir
         if (isAppPrivateFile && cacheCanonical != null && runCatching { srcFile.canonicalPath.startsWith(cacheCanonical) }.getOrDefault(false)) {

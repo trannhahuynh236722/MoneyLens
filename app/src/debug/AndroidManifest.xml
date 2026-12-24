@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:networkSecurityConfig="@xml/debug_network_security_config">
+        <activity android:name=".buddy.qa.BuddyChatQaActivity" android:exported="true" android:label="Buddy Chat QA" />
+        <activity
+            android:name=".buddy.lab.BuddyAnimationLabActivity"
+            android:exported="true"
+            android:label="Buddy Animation Lab" />
+    </application>
+
+</manifest>

@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.moneylens.app.navigation.MoneyLensNavHost
-import com.moneylens.app.ui.theme.MoneyLensTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -14,6 +13,15 @@ class MainActivity : ComponentActivity() {
     ) {
         super.onCreate(savedInstanceState)
 
+        if (BuildConfig.DEBUG) {
+            com.moneylens.app.navigation.NavigationFrameProbe.runId =
+                intent.getStringExtra("nav_probe_run")
+            if (intent.hasExtra("nav_probe_buddy")) {
+                com.moneylens.app.buddy.BuddyPreferencesStore.getInstance(this)
+                    .setEnabled(intent.getBooleanExtra("nav_probe_buddy", true))
+            }
+        }
+
         enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
 
@@ -21,7 +29,9 @@ class MainActivity : ComponentActivity() {
 
             com.moneylens.app.ui.theme.MoneyLensAppTheme {
 
-                MoneyLensNavHost()
+                if (BuildConfig.DEBUG && intent.getBooleanExtra("buddy_chat_demo", false)) {
+                    com.moneylens.app.navigation.BuddyChatDemoHost(onExit = { finish() })
+                } else MoneyLensNavHost()
             }
         }
     }

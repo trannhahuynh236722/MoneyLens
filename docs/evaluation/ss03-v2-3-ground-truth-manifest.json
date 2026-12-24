@@ -1,0 +1,53 @@
+{
+  "manifestVersion": "2026-12-v2.3",
+  "auditOfPriorManifest": {
+    "sourceManifest": "docs/evaluation/ss03-v2-1-product-eval-manifest.json",
+    "textFixtureCount": 24,
+    "knownInMemoryFixtures": 8,
+    "unseenNewProductFixtures": 16,
+    "realCameraImageCount": 0,
+    "conclusion": "SS-03 V2.1 manifest contains metadata/text fixtures only (rawOcrText, barcodes, imageLabels), not real camera photos."
+  },
+  "targetRealImageBenchmark": {
+    "requiredTotal": 12,
+    "requiredKnownInMemory": 4,
+    "requiredUnseenOrDifficult": 8,
+    "actualValidRealImages": 0,
+    "missingRealImages": 12,
+    "requiredScenarios": [
+      "clear_packaging",
+      "hard_to_read_packaging",
+      "same_brand_different_size",
+      "same_brand_different_flavor",
+      "varied_camera_angles",
+      "readable_barcode",
+      "unreadable_barcode",
+      "insufficient_evidence_unknown"
+    ]
+  },
+  "privacyAndAntiLeakageRules": {
+    "noPiiOrFinancialReceipts": true,
+    "noAiGeneratedOrSyntheticTextImages": true,
+    "noProductNameInImageFilenameOrPrompt": true,
+    "separateMemoryInitializationFromEvalImages": true
+  },
+  "approvedHashes": [],
+  "groundTruthSchema": [
+    "imageId",
+    "imagePath",
+    "sha256",
+    "sourceProvenance",
+    "productIdentity",
+    "productName",
+    "brand",
+    "variant",
+    "packageSize",
+    "packageUnit",
+    "barcode",
+    "category",
+    "group",
+    "imageDifficulty",
+    "privacyApprovalStatus"
+  ],
+  "items": []
+}

@@ -40,10 +40,16 @@ public class SecurityConfig {
                                 DispatcherType.ERROR
                         ).permitAll()
 
-                        // API cong khai
+                        // API cong khai (logout dung opaque refreshToken trong body; logout-all yeu cau Bearer JWT)
                         .requestMatchers(
                                 "/api/auth/register",
-                                "/api/auth/login"
+                                "/api/auth/register/**",
+                                "/api/auth/password-reset",
+                                "/api/auth/password-reset/**",
+                                "/api/auth/login",
+                                "/api/auth/google",
+                                "/api/auth/refresh",
+                                "/api/auth/logout"
                         ).permitAll()
 
                         // API con lai bat buoc xac thuc

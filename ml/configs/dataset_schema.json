@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetName": "moneylens-smartsnap-retail-vn",
+  "requiredFields": [
+    "product_id",
+    "product_class",
+    "brand",
+    "variant",
+    "package_size",
+    "package_unit",
+    "barcode",
+    "image_path",
+    "bbox",
+    "label_verification_status",
+    "image_source",
+    "license_permission",
+    "capture_session",
+    "dataset_version",
+    "image_sha256",
+    "derived_from_image_id",
+    "training_consent_verified"
+  ],
+  "allowedVerificationStatuses": [
+    "VERIFIED",
+    "NEEDS_LABEL_REVIEW",
+    "REJECTED"
+  ],
+  "evaluationCohorts": [
+    "seen_in_train",
+    "unseen_product",
+    "different_packaging_version",
+    "unknown_product"
+  ],
+  "leakagePolicy": {
+    "excludeSs03V23BenchmarkManifest": "docs/evaluation/ss03-v2-3-ground-truth-manifest.json",
+    "groupSplitBy": ["capture_session", "derived_from_image_id"],
+    "requireExplicitTrainingConsentForUserImages": true
+  }
+}

@@ -1,120 +1,239 @@
+/** Màn hình xem và chỉnh sửa ngân sách theo tháng. */
 package com.moneylens.app.ui.screens.finance
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.*
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moneylens.app.data.*
+import com.moneylens.app.data.auth.AuthSessionStore
+import com.moneylens.app.data.remote.DataMode
+import com.moneylens.app.data.remote.NetworkMonitor
+import com.moneylens.app.data.remote.rememberIsOnline
 import com.moneylens.app.ui.components.*
+import com.moneylens.app.ui.screens.finance.remote.RemoteMonthlyBudgetsContent
+import com.moneylens.app.ui.screens.finance.remote.RemoteMonthlyBudgetsViewModel
 import com.moneylens.app.ui.screens.transaction.TransactionTypeUi
-import com.moneylens.app.ui.theme.MoneyLensDesign
 import kotlinx.coroutines.launch
 import java.time.YearMonth
 
+enum class BudgetSourceTab {
+    LOCAL,
+    REMOTE
+}
+
+/**
+ * Nhận callback điều hướng và ViewModel ngân sách; chọn nguồn theo phiên và mạng, sau đó đọc
+ * hoặc lưu hạn mức tháng cho kho dữ liệu tương ứng.
+ */
 @Composable
-fun BudgetScreen(onBack: () -> Unit) {
+fun ManHinhNganSach(
+    onBack: () -> Unit,
+    onLogin: () -> Unit = {},
+    remoteViewModel: RemoteMonthlyBudgetsViewModel = viewModel()
+) {
     val finance = LocalFinanceStore.current ?: return
     val transactions = LocalTransactionStore.current
+    val currentRemoteSession = AuthSessionStore.snapshotOrNull()
+    val isLoggedIn = currentRemoteSession != null
+    val isOnline by rememberIsOnline()
+    val useRemote = NetworkMonitor.resolveDataMode(isLoggedIn, isOnline) == DataMode.REMOTE
+
     var monthText by rememberSaveable { mutableStateOf(YearMonth.now().toString()) }
     var editing by rememberSaveable { mutableStateOf(false) }
     var overallEditor by rememberSaveable { mutableStateOf(true) }
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
-    val month = YearMonth.parse(monthText)
-    val summary = summarizeSpending(transactions.transactions, DateRange(month.atDay(1), month.plusMonths(1).atDay(1)))
-    val state = finance.state
-    val overall = state.overallBudget(month)
-    val categories = state.allCategories(transactions.transactions)
-    val limits = state.budgets.filter { it.month == monthText && it.categoryId != null }
-    FinancePage("Ngân sách", "Đặt giới hạn và theo dõi chi tiêu thực tế", onBack) {
-        item { FinanceHealth(finance) }
-        item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                MoneyLensTextButton(onClick = { monthText = month.minusMonths(1).toString() },
-                    modifier = Modifier.semantics { contentDescription = "Ngân sách tháng trước" }) { Text("‹", fontSize = 24.sp) }
-                Text("Tháng ${month.monthValue}, ${month.year}", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                MoneyLensTextButton(onClick = { monthText = month.plusMonths(1).toString() },
-                    modifier = Modifier.semantics { contentDescription = "Ngân sách tháng sau" }) { Text("›", fontSize = 24.sp) }
-            }
-        }
-        item {
-            Surface(onClick = { overallEditor = true; categoryId = null; editing = true }, shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surface) {
-                Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Ngân sách tháng ${month.monthValue}", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text(money(summary.expense), fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
-                    if (overall == null) {
-                        Text("Chưa thiết lập ngân sách tổng", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("Thiết lập ngân sách tháng ›", fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
-                    } else {
-                        val remaining = overall.limit - summary.expense
-                        Text(if (remaining >= 0) "Còn ${money(remaining)} để chi · Giới hạn ${money(overall.limit)}"
-                            else "Vượt ${money(-remaining)} · Giới hạn ${money(overall.limit)}",
-                            fontSize = 12.sp, color = if (remaining < 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-                        LinearProgressIndicator(progress = { (summary.expense.toDouble() / overall.limit).toFloat().coerceIn(0f, 1f) },
-                            modifier = Modifier.fillMaxWidth().height(8.dp), color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.surfaceVariant, drawStopIndicator = {})
-                        if (summary.expense >= overall.limit * .8) Text("Đã sử dụng ${(summary.expense.toDouble() / overall.limit * 100).toInt()}% ngân sách",
-                            fontSize = 11.sp, color = MaterialTheme.colorScheme.error)
-                        Text("Chạm để chỉnh sửa", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
-        item {
-            Text("Danh mục chi tiêu", fontSize = 19.sp, fontWeight = FontWeight.Bold)
-            transactions.error?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
-        }
-        items(limits, key = { it.categoryId!! }) { budget ->
-            val category = categories.find { it.id == budget.categoryId }
-            if (category != null) {
-                val spent = summary.categories[category.name] ?: 0L
-                Surface(onClick = { overallEditor = false; categoryId = category.id; editing = true },
-                    shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface) {
-                    Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CategoryBadge(category, Modifier.size(45.dp))
-                        Column(Modifier.weight(1f)) {
-                            Row(Modifier.fillMaxWidth()) {
-                                Text(category.name, Modifier.weight(1f), fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold)
-                                Text("${(spent.toDouble() / budget.limit * 100).toInt()}%", fontSize = 11.sp,
-                                    color = if (spent > budget.limit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            Text("${money(spent)} / ${money(budget.limit)}", fontSize = 11.sp, lineHeight = 17.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            LinearProgressIndicator(progress = { (spent.toDouble() / budget.limit).toFloat().coerceIn(0f, 1f) },
-                                modifier = Modifier.fillMaxWidth().padding(top = 5.dp).height(7.dp), drawStopIndicator = {},
-                                color = categoryBackgrounds[category.color], trackColor = MaterialTheme.colorScheme.surfaceVariant)
-                        }
-                    }
-                }
-            }
-        }
-        if (limits.isEmpty()) item {
-            MoneyLensCard(Modifier.fillMaxWidth()) {
-                Text("Chưa có ngân sách theo danh mục", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                Text("Thêm hạn mức cho các nhóm chi tiêu bạn muốn theo dõi.", fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        item {
-            Button(onClick = { overallEditor = false; categoryId = null; editing = true },
-                modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(17.dp),
-                enabled = !finance.loading && finance.error == null) { Text("+  Thêm danh mục") }
-            Text("Ngân sách áp dụng cho tháng đang chọn. Chưa hỗ trợ tự động chuyển phần dư hoặc gửi thông báo theo lịch.",
-                fontSize = 10.sp, lineHeight = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
+
+    LaunchedEffect(useRemote, currentRemoteSession?.loginId) {
+        if (useRemote) {
+            editing = false
+            remoteViewModel.checkSessionAndLoad()
+        } else if (currentRemoteSession == null) {
+            remoteViewModel.clearForLogout()
         }
     }
-    if (editing) BudgetEditor(month, overallEditor, categoryId) { editing = false }
+
+    val month = YearMonth.parse(monthText)
+    val summary = remember(transactions.transactions, month) {
+        summarizeSpending(transactions.transactions, DateRange(month.atDay(1), month.plusMonths(1).atDay(1)))
+    }
+    val transactionsReady = !transactions.loading && transactions.error == null && !summary.hasOverflow
+    val state = finance.state
+    val overall = state.overallBudget(month)
+    val overallEval = overall?.let {
+        evaluateBudget(it.limit, if (transactionsReady) summary.expense else null, hasOverflow = summary.hasOverflow)
+    }
+    val categories = state.allCategories(transactions.transactions)
+    val limits = state.budgets.filter { it.month == monthText && it.categoryId != null }
+
+    MoneyLensBackground {
+        Column(Modifier.fillMaxSize()) {
+            Column(Modifier.padding(start = 22.dp, end = 22.dp, top = 24.dp, bottom = 12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onBack, modifier = Modifier.size(40.dp).semantics { contentDescription = "Quay lại" }) {
+                        FigmaAsset("2d88a.svg", Modifier.size(9.dp, 18.dp), MaterialTheme.colorScheme.onBackground)
+                    }
+                    Text("Ngân sách", fontSize = 23.sp, lineHeight = 31.sp, fontWeight = FontWeight.Bold)
+                }
+                Text(
+                    text = if (!useRemote) {
+                        "Đặt giới hạn và theo dõi chi tiêu thực tế trên thiết bị"
+                    } else {
+                        "Theo dõi ngân sách tháng và tổng hợp chi tiêu từ máy chủ"
+                    },
+                    fontSize = 11.sp,
+                    lineHeight = 17.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                Spacer(Modifier.height(10.dp))
+                DataModeStatusBanner(
+                    isLoggedIn = isLoggedIn,
+                    isOnline = isOnline,
+                    onLogin = onLogin,
+                    modifier = Modifier.padding(bottom = 0.dp)
+                )
+            }
+
+            if (!useRemote) {
+                LazyColumn(
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                    contentPadding = PaddingValues(22.dp, 0.dp, 22.dp, 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    item { FinanceHealth(finance) }
+                    item {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                            MoneyLensTextButton(onClick = { monthText = month.minusMonths(1).toString() },
+                                modifier = Modifier.semantics { contentDescription = "Ngân sách tháng trước" }) { Text("‹", fontSize = 24.sp) }
+                            Text("Tháng ${month.monthValue}, ${month.year}", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            MoneyLensTextButton(onClick = { monthText = month.plusMonths(1).toString() },
+                                modifier = Modifier.semantics { contentDescription = "Ngân sách tháng sau" }) { Text("›", fontSize = 24.sp) }
+                        }
+                    }
+                    item {
+                        Surface(onClick = { overallEditor = true; categoryId = null; editing = true }, shape = RoundedCornerShape(24.dp),
+                            color = MaterialTheme.colorScheme.surface) {
+                            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("Ngân sách tháng ${month.monthValue}", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Text(if (transactionsReady) money(summary.expense) else "—", fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
+                                if (overall == null || overallEval == null) {
+                                    Text("Chưa thiết lập ngân sách tổng", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text("Thiết lập ngân sách tháng ›", fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
+                                } else if (!overallEval.isAvailable) {
+                                    Text(
+                                        if (summary.hasOverflow) "Tổng chi tiêu vượt giới hạn an toàn · Giới hạn ${money(overall.limit)}"
+                                        else "Chưa đọc được chi tiêu để đối chiếu · Giới hạn ${money(overall.limit)}",
+                                        fontSize = 12.sp,
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                    LinearProgressIndicator(progress = { 0f },
+                                        modifier = Modifier.fillMaxWidth().height(8.dp), color = MaterialTheme.colorScheme.primary,
+                                        trackColor = MaterialTheme.colorScheme.surfaceVariant, drawStopIndicator = {})
+                                    Text("Chạm để chỉnh sửa", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                } else {
+                                    val remaining = overallEval.remaining
+                                    Text(
+                                        when {
+                                            remaining == null -> "Giới hạn ${money(overall.limit)}"
+                                            remaining >= 0 -> "Còn ${money(remaining)} để chi · Giới hạn ${money(overall.limit)}"
+                                            else -> "Vượt ${overallEval.overspentAmount?.let(::money) ?: "—"} · Giới hạn ${money(overall.limit)}"
+                                        },
+                                        fontSize = 12.sp,
+                                        color = if (overallEval.isOverspent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    LinearProgressIndicator(progress = { overallEval.progressFraction },
+                                        modifier = Modifier.fillMaxWidth().height(8.dp), color = MaterialTheme.colorScheme.primary,
+                                        trackColor = MaterialTheme.colorScheme.surfaceVariant, drawStopIndicator = {})
+                                    if (overallEval.isNearLimit) {
+                                        Text("Đã sử dụng ${overallEval.usagePercent}% ngân sách",
+                                            fontSize = 11.sp, color = MaterialTheme.colorScheme.error)
+                                    }
+                                    Text("Chạm để chỉnh sửa", fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                        }
+                    }
+                    item {
+                        Text("Danh mục chi tiêu", fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                        transactions.error?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
+                        if (summary.hasOverflow) {
+                            Text("Tổng chi tiêu vượt giới hạn tính toán an toàn.", fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+                    items(limits, key = { it.categoryId!! }) { budget ->
+                        val category = categories.find { it.id == budget.categoryId }
+                        if (category != null) {
+                            val spent = if (transactionsReady) summary.categories[category.name] ?: 0L else null
+                            val catEval = evaluateBudget(budget.limit, spent, hasOverflow = summary.hasOverflow)
+                            Surface(onClick = { overallEditor = false; categoryId = category.id; editing = true },
+                                shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface) {
+                                Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    CategoryBadge(category, Modifier.size(45.dp))
+                                    Column(Modifier.weight(1f)) {
+                                        Row(Modifier.fillMaxWidth()) {
+                                            Text(category.name, Modifier.weight(1f), fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold)
+                                            Text(
+                                                if (catEval.isAvailable) "${catEval.usagePercent}%" else "—",
+                                                fontSize = 11.sp,
+                                                color = if (catEval.isOverspent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                        Text(
+                                            "${catEval.spent?.let(::money) ?: "—"} / ${money(budget.limit)}",
+                                            fontSize = 11.sp, lineHeight = 17.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                        LinearProgressIndicator(progress = { catEval.progressFraction },
+                                            modifier = Modifier.fillMaxWidth().padding(top = 5.dp).height(7.dp), drawStopIndicator = {},
+                                            color = categoryBackgrounds[category.color], trackColor = MaterialTheme.colorScheme.surfaceVariant)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (limits.isEmpty()) item {
+                        MoneyLensCard(Modifier.fillMaxWidth()) {
+                            Text("Chưa có ngân sách theo danh mục", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            Text("Thêm hạn mức cho các nhóm chi tiêu bạn muốn theo dõi.", fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    item {
+                        Button(onClick = { overallEditor = false; categoryId = null; editing = true },
+                            modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(17.dp),
+                            enabled = !finance.loading && finance.error == null) { Text("+  Thêm danh mục") }
+                        Text("Ngân sách áp dụng cho tháng đang chọn. Chưa hỗ trợ tự động chuyển phần dư hoặc gửi thông báo theo lịch.",
+                            fontSize = 10.sp, lineHeight = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
+                    }
+                }
+            } else {
+                RemoteMonthlyBudgetsContent(
+                    viewModel = remoteViewModel,
+                    onLogin = onLogin,
+                    modifier = Modifier.weight(1f).padding(horizontal = 22.dp)
+                )
+            }
+        }
+    }
+    if (!useRemote && editing) BudgetEditor(month, overallEditor, categoryId) { editing = false }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -147,7 +266,7 @@ private fun BudgetEditor(month: YearMonth, overall: Boolean, initialCategoryId: 
                     Text("Thiết lập ngân sách", fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Text("Tháng ${month.monthValue}, ${month.year}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                FigmaAsset("96b1e.png", Modifier.size(60.dp))
+                Icon(Icons.Default.AccountBalanceWallet, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
             }
             if (overall) Text("Ngân sách tổng trong tháng", fontSize = 14.sp, fontWeight = FontWeight.Bold)
             else FinancePicker("Danh mục", categoryId.orEmpty(),

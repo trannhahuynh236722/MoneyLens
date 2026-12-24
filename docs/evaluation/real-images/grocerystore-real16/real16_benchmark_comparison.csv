@@ -1,0 +1,13 @@
+image_id,group,gt_product_name,gt_brand,gt_variant,gt_size_unit,pipeline_a_quick_product,pipeline_a_ocr_quality,pipeline_a_barcode,pipeline_a_ms,pipeline_b_memory_outcome,pipeline_b_cloud_eligible,pipeline_b_ms,pipeline_c_flash_lite_status,pipeline_d_flash_status,pipeline_d_latency_ms
+PM01_TEST,memory_test,Bravo Apple Juice,Bravo,Apple Juice,null,BRAVO,PARTIAL (BRAVO APPLE JUICE),null,3156,AmbiguousCandidates,true,32,FORBIDDEN_NO_CLOUD,FORBIDDEN_NO_CLOUD,
+PM02_TEST,memory_test,Arla Mellanmjölk,Arla,Mellanmjölk 1.5%,null,14% ANTUOUK1590,OCR_NOISE (Arlo),null,1600,NoMatch,true,10,FORBIDDEN_NO_CLOUD,FORBIDDEN_NO_CLOUD,
+PM03_TEST,memory_test,Oatly Havredryck,Oatly,Havredryck,1 L,alpro alpro,SHELF_NOISE (alpro + HAVRE DRYCK),null,2362,NoMatch,true,7,FORBIDDEN_NO_CLOUD,FORBIDDEN_NO_CLOUD,
+PM04_TEST,memory_test,Arla Yoghurt Naturell,Arla,Naturell,1000 g,YOGHUR,PARTIAL (YOGHUR 1000g),null,1406,NoMatch,true,11,FORBIDDEN_NO_CLOUD,FORBIDDEN_NO_CLOUD,
+NEW01,unseen_to_product_memory,Bravo Apelsinjuice,Bravo,Apelsinjuice,null,RAVO BÃANO,OCR_NOISE (RAVO APELSN),null,1286,NoMatch,true,14,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,TIMEOUT_17090ms,17090
+NEW02,unseen_to_product_memory,Tropicana Pressed Apple,Tropicana,Pressed Apple,1 L,nnocent,SHELF_NOISE (nnocent + Tropicana PRESSED APPLE),null,1912,NoMatch,true,9,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,HTTP_503_8849ms,8849
+NEW03,unseen_to_product_memory,God Morgon Orange,God Morgon,Orange 100% Squeezed,null,GON,PARTIAL (OD GON MOR orange),null,1226,NoMatch,true,9,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,TIMEOUT_16478ms,16478
+NEW04,unseen_to_product_memory,Arla Standardmjölk,Arla,Standardmjölk 3.0%,null,sRAN SVENSKA ARLAOR,OCR_NOISE (Arda OMMARMJOLK),null,1328,NoMatch,true,9,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,TIMEOUT_16387ms,16387
+NEW05,unseen_to_product_memory,Alpro Soya Original,Alpro,Soya Original,null,alpro,GOOD (alpro SOYA ORIGINAL),null,1485,NoMatch,true,9,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,HTTP_503_4599ms,4599
+NEW06,unseen_to_product_memory,Yoggi Original Jordgubb,Yoggi,Jordgubb 2%,null,yoggi,PARTIAL (yoggi original 2% JORDGUBB),null,1454,NoMatch,true,10,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,TIMEOUT_16120ms,16120
+NEW07,unseen_to_product_memory,Valio Sommar Vanilj,Valio,Vanilj 2.1%,null,anil,SHELF_NOISE (anil + Valio),null,1730,NoMatch,true,12,HTTP_200_OUTPUT_UNCAPTURED_TEST_SQL_BUG,HTTP_503_5391ms,5391
+NEW08,unseen_to_product_memory,Arla Sommar Gräddfil,Arla,Sommar Gräddfil,3 dl,Ao) OMMAR GRÄDOFIL,PARTIAL (GRÄDOFIL 3DL),null,1356,NoMatch,true,15,VALIDATOR_REJECTED_UNSUPPORTED_UNIT_DL,TIMEOUT_15987ms,15987

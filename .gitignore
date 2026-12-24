@@ -49,6 +49,9 @@ local.properties
 # Database dumps
 **/*.sql
 !database/schema.sql
+!backend/src/test/resources/qa/smart-snap-core.sql
+!backend/docs/migrations/transaction-items/transaction-items.up.sql
+!backend/docs/migrations/transaction-items/transaction-items.down.sql
 
 # Logs and temporary files
 **/*.log
@@ -56,3 +59,26 @@ local.properties
 Thumbs.db
 .DS_Store
 
+# Real image intake & ML datasets (never commit raw/unverified photos or large binaries)
+docs/evaluation/real-images/incoming/*
+!docs/evaluation/real-images/incoming/.gitkeep
+docs/evaluation/real-images/originals/
+docs/evaluation/real-images/thumbnails/
+docs/evaluation/real-images/normalized/
+docs/evaluation/real-images/grocerystore-real16/*.zip
+docs/evaluation/real-images/grocerystore-real16/MoneyLens_Real16_Grocery/**/*.jpg
+app/src/androidTest/assets/eval-images/
+ml/datasets/raw/
+ml/datasets/processed/
+ml/datasets/ss05_*/
+ml/.venv/
+ml/models/*.tflite
+ml/models/*.onnx
+
+
+
+# QA artifacts, videos & temp backups
+qa/
+local.properties.before-qa
+*.mp4
+*.pftrace

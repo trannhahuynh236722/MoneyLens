@@ -1,0 +1,7 @@
+-- SS-03 V2 additive rollback proposal.
+-- Intentionally inert.
+/*
+DROP TABLE IF EXISTS smart_snap_processing_consents;
+DROP TABLE IF EXISTS smart_snap_provider_dispatches;
+DROP TABLE IF EXISTS smart_snap_provider_usage_windows;
+*/

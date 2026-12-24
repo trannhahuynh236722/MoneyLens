@@ -81,7 +81,7 @@ private fun FinanceSummaryCard(
         modifier = modifier,
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MoneyLensSurface
+            containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp

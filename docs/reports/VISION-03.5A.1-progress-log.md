@@ -1,0 +1,7 @@
+# VISION-03.5A.1 — milestone completion
+M1 PASS: corrected source directory verified; eight images read by content; owner confirms camera provenance for all WebP inputs. AGENTS.md absent. Existing Anti changes preserved.
+M2 PASS (19/20 candidate slots): Sea Makeup, mouse, charger, mirror, bottle added; wall replaces RW-UNK-01 in new manifest. LUNA and hair tie reserved. RW-UNK-02 missing. Historical entry caveats retained.
+M3 PASS offline: Java sanitizer for eight crops; SHA-256 chain and JPEG metadata checks passed; exact payloads visually reviewed. Ground truth separate from request prompt; canonical eight wire fields, null domain amount/unknown brand, mandatory review verified.
+M4 PASS final batch: 5/5 in-process fake adapter calls; intervals in milliseconds: 60101, 60100, 60100, 60102. Exact five wire images match payload SHA-256. No recognition-accuracy claim. First batch strict pacing failure retained (59999 ms gaps); corrected harness validated separately. Ten fake calls total; zero live calls.
+M5 PASS handoff: manifest, ground truth, privacy audit, exact five-payload preview, ledger, verifier results, final report, owner handoff exported. Missing UNKNOWN second scene and live approvals recorded.
+Safety: Gemini 0; uploads 0; transactions 0; production DISABLED. Billing OFF checkpoint preserved without cloud query. HEAD/index and historical ledger hashes unchanged. No completed gates, Android unit suite, or device tests rerun. Stop before VISION-03.5B.

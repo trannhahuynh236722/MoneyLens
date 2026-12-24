@@ -1,9 +1,4 @@
 {
-  "a8860.png": {
-    "url": "https://www.figma.com/api/mcp/asset/722ff10e-a87d-4f79-a4f0-dec1095ca53e/a8860.png",
-    "frame": "4:81",
-    "variable": "imgImage3"
-  },
   "ca765.svg": {
     "url": "https://www.figma.com/api/mcp/asset/e402fc89-e6f4-4261-95dd-d37cf80260bc/ca765.svg",
     "frame": "26:232",
@@ -18,11 +13,6 @@
     "url": "https://www.figma.com/api/mcp/asset/e402fc89-e6f4-4261-95dd-d37cf80260bc/b4770.svg",
     "frame": "26:232",
     "variable": "imgPastelDecorativeCircle2"
-  },
-  "96b1e.png": {
-    "url": "https://www.figma.com/api/mcp/asset/a1ac855b-a4c9-4469-afd7-c2572e277caf/96b1e.png",
-    "frame": "86:460",
-    "variable": "imgMascotCatCamera"
   },
   "829f4.svg": {
     "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/829f4.svg",
@@ -228,11 +218,6 @@
     "url": "https://www.figma.com/api/mcp/asset/86cbcda1-a8ae-42c4-acf4-65b25d090215/0d69f.svg",
     "frame": "49:51",
     "variable": "imgVector13"
-  },
-  "1fd69.png": {
-    "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/1fd69.png",
-    "frame": "54:160",
-    "variable": "imgMascotCatPng"
   },
   "aa481.svg": {
     "url": "https://www.figma.com/api/mcp/asset/8180a468-e5f5-4d5a-a480-74fc7c6230f8/aa481.svg",
@@ -506,5 +491,9 @@
   "b2d5b.svg": {
     "url": "https://www.figma.com/api/mcp/asset/8d8e1b3d-de94-41d4-bed6-39f6a2cdd051/b2d5b.svg",
     "frame": "4:37"
+  },
+  "moneylens_buddy_white.png": {
+    "variable": "approvedWhiteBuddy",
+    "source": "buddy/frames/ddc483e1c99f8a33314405f3.png"
   }
 }

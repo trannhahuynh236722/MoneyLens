@@ -1,0 +1,88 @@
+-- SS-01 additive migration proposal for Smart Snap AI V2 Credit & Entitlement Foundation.
+-- Intentionally inert; NOT executed automatically at startup or against personal MariaDB.
+-- Execute only after preflight, verified backup, and separate deployment approval.
+-- QA integration tests extract and execute this exact DDL inside a disposable MariaDB 10.4.32 container.
+/*
+CREATE TABLE smart_snap_entitlement_grants (
+    grant_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    grant_type ENUM('INITIAL_SIGNUP', 'ROLLOUT_BACKFILL', 'LAZY_EXPLICIT_INIT') NOT NULL,
+    grant_key VARCHAR(64) NOT NULL,
+    credits_granted INT NOT NULL,
+    granted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    PRIMARY KEY (grant_id),
+    UNIQUE KEY uq_ss_grant_user_key (user_id, grant_key),
+    UNIQUE KEY uq_ss_grant_user_id (user_id, grant_id),
+    CONSTRAINT fk_ss_grant_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ss_grant_key CHECK (grant_key = 'LIFETIME_FREE_10'),
+    CONSTRAINT chk_ss_grant_credits CHECK (credits_granted = 10)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE smart_snap_analysis_requests (
+    request_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    idempotency_key CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    request_fingerprint CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    analysis_mode ENUM('DEEP_OBJECT', 'DEEP_RECEIPT_REDACTED', 'DEEP_AUTO') NOT NULL,
+    status ENUM('RESERVED', 'SUCCEEDED', 'FAILED', 'EXPIRED', 'UNKNOWN_OUTCOME') NOT NULL,
+    lease_token CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    lease_expires_at DATETIME NOT NULL,
+    provider VARCHAR(40) NOT NULL DEFAULT 'GEMINI',
+    model_name VARCHAR(100) DEFAULT NULL,
+    result_json LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+    result_purged_at DATETIME DEFAULT NULL,
+    failure_code VARCHAR(64) DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    completed_at DATETIME DEFAULT NULL,
+    PRIMARY KEY (request_id),
+    UNIQUE KEY uq_ss_req_user_idem (user_id, idempotency_key),
+    UNIQUE KEY uq_ss_req_user_id (user_id, request_id),
+    KEY idx_ss_req_user_created (user_id, created_at),
+    KEY idx_ss_req_status_lease (status, lease_expires_at),
+    CONSTRAINT fk_ss_req_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ss_req_idem_uuid CHECK (
+        idempotency_key REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+    ),
+    CONSTRAINT chk_ss_req_lease_uuid CHECK (
+        lease_token REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+    ),
+    CONSTRAINT chk_ss_req_fingerprint_sha256 CHECK (
+        request_fingerprint REGEXP '^[0-9a-f]{64}$'
+    ),
+    CONSTRAINT chk_ss_req_result_json CHECK (
+        result_json IS NULL OR json_valid(result_json)
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE smart_snap_credit_ledger (
+    ledger_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    entry_type ENUM('GRANT', 'RESERVE', 'COMMIT', 'RELEASE') NOT NULL,
+    delta INT NOT NULL,
+    request_id BIGINT DEFAULT NULL,
+    grant_id BIGINT DEFAULT NULL,
+    settlement_slot TINYINT GENERATED ALWAYS AS (
+        CASE WHEN entry_type IN ('COMMIT', 'RELEASE') THEN 1 ELSE NULL END
+    ) STORED,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    PRIMARY KEY (ledger_id),
+    UNIQUE KEY uq_ss_ledger_grant (grant_id),
+    UNIQUE KEY uq_ss_ledger_req_type (request_id, entry_type),
+    UNIQUE KEY uq_ss_ledger_req_settlement (request_id, settlement_slot),
+    KEY idx_ss_ledger_user_id (user_id, ledger_id),
+    CONSTRAINT fk_ss_ledger_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ss_ledger_grant FOREIGN KEY (user_id, grant_id)
+        REFERENCES smart_snap_entitlement_grants (user_id, grant_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ss_ledger_req FOREIGN KEY (user_id, request_id)
+        REFERENCES smart_snap_analysis_requests (user_id, request_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ss_ledger_delta_and_refs CHECK (
+        (entry_type = 'GRANT' AND delta = 10 AND grant_id IS NOT NULL AND request_id IS NULL)
+        OR (entry_type = 'RESERVE' AND delta = -1 AND request_id IS NOT NULL AND grant_id IS NULL)
+        OR (entry_type = 'COMMIT' AND delta = 0 AND request_id IS NOT NULL AND grant_id IS NULL)
+        OR (entry_type = 'RELEASE' AND delta = 1 AND request_id IS NOT NULL AND grant_id IS NULL)
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/

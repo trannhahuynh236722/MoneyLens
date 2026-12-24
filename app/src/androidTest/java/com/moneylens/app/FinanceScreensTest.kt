@@ -13,8 +13,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.moneylens.app.data.*
 import com.moneylens.app.ui.screens.finance.*
-import com.moneylens.app.ui.screens.home.HomeScreen
-import com.moneylens.app.ui.screens.transaction.form.TransactionFormScreen
+import com.moneylens.app.ui.screens.home.ManHinhTrangChu
+import com.moneylens.app.ui.screens.transaction.form.ManHinhBieuMauGiaoDich
 import com.moneylens.app.ui.theme.MoneyLensTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.*
@@ -63,12 +63,12 @@ class FinanceScreensTest {
                     Scaffold { padding -> Box(Modifier.padding(padding)) {
                         when (route.value) {
                             "options" -> FinanceOptionsScreen({ route.value = "home" }, { route.value = "wallets" }, { route.value = "budgets" }, { route.value = "categories" })
-                            "wallets" -> WalletsScreen({ route.value = "options" })
-                            "categories" -> CategoriesScreen({ route.value = "options" })
-                            "budgets" -> BudgetScreen({ route.value = "options" })
-                            "form" -> TransactionFormScreen(onBack = { route.value = "wallets" }, onSave = { route.value = "wallets" })
-                            "edit-form" -> TransactionFormScreen(transactionId = 42, onBack = { route.value = "wallets" }, onSave = { route.value = "wallets" })
-                            "home" -> HomeScreen(onOpenBudget = { route.value = "budgets" })
+                            "wallets" -> ManHinhVi({ route.value = "options" })
+                            "categories" -> ManHinhDanhMuc({ route.value = "options" })
+                            "budgets" -> ManHinhNganSach({ route.value = "options" })
+                            "form" -> ManHinhBieuMauGiaoDich(onBack = { route.value = "wallets" }, onSave = { route.value = "wallets" })
+                            "edit-form" -> ManHinhBieuMauGiaoDich(transactionId = 42, onBack = { route.value = "wallets" }, onSave = { route.value = "wallets" })
+                            "home" -> ManHinhTrangChu(onOpenBudget = { route.value = "budgets" })
                         }
                     } }
                 }
@@ -99,14 +99,14 @@ class FinanceScreensTest {
         compose.onNodeWithText("Lưu ví").performScrollTo().performClick()
         compose.waitUntil(5_000) { finance.state.wallets.size == 1 }
         compose.runOnIdle { route.value = "form" }
-        compose.onNodeWithText("Tên giao dịch").performTextReplacement("QA lunch")
-        compose.onAllNodes(hasSetTextAction())[0].performTextReplacement("120000")
+        compose.onNodeWithTag("tx-title-input").performScrollTo().performTextReplacement("QA lunch")
+        compose.onNodeWithTag("amount-input").performScrollTo().performTextReplacement("120000")
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         capture("form-before-wallet-assertion")
         Assert.assertNotNull("Default wallet should be saved", finance.state.defaultWalletId)
-        compose.onNodeWithText("QA Cash").assertExists()
+        compose.onNodeWithText("QA Cash").performScrollTo().assertExists()
         capture("transaction-with-wallet-ime")
-        androidx.test.espresso.Espresso.closeSoftKeyboard()
-        compose.onNodeWithText("Lưu giao dịch").performScrollTo().performClick()
+        compose.onNodeWithTag("tx-save-button").performScrollTo().performClick()
         capture("after-form-save-attempt")
         compose.waitUntil(5_000) { transactions.transactions.size == 1 && route.value == "wallets" }
         compose.runOnIdle {
@@ -140,9 +140,9 @@ class FinanceScreensTest {
         }
         launchRoute("edit-form")
         compose.waitUntil(5_000) { compose.onAllNodesWithText("QA old").fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodes(hasSetTextAction())[0].performTextReplacement("200000")
+        compose.onNodeWithTag("amount-input").performScrollTo().performTextReplacement("200000")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
-        compose.onNodeWithText("Lưu giao dịch").performScrollTo().performClick()
+        compose.onNodeWithTag("tx-save-button").performScrollTo().performClick()
         capture("after-form-save-attempt")
         compose.waitUntil(5_000) { route.value == "wallets" }
         compose.runOnIdle {
@@ -166,7 +166,7 @@ class FinanceScreensTest {
         compose.onNodeWithText("Lưu danh mục").performScrollTo().performClick()
         compose.waitUntil(5_000) { finance.state.categories.any { it.name == "QA Coffee" } }
         compose.runOnIdle { route.value = "form" }
-        compose.onNodeWithText("QA Coffee").assertExists()
+        compose.onNodeWithText("QA Coffee").performScrollTo().assertExists()
         compose.runOnIdle { route.value = "budgets" }
         capture("budgets-empty")
         compose.onNodeWithText("Thiết lập ngân sách tháng ›").performClick()
@@ -177,8 +177,8 @@ class FinanceScreensTest {
         compose.waitUntil(5_000) { finance.state.budgets.isNotEmpty() }
         capture("budget-saved")
         compose.runOnIdle { route.value = "home" }
-        compose.onNodeWithText("0% ngân sách").assertExists()
-        compose.onNodeWithText("2.000.000đ").assertExists()
+        compose.onNodeWithText("Còn 2.000.000đ trong ngân sách").assertExists()
+        compose.onNodeWithText("2.000.000đ", substring = true).assertExists()
         capture("home-with-budget")
         compose.runOnIdle { route.value = "options" }
         capture("finance-options")

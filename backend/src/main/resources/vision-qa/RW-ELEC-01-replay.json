@@ -1,0 +1,14 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"captureType\": \"PRODUCT\",\n  \"name\": \"Chuột máy tính\",\n  \"type\": \"Chuột\",\n  \"category\": \"214\",\n  \"brand\": \"\",\n  \"description\": \"Chuột máy tính màu đen với nút cuộn và các nút phụ bên hông.\",\n  \"priceEvidencePresent\": false,\n  \"visiblePriceText\": \"\"\n}"
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ]
+}

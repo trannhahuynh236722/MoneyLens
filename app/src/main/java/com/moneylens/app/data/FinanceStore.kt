@@ -156,19 +156,28 @@ open class FinanceStore(private val context: Context) {
         current.copy(budgets = current.budgets.filterNot { it.month == month && it.categoryId == categoryId })
     }
 
-    suspend fun saveSavingsGoal(goal: SavingsGoal) = mutate { current ->
+    open suspend fun saveSavingsGoal(goal: SavingsGoal) = mutate { current ->
         require(goal.id.isNotBlank()) { "Mã mục tiêu chưa hợp lệ." }
         val name = goal.name.trim()
         require(name.isNotBlank() && name.length <= 50) { "Tên mục tiêu cần từ 1 đến 50 ký tự." }
         require(goal.targetAmount in 1..999_999_999_999_999L) { "Số tiền mục tiêu phải lớn hơn 0 và tối đa 999.999.999.999.999đ." }
-        require(goal.initialAmount >= 0) { "Số tiền ban đầu phải từ 0đ trở lên." }
+        require(goal.initialAmount in 0..999_999_999_999_999L) { "Số tiền ban đầu phải từ 0 đến 999.999.999.999.999đ." }
         LocalDate.parse(goal.targetDate)
         require(goal.color in 0..6) { "Màu mục tiêu chưa hợp lệ." }
         val updated = goal.copy(name = name, note = goal.note.trim())
         current.copy(savingsGoals = current.savingsGoals.filterNot { it.id == goal.id } + updated)
     }
 
-    suspend fun deleteSavingsGoal(goalId: String) = mutate { current ->
+    open suspend fun archiveSavingsGoal(goalId: String, archived: Boolean) = mutate { current ->
+        require(current.savingsGoals.any { it.id == goalId }) { "Không tìm thấy mục tiêu." }
+        current.copy(
+            savingsGoals = current.savingsGoals.map {
+                if (it.id == goalId) it.copy(archived = archived) else it
+            }
+        )
+    }
+
+    open suspend fun deleteSavingsGoal(goalId: String) = mutate { current ->
         require(current.savingsGoals.any { it.id == goalId }) { "Không tìm thấy mục tiêu." }
         current.copy(
             savingsGoals = current.savingsGoals.filterNot { it.id == goalId },
@@ -176,16 +185,18 @@ open class FinanceStore(private val context: Context) {
         )
     }
 
-    suspend fun addGoalContribution(contribution: GoalContribution) = mutate { current ->
+    open suspend fun addGoalContribution(contribution: GoalContribution) = mutate { current ->
         require(contribution.id.isNotBlank()) { "Mã đóng góp chưa hợp lệ." }
-        require(current.savingsGoals.any { it.id == contribution.goalId }) { "Mục tiêu không tồn tại." }
+        val goal = current.savingsGoals.find { it.id == contribution.goalId }
+            ?: throw IllegalArgumentException("Mục tiêu không tồn tại.")
+        require(!goal.archived) { "Mục tiêu đã được lưu trữ. Không thể thêm đóng góp mới." }
         require(contribution.amount in 1..999_999_999_999_999L) { "Số tiền đóng góp phải lớn hơn 0đ." }
         LocalDate.parse(contribution.date)
         val updated = contribution.copy(note = contribution.note.trim())
         current.copy(savingsContributions = current.savingsContributions.filterNot { it.id == contribution.id } + updated)
     }
 
-    suspend fun deleteGoalContribution(contributionId: String) = mutate { current ->
+    open suspend fun deleteGoalContribution(contributionId: String) = mutate { current ->
         current.copy(savingsContributions = current.savingsContributions.filterNot { it.id == contributionId })
     }
 }

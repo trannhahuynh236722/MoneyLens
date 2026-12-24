@@ -1,9 +1,17 @@
 package com.moneylens.app.ui.screens.camera
 
+import com.moneylens.app.buddy.BuddyTaskPhase
+import com.moneylens.app.buddy.ui.BuddyTaskScreen
+import com.moneylens.app.buddy.ui.BuddyTaskEffect
+
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -21,8 +29,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.Inbox
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,7 +41,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -39,19 +50,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.moneylens.app.data.auth.AuthSessionStore
+import com.moneylens.app.data.smartsnap.PrivateImageImportResult
+import com.moneylens.app.data.smartsnap.SmartSnapPrivacyStorage
+import com.moneylens.app.data.smartsnap.SmartSnapScanType
+import com.moneylens.app.data.smartsnap.SnapDraftResult
 import com.moneylens.app.ui.components.MoneyLensNotice
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
 fun CameraScreen(
+    initialScanType: SmartSnapScanType = SmartSnapScanType.RECEIPT,
     onManualEntry: (() -> Unit)? = null,
     onRequestPermission: (() -> Unit)? = null,
-    onReviewPhoto: ((String) -> Unit)? = null
+    onOpenInbox: (() -> Unit)? = null,
+    onReviewPhoto: ((String) -> Unit)? = null,
+    onReviewSmartSnap: ((photoPath: String, scanType: SmartSnapScanType, draftUuid: String) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val scope = rememberCoroutineScope()
+
+    var scanType by rememberSaveable(initialScanType) { mutableStateOf(initialScanType) }
 
     val hasCameraPermission = remember(context) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
@@ -64,16 +88,63 @@ fun CameraScreen(
     var cameraError by remember { mutableStateOf<String?>(null) }
     var isInitializing by remember { mutableStateOf(true) }
     var isCapturing by remember { mutableStateOf(false) }
+    var captureFailed by remember { mutableStateOf(false) }
 
     var flashMode by remember { mutableIntStateOf(ImageCapture.FLASH_MODE_OFF) }
     var lensFacing by remember { mutableIntStateOf(CameraSelector.LENS_FACING_BACK) }
     val imageCapture = remember { ImageCapture.Builder().setFlashMode(flashMode).build() }
 
-    var lastCapturedPath by remember { mutableStateOf<String?>(null) }
-    var thumbnailBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     var noticeMessage by remember { mutableStateOf<String?>(null) }
 
     var previewViewRef by remember { mutableStateOf<PreviewView?>(null) }
+
+    val hasActivityResultOwner = LocalActivityResultRegistryOwner.current != null
+    val photoPickerLauncher = if (hasActivityResultOwner) {
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.PickVisualMedia()
+        ) { uri ->
+            if (uri == null) {
+                // User cancelled Photo Picker cleanly without altering drafts/transactions.
+                return@rememberLauncherForActivityResult
+            }
+            scope.launch {
+                val draftUuid = SnapDraftResult.newUuid()
+                val accountKey = SnapDraftResult.resolveAccountKey(AuthSessionStore.snapshotOrNull())
+                when (val imported = SmartSnapPrivacyStorage.importContentUriToPrivateDraft(
+                    context = context,
+                    uri = uri,
+                    accountKey = accountKey,
+                    draftUuid = draftUuid
+                )) {
+                    is PrivateImageImportResult.Success -> {
+                        if (onReviewSmartSnap != null) {
+                            onReviewSmartSnap(imported.privateFile.absolutePath, scanType, draftUuid)
+                        } else if (onReviewPhoto != null) {
+                            onReviewPhoto(imported.privateFile.absolutePath)
+                        } else {
+                            noticeMessage = "Không mở được màn xác nhận."
+                        }
+                    }
+                    is PrivateImageImportResult.Failure -> {
+                        noticeMessage = imported.reasonVi
+                    }
+                }
+            }
+        }
+    } else null
+
+    fun launchPhotoPicker() {
+        val launcher = photoPickerLauncher
+        if (launcher == null) {
+            noticeMessage = "Không thể mở trình chọn ảnh trong ngữ cảnh hiện tại."
+            return
+        }
+        runCatching {
+            launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }.onFailure {
+            noticeMessage = "Không thể mở thư viện ảnh trên thiết bị này."
+        }
+    }
 
     // Synchronize flashMode on imageCapture
     LaunchedEffect(flashMode) {
@@ -151,30 +222,14 @@ fun CameraScreen(
         }
     }
 
-    // Cleanup camera when screen leaves composition
-    DisposableEffect(lifecycleOwner) {
-        onDispose {
-            runCatching { cameraProvider?.unbindAll() }
-        }
-    }
-
-    // Downsample & Decode thumbnail off main thread
-    LaunchedEffect(lastCapturedPath) {
-        val path = lastCapturedPath
-        if (path == null) {
-            thumbnailBitmap = null
-            return@LaunchedEffect
-        }
-        thumbnailBitmap = withContext(Dispatchers.IO) {
-            runCatching {
-                val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                BitmapFactory.decodeFile(path, options)
-                val sampleSize = calculateInSampleSize(options, 128, 128)
-                val decodeOptions = BitmapFactory.Options().apply { inSampleSize = sampleSize }
-                BitmapFactory.decodeFile(path, decodeOptions)?.asImageBitmap()
-            }.getOrNull()
-        }
-    }
+    val isReceiptMode = scanType == SmartSnapScanType.RECEIPT
+    BuddyTaskEffect(BuddyTaskScreen.CAMERA, when {
+        isCapturing && isReceiptMode -> BuddyTaskPhase.RECEIPT_SCAN
+        isCapturing -> BuddyTaskPhase.PRODUCT_SCAN
+        cameraError != null || captureFailed -> BuddyTaskPhase.ERROR
+        isInitializing -> BuddyTaskPhase.PROCESSING
+        else -> null
+    })
 
     Box(
         modifier = Modifier
@@ -182,7 +237,7 @@ fun CameraScreen(
             .background(Color(0xFF0F1115))
     ) {
         when {
-            // Unsupported / Error State
+            // Unsupported / Permission Denied State (still offers Photo Picker & Manual Entry!)
             cameraError != null -> {
                 Column(
                     modifier = Modifier
@@ -207,29 +262,48 @@ fun CameraScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Bạn vẫn có thể nhập thông tin giao dịch bằng tay.",
-                        color = Color.White.copy(alpha = 0.6f),
+                        text = "Bạn có thể chọn ảnh từ thư viện, mở Snap Inbox hoặc nhập giao dịch bằng tay.",
+                        color = Color.White.copy(alpha = 0.68f),
                         fontSize = 12.sp,
                         textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.height(24.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        if (!hasCameraPermission && onRequestPermission != null) {
-                            Button(
-                                onClick = onRequestPermission,
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                                shape = RoundedCornerShape(12.dp)
-                            ) {
-                                Text("Cấp quyền Camera", fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.height(22.dp))
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = { launchPhotoPicker() },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.testTag("camera-pick-photo-fallback")
+                        ) {
+                            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text("Chọn ảnh từ thư viện", fontWeight = FontWeight.Bold)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            if (!hasCameraPermission && onRequestPermission != null) {
+                                Button(
+                                    onClick = onRequestPermission,
+                                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text("Cấp quyền Camera", fontWeight = FontWeight.Bold)
+                                }
+                            }
+                            if (onManualEntry != null) {
+                                OutlinedButton(
+                                    onClick = onManualEntry,
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                                ) {
+                                    Text("Nhập tay")
+                                }
                             }
                         }
-                        if (onManualEntry != null) {
-                            OutlinedButton(
-                                onClick = onManualEntry,
-                                shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                            ) {
-                                Text("Nhập tay")
+                        if (onOpenInbox != null) {
+                            TextButton(onClick = onOpenInbox) {
+                                Text("Mở Snap Inbox", color = Color.White)
                             }
                         }
                     }
@@ -265,11 +339,11 @@ fun CameraScreen(
                     modifier = Modifier.fillMaxSize()
                 )
 
-                // Viewfinder Framing Overlay (Figma Node 78:2354)
+                // Viewfinder Framing Overlay
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 24.dp, vertical = 80.dp),
+                        .padding(horizontal = 24.dp, vertical = 96.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Column(
@@ -277,7 +351,8 @@ fun CameraScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "Hướng ống kính vào hóa đơn để chụp",
+                            text = if (isReceiptMode) "Hướng ống kính vào hóa đơn để chụp"
+                            else "Hướng ống kính vào sản phẩm hoặc mã vạch",
                             color = Color.White,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
@@ -286,12 +361,11 @@ fun CameraScreen(
                                 .background(Color.Black.copy(alpha = 0.5f))
                                 .padding(horizontal = 16.dp, vertical = 8.dp)
                         )
-                        Spacer(modifier = Modifier.height(24.dp))
-                        // Frame Box
+                        Spacer(modifier = Modifier.height(18.dp))
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth(0.88f)
-                                .aspectRatio(0.72f)
+                                .fillMaxWidth(0.86f)
+                                .aspectRatio(if (isReceiptMode) 0.72f else 0.92f)
                                 .clip(RoundedCornerShape(20.dp))
                                 .border(2.dp, Color.White.copy(alpha = 0.8f), RoundedCornerShape(20.dp))
                                 .background(Color.Transparent)
@@ -299,77 +373,148 @@ fun CameraScreen(
                     }
                 }
 
-                // Top Bar Controls (Flash, Switch Lens)
-                Row(
+                // Top Bar Controls (Title, Mode Switcher, Flash, Switch Lens)
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(horizontal = 20.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(horizontal = 20.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text(
-                        text = "Quét hóa đơn",
-                        color = Color.White,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = if (isReceiptMode) "Quét hóa đơn" else "Chụp sản phẩm",
+                            color = Color.White,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        // Flash Toggle
-                        IconButton(
-                            onClick = {
-                                flashMode = when (flashMode) {
-                                    ImageCapture.FLASH_MODE_OFF -> ImageCapture.FLASH_MODE_ON
-                                    ImageCapture.FLASH_MODE_ON -> ImageCapture.FLASH_MODE_AUTO
-                                    else -> ImageCapture.FLASH_MODE_OFF
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            if (onOpenInbox != null) {
+                                IconButton(
+                                    onClick = onOpenInbox,
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(Color.Black.copy(alpha = 0.45f))
+                                        .testTag("camera-open-inbox")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Inbox,
+                                        contentDescription = "Snap Inbox",
+                                        tint = Color.White
+                                    )
                                 }
-                            },
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(Color.Black.copy(alpha = 0.4f))
-                        ) {
-                            Icon(
-                                imageVector = when (flashMode) {
-                                    ImageCapture.FLASH_MODE_ON -> Icons.Default.FlashOn
-                                    ImageCapture.FLASH_MODE_AUTO -> Icons.Default.FlashAuto
-                                    else -> Icons.Default.FlashOff
+                            }
+                            IconButton(
+                                onClick = {
+                                    flashMode = when (flashMode) {
+                                        ImageCapture.FLASH_MODE_OFF -> ImageCapture.FLASH_MODE_ON
+                                        ImageCapture.FLASH_MODE_ON -> ImageCapture.FLASH_MODE_AUTO
+                                        else -> ImageCapture.FLASH_MODE_OFF
+                                    }
                                 },
-                                contentDescription = "Đèn Flash",
-                                tint = if (flashMode == ImageCapture.FLASH_MODE_OFF) Color.White.copy(alpha = 0.6f) else MaterialTheme.colorScheme.primary
-                            )
-                        }
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(Color.Black.copy(alpha = 0.45f))
+                            ) {
+                                Icon(
+                                    imageVector = when (flashMode) {
+                                        ImageCapture.FLASH_MODE_ON -> Icons.Default.FlashOn
+                                        ImageCapture.FLASH_MODE_AUTO -> Icons.Default.FlashAuto
+                                        else -> Icons.Default.FlashOff
+                                    },
+                                    contentDescription = "Đèn Flash",
+                                    tint = if (flashMode == ImageCapture.FLASH_MODE_OFF) Color.White.copy(alpha = 0.7f)
+                                    else MaterialTheme.colorScheme.primary
+                                )
+                            }
 
-                        // Lens Switch
-                        IconButton(
-                            onClick = {
-                                lensFacing = if (lensFacing == CameraSelector.LENS_FACING_BACK) {
-                                    CameraSelector.LENS_FACING_FRONT
-                                } else {
-                                    CameraSelector.LENS_FACING_BACK
-                                }
-                            },
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(Color.Black.copy(alpha = 0.4f))
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Cameraswitch,
-                                contentDescription = "Đổi Camera",
-                                tint = Color.White
-                            )
+                            IconButton(
+                                onClick = {
+                                    lensFacing = if (lensFacing == CameraSelector.LENS_FACING_BACK) {
+                                        CameraSelector.LENS_FACING_FRONT
+                                    } else {
+                                        CameraSelector.LENS_FACING_BACK
+                                    }
+                                },
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(Color.Black.copy(alpha = 0.45f))
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Cameraswitch,
+                                    contentDescription = "Đổi Camera",
+                                    tint = Color.White
+                                )
+                            }
                         }
+                    }
+
+                    // Mode Switcher Pill: Chụp sản phẩm | Quét hóa đơn
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(Color.Black.copy(alpha = 0.55f))
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        ScanModeChip(
+                            label = "Quét hóa đơn",
+                            selected = isReceiptMode,
+                            testTag = "camera-mode-receipt",
+                            onClick = { scanType = SmartSnapScanType.RECEIPT }
+                        )
+                        ScanModeChip(
+                            label = "Chụp sản phẩm",
+                            selected = !isReceiptMode,
+                            testTag = "camera-mode-product",
+                            onClick = { scanType = SmartSnapScanType.PRODUCT }
+                        )
                     }
                 }
 
-                // Bottom Shutter Controls
-                Box(
+                // Bottom Shutter + Photo Picker Controls
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .align(Alignment.BottomCenter)
+                        .padding(horizontal = 32.dp)
                         .padding(bottom = 90.dp),
-                    contentAlignment = Alignment.Center
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    // Photo Picker button (zero READ_MEDIA_IMAGES needed)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable(enabled = !isCapturing) { launchPhotoPicker() }
+                            .padding(8.dp)
+                            .testTag("camera-photo-picker")
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(Color.Black.copy(alpha = 0.55f))
+                                .border(1.5.dp, Color.White.copy(alpha = 0.7f), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.PhotoLibrary,
+                                contentDescription = "Chọn ảnh từ thư viện",
+                                tint = Color.White
+                            )
+                        }
+                        Spacer(Modifier.height(4.dp))
+                        Text("Thư viện", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                    }
+
                     // Shutter Button with Multi-tap Lock
                     Box(
                         modifier = Modifier
@@ -377,23 +522,27 @@ fun CameraScreen(
                             .clip(CircleShape)
                             .border(4.dp, Color.White, CircleShape)
                             .background(if (isCapturing) Color.LightGray else Color.White.copy(alpha = 0.2f))
-                            .semantics { contentDescription = "Chụp hóa đơn" }
+                            .semantics {
+                                contentDescription = if (isReceiptMode) "Chụp hóa đơn" else "Chụp sản phẩm"
+                            }
                             .clickable(enabled = !isCapturing) {
+                                captureFailed = false
                                 isCapturing = true
-                                // Clean up previous unkept temp photo if retaking
-                                lastCapturedPath?.let { old ->
-                                    runCatching { File(old).delete() }
-                                }
                                 captureReceiptPhoto(
                                     context = context,
                                     imageCapture = imageCapture,
                                     onSuccess = { filePath ->
                                         isCapturing = false
-                                        lastCapturedPath = filePath
-                                        noticeMessage = "Đã chụp hóa đơn thành công!"
+                                        val draftId = SnapDraftResult.newUuid()
+                                        when {
+                                            onReviewSmartSnap != null -> onReviewSmartSnap(filePath, scanType, draftId)
+                                            onReviewPhoto != null -> onReviewPhoto(filePath)
+                                            else -> noticeMessage = "Không mở được màn xác nhận."
+                                        }
                                     },
                                     onError = { err ->
                                         isCapturing = false
+                                        captureFailed = true
                                         noticeMessage = "Lỗi khi chụp ảnh: $err"
                                     }
                                 )
@@ -415,82 +564,65 @@ fun CameraScreen(
                             )
                         }
                     }
-                }
 
-                // Captured Thumbnail Preview & Actions (Bottom Sheet Banner)
-                AnimatedVisibility(
-                    visible = lastCapturedPath != null,
-                    modifier = Modifier.align(Alignment.BottomCenter)
-                ) {
-                    lastCapturedPath?.let { path ->
-                        Surface(
+                    // Manual entry shortcut
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable(enabled = onManualEntry != null) { onManualEntry?.invoke() }
+                            .padding(8.dp)
+                            .testTag("camera-manual-entry")
+                    ) {
+                        Box(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            shape = RoundedCornerShape(18.dp),
-                            color = MaterialTheme.colorScheme.surface,
-                            tonalElevation = 8.dp
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(Color.Black.copy(alpha = 0.55f))
+                                .border(1.5.dp, Color.White.copy(alpha = 0.7f), CircleShape),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Row(
-                                modifier = Modifier.padding(14.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(14.dp)
-                            ) {
-                                val bitmap = thumbnailBitmap
-                                if (bitmap != null) {
-                                    Image(
-                                        bitmap = bitmap,
-                                        contentDescription = "Ảnh đã chụp",
-                                        modifier = Modifier
-                                            .size(54.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                    )
-                                } else {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Filled.ReceiptLong,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(36.dp)
-                                    )
-                                }
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "Đã lưu ảnh hóa đơn",
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        text = "Ảnh lưu cục bộ. Chưa tạo giao dịch tự động.",
-                                        fontSize = 10.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    TextButton(onClick = {
-                                        runCatching { File(path).delete() }
-                                        lastCapturedPath = null
-                                    }) {
-                                        Text("Chụp lại", fontSize = 11.sp)
-                                    }
-                                    if (onReviewPhoto != null) {
-                                        Button(
-                                            onClick = { onReviewPhoto(path) },
-                                            shape = RoundedCornerShape(12.dp),
-                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                                        ) {
-                                            Text("Xem lại AI", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                        }
-                                    }
-                                }
-                            }
+                            Icon(
+                                imageVector = Icons.Default.EditNote,
+                                contentDescription = "Nhập thủ công",
+                                tint = Color.White
+                            )
                         }
+                        Spacer(Modifier.height(4.dp))
+                        Text("Nhập tay", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                     }
                 }
+
+
             }
         }
     }
 
     noticeMessage?.let { msg ->
         MoneyLensNotice(msg) { noticeMessage = null }
+    }
+}
+
+@Composable
+private fun ScanModeChip(
+    label: String,
+    selected: Boolean,
+    testTag: String,
+    onClick: () -> Unit
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(999.dp),
+        color = if (selected) Color.White else Color.Transparent,
+        modifier = Modifier.testTag(testTag)
+    ) {
+        Text(
+            text = label,
+            fontSize = 12.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) Color(0xFF1A1C1E) else Color.White.copy(alpha = 0.85f),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+        )
     }
 }
 

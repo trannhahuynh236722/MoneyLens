@@ -1,0 +1,7 @@
+-- MVP-05D2B compensating rollback proposal for financial wallets.
+-- Intentionally inert; NOT executed automatically.
+-- Drops only the additive wallets table; users, categories, and transactions remain untouched.
+-- Note: MariaDB 10.4 DDL statements commit implicitly; take a verified backup before running UP or DOWN.
+/*
+DROP TABLE IF EXISTS wallets;
+*/

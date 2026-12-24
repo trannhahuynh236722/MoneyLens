@@ -1,0 +1,81 @@
+-- SS-02P additive migration proposal for Smart Snap Scan Transaction Foundation.
+-- Intentionally inert; NOT executed automatically at startup or against personal MariaDB.
+-- Verified prerequisites on moneylens_db (SS-02P.1 read-only preflight):
+--   1. snaps(snap_id BIGINT AUTO_INCREMENT PK, user_id BIGINT NOT NULL, image_url VARCHAR(1000) NULL,
+--            scan_type ENUM('PRODUCT','RECEIPT','BASKET','BARCODE') NOT NULL,
+--            status ENUM('PENDING','PROCESSING','NEED_CONFIRMATION','CONFIRMED','FAILED','DELETED') NOT NULL DEFAULT 'PENDING',
+--            confirmed_at DATETIME NULL) exists with InnoDB and fk_snaps_user (ON DELETE CASCADE ON UPDATE RESTRICT).
+--   2. transactions has UNIQUE KEY uq_transactions_user_tx (user_id, transaction_id).
+--   3. Preflight confirmed zero conflicting column/index/table names and zero orphan rows.
+-- QA integration tests extract and execute this exact DDL inside a disposable MariaDB 10.4.32 container (STRICT_TRANS_TABLES).
+/*
+ALTER TABLE snaps
+    ADD COLUMN client_uuid CHAR(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+    ADD COLUMN image_storage_mode ENUM('METADATA_ONLY') NOT NULL DEFAULT 'METADATA_ONLY',
+    ADD UNIQUE KEY uq_snaps_user_snap (user_id, snap_id),
+    ADD UNIQUE KEY uq_snaps_user_client_uuid (user_id, client_uuid),
+    ADD CONSTRAINT chk_snaps_client_uuid CHECK (
+        client_uuid IS NULL
+        OR client_uuid REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+    );
+
+CREATE TABLE smart_snap_transaction_links (
+    snap_id BIGINT NOT NULL,
+    transaction_id BIGINT NOT NULL,
+    user_id BIGINT NOT NULL,
+    client_uuid CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    source_type ENUM('RECEIPT_SCAN', 'PRODUCT_SCAN', 'BARCODE_SCAN', 'BASKET_SCAN') NOT NULL,
+    confirmed_at DATETIME NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    PRIMARY KEY (snap_id),
+    UNIQUE KEY uq_sstl_tx (transaction_id),
+    UNIQUE KEY uq_sstl_user_client_uuid (user_id, client_uuid),
+    KEY idx_sstl_user_tx (user_id, transaction_id),
+    CONSTRAINT fk_sstl_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_sstl_snap FOREIGN KEY (user_id, snap_id)
+        REFERENCES snaps (user_id, snap_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_sstl_tx FOREIGN KEY (user_id, transaction_id)
+        REFERENCES transactions (user_id, transaction_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_sstl_client_uuid CHECK (
+        client_uuid REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE smart_snap_scan_confirm_idempotency (
+    idempotency_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    idempotency_key CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    client_uuid CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    fingerprint_version SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+    request_fingerprint CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    snap_id BIGINT NOT NULL,
+    transaction_id BIGINT NOT NULL,
+    response_status SMALLINT UNSIGNED NOT NULL DEFAULT 201,
+    response_body LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    completed_at DATETIME NOT NULL,
+    PRIMARY KEY (idempotency_id),
+    UNIQUE KEY uq_ss_scan_idem_user_key (user_id, idempotency_key),
+    KEY idx_ss_scan_idem_user_client (user_id, client_uuid),
+    KEY idx_ss_scan_idem_user_tx (user_id, transaction_id),
+    CONSTRAINT fk_ss_scan_idem_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ss_scan_idem_snap FOREIGN KEY (user_id, snap_id)
+        REFERENCES snaps (user_id, snap_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ss_scan_idem_tx FOREIGN KEY (user_id, transaction_id)
+        REFERENCES transactions (user_id, transaction_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ss_scan_idem_key CHECK (
+        idempotency_key REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+    ),
+    CONSTRAINT chk_ss_scan_idem_client_uuid CHECK (
+        client_uuid REGEXP '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
+    ),
+    CONSTRAINT chk_ss_scan_idem_fp CHECK (
+        request_fingerprint REGEXP '^[0-9a-f]{64}$'
+    ),
+    CONSTRAINT chk_ss_scan_idem_ver CHECK (fingerprint_version >= 1),
+    CONSTRAINT chk_ss_scan_idem_status CHECK (response_status = 201),
+    CONSTRAINT chk_ss_scan_idem_json CHECK (json_valid(response_body))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/

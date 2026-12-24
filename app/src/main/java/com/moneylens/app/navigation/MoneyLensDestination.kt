@@ -30,6 +30,37 @@ sealed class MoneyLensDestination(
         title = "Cá nhân"
     )
 
+    data object RemoteTransactions : MoneyLensDestination(
+        route = "remote_transactions",
+        title = "Giao dịch máy chủ"
+    )
+
+    data object RemoteTransactionDetail : MoneyLensDestination(
+        route = "remote_transaction_detail/{transactionId}",
+        title = "Chi tiết giao dịch máy chủ"
+    ) {
+        fun createRoute(transactionId: Long) = "remote_transaction_detail/$transactionId"
+    }
+
+    data object RemoteAddTransaction : MoneyLensDestination(
+        route = "remote_transaction_add",
+        title = "Thêm giao dịch máy chủ"
+    )
+
+    data object RemoteEditTransaction : MoneyLensDestination(
+        route = "remote_transaction_edit/{transactionId}",
+        title = "Sửa giao dịch máy chủ"
+    ) {
+        fun createRoute(transactionId: Long) = "remote_transaction_edit/$transactionId"
+    }
+
+    data object RemoteWalletTransfers : MoneyLensDestination(
+        route = "remote_wallet_transfers?history={history}",
+        title = "Chuyển ví máy chủ"
+    ) {
+        fun createRoute(historyOnly: Boolean = false) = "remote_wallet_transfers?history=$historyOnly"
+    }
+
     // =================================================
     // TRANSACTION SCREENS
     // =================================================

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "SS-05 Custom ML Training Opt-In Consent (strictly separate from transaction confirmation and Gemini Cloud consent)",
+  "defaultOptIn": false,
+  "requiredFields": [
+    "consentId",
+    "accountKeyHash",
+    "consentPurpose",
+    "consentVersion",
+    "optedIn",
+    "grantedAtIso",
+    "revokedAtIso",
+    "dataProvenance",
+    "datasetVersion",
+    "exportEligible"
+  ],
+  "allowedPurposes": [
+    "CUSTOM_ML_TRAINING_OPT_IN"
+  ],
+  "invariants": {
+    "transactionConfirmationImpliesTrainingConsent": false,
+    "geminiCloudConsentImpliesTrainingConsent": false,
+    "accountScopedIsolation": true,
+    "revocationBlocksFutureExports": true,
+    "revocationClaimsAutomaticModelUnlearning": false
+  }
+}

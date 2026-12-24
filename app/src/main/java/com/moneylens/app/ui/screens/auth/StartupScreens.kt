@@ -23,6 +23,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import com.moneylens.app.ui.components.*
 import com.moneylens.app.ui.theme.MoneyLensDesign
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import com.moneylens.app.buddy.BuddyRuntimeHolder
 
 /** Graphic introduction uses Figma's 390 x 844 artboard, proportional at compact widths.
  * Native text/actions remain separate semantics; shorter windows can scroll.
@@ -82,7 +86,12 @@ fun SplashScreen() {
         art("ca765.svg", -96f, 74f, 255f)
         art("5d6c8.svg", 258f, 265f, 173f)
         art("b4770.svg", 190f, 36f, 94f)
-        art("a8860.png", 34f, 202f, 324f)
+        val context = LocalContext.current
+        val buddy = remember(context) { BuddyRuntimeHolder.getInstance(context) }
+        val master by produceState<android.graphics.Bitmap?>(null, buddy) {
+            value = buddy.repository.loadCharacterFrame(buddy.catalog.masterFrameId)
+        }
+        master?.let { Image(it.asImageBitmap(), null, slot(54f, 194f, 284f, 284f)) }
         Row(Modifier.offset((67 * scale).dp, (479 * scale).dp)) {
             Text("Money", fontSize = (45 * scale).sp, fontWeight = FontWeight.ExtraBold)
             Text("Lens", fontSize = (45 * scale).sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
@@ -132,7 +141,7 @@ fun OnboardingScreen(page: Int, onNext: () -> Unit, onSkip: () -> Unit) {
                 art("1fae5.svg", 281f, 385f, 72f)
                 FigmaAsset("defba.svg", slot(55f, 410f, 112f, 146f).rotate(-10f))
                 art("a9fa8.svg", 246f, 423f, 77f, 91f)
-                art("96b1e.png", 106f, 373f, 195f, 225f)
+                art("moneylens_buddy_white.png", 106f, 373f, 195f, 225f)
                 art("f6e00.svg", 302f, 376f, 34f)
                 art("8ac39.svg", 57f, 378f, 20f)
                 art("0eea1.svg", 300f, 535f, 24f)

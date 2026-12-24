@@ -1,0 +1,14 @@
+-- MVP-05D2C compensating rollback proposal for transaction-to-wallet associations.
+-- Intentionally inert; NOT executed automatically.
+-- Removes transaction_wallet_assignments and the supporting composite unique indexes only.
+-- Existing users, transactions rows, and wallets rows/columns remain untouched.
+-- Note: MariaDB 10.4 DDL statements commit implicitly; snapshot database before UP or DOWN.
+/*
+DROP TABLE IF EXISTS transaction_wallet_assignments;
+
+ALTER TABLE wallets
+    DROP INDEX uq_wallets_user_wallet;
+
+ALTER TABLE transactions
+    DROP INDEX uq_transactions_user_tx;
+*/

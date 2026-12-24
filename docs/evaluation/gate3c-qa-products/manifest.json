@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "dispatchApproved": false,
+  "cases": [
+    {
+      "id": "QA01",
+      "crop": "crops/QA01.jpg",
+      "sha256": "412721c244ba49bf9a9046b30bcf2fe9c81c67e5de51516cab81227740870378",
+      "rights": "Original synthetic QA artwork made for MoneyLens",
+      "review": "pending project owner approval",
+      "memory": "reference candidate",
+      "expected": {
+        "productName": "Trà sen",
+        "brand": "Vườn Mẫu",
+        "variant": "Ít đường",
+        "packageSize": "330",
+        "packageUnit": "ml",
+        "visiblePriceEvidence": null
+      }
+    },
+    {
+      "id": "QA02",
+      "crop": "crops/QA02.jpg",
+      "sha256": "da495945097a9fea0d664395981c3d3fabdf8bfa354b05db37f9199c20410006",
+      "rights": "Original synthetic QA artwork made for MoneyLens",
+      "review": "pending project owner approval",
+      "memory": "unseen",
+      "expected": {
+        "productName": "Trà sen",
+        "brand": "Vườn Mẫu",
+        "variant": "Không đường",
+        "packageSize": "330",
+        "packageUnit": "ml",
+        "visiblePriceEvidence": null
+      }
+    },
+    {
+      "id": "QA03",
+      "crop": "crops/QA03.jpg",
+      "sha256": "6e971e46714400d8c96e152d0820b3efada9aedd54213b98093ccd0c4d1304f3",
+      "rights": "Original synthetic QA artwork made for MoneyLens",
+      "review": "pending project owner approval",
+      "memory": "unseen",
+      "expected": {
+        "productName": "Nước mơ",
+        "brand": "Bếp Mẫu",
+        "variant": "Vị gừng",
+        "packageSize": "25",
+        "packageUnit": "cl",
+        "visiblePriceEvidence": null
+      }
+    },
+    {
+      "id": "QA04",
+      "crop": "crops/QA04.jpg",
+      "sha256": "23ef294a63dd9c350ab77e77c327f363ed2e027640b57c6bea0d948aae661b26",
+      "rights": "Original synthetic QA artwork made for MoneyLens",
+      "review": "pending project owner approval",
+      "memory": "unseen",
+      "expected": {
+        "productName": "Sữa đậu nành",
+        "brand": "Hạt Mẫu",
+        "variant": "Nguyên vị",
+        "packageSize": "2.5",
+        "packageUnit": "dl",
+        "visiblePriceEvidence": null
+      }
+    },
+    {
+      "id": "QA05",
+      "crop": "crops/QA05.jpg",
+      "sha256": "7811332868edaf8b8006ca327f22268b5278c4e39c5f60d165edb7fd6c2236b6",
+      "rights": "Original synthetic QA artwork made for MoneyLens",
+      "review": "pending project owner approval",
+      "memory": "unseen",
+      "expected": {
+        "productName": "Cà phê rang",
+        "brand": "Đồi Mẫu",
+        "variant": "Rang đậm",
+        "packageSize": "0.25",
+        "packageUnit": "kg",
+        "visiblePriceEvidence": null
+      }
+    },
+    {
+      "id": "QA06",
+      "crop": "crops/QA06.jpg",
+      "sha256": "9e14b35df1677d3d6b5371c7e64e991fe6edf8ff8b056490ccdd449ae673acd2",
+      "rights": "Original synthetic QA artwork made for MoneyLens",
+      "review": "pending project owner approval",
+      "memory": "unseen",
+      "expected": {
+        "productName": "Bánh gạo",
+        "brand": "Gạo Mẫu",
+        "variant": "Vị mè",
+        "packageSize": "90",
+        "packageUnit": "g",
+        "visiblePriceEvidence": null
+      }
+    }
+  ]
+}

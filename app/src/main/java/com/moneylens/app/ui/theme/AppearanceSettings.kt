@@ -45,6 +45,11 @@ fun MoneyLensAppTheme(content: @Composable () -> Unit) {
     if (!view.isInEditMode) {
         SideEffect {
             (view.context as? android.app.Activity)?.window?.let { window ->
+                window.setBackgroundDrawable(
+                    android.graphics.drawable.ColorDrawable(
+                        if (dark) 0xFF17191E.toInt() else 0xFFFAF8F3.toInt()
+                    )
+                )
                 androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
                     isAppearanceLightStatusBars = !dark
                     isAppearanceLightNavigationBars = !dark

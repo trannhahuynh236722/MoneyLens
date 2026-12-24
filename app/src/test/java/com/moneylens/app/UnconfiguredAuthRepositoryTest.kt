@@ -11,6 +11,6 @@ class UnconfiguredAuthRepositoryTest {
     @Test fun unavailableBackendNeverCreatesSessionOrReportsEmailSent() = runBlocking {
         assertTrue(repository.login("a@example.com", "12345678", true) is AuthResult.Failure)
         assertTrue(repository.register("An", "a@example.com", "12345678") is AuthResult.Failure)
-        assertTrue(repository.requestPasswordReset("a@example.com") is AuthResult.Failure)
+        assertTrue(repository.requestPasswordReset("a@example.com") is PasswordResetRequestResult.Failure)
     }
 }

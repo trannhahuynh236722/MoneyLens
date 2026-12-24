@@ -1,0 +1,59 @@
+-- PROPOSED ONLY / NOT APPROVED / NOT EXECUTED.
+-- Production schema compatibility is NOT YET VERIFIED: IDE has no database password environment.
+-- No automatic migration registration. Entire DDL stays commented so sourcing this file is a no-op.
+-- Approve the exact file hash plus readiness gates, backup verification, and execution window first.
+-- Never strip comments or execute while readiness status is BLOCKED.
+-- No IF NOT EXISTS: an existing table must stop execution for schema review.
+-- No ALTER/DROP/backfill. Run only in a fresh dedicated DDL connection, never after pending DML.
+-- MariaDB DDL has implicit commits; BEGIN/ROLLBACK does not undo this CREATE TABLE.
+-- Before: run transaction_idempotency.preflight.readonly.sql and satisfy the runbook.
+-- After: run transaction_idempotency.postflight.readonly.sql. Keep application flag OFF.
+-- Shape matches the passed QA DDL; only schema qualification differs.
+/*
+CREATE TABLE moneylens_db.transaction_idempotency (
+    idempotency_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    idempotency_key VARBINARY(36) NOT NULL,
+    fingerprint_version SMALLINT UNSIGNED NOT NULL,
+    request_fingerprint BINARY(32) NOT NULL,
+    state ENUM('PENDING', 'COMPLETED') NOT NULL,
+    transaction_id BIGINT DEFAULT NULL,
+    response_version SMALLINT UNSIGNED DEFAULT NULL,
+    response_status SMALLINT UNSIGNED DEFAULT NULL,
+    response_body MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+    created_at DATETIME(6) NOT NULL,
+    completed_at DATETIME(6) DEFAULT NULL,
+
+    PRIMARY KEY (idempotency_id),
+    UNIQUE KEY uq_ti_user_key (user_id, idempotency_key),
+    KEY idx_ti_transaction_id (transaction_id),
+
+    CONSTRAINT fk_ti_user FOREIGN KEY (user_id)
+        REFERENCES moneylens_db.users (user_id)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT,
+
+    CONSTRAINT chk_ti_key_size CHECK (OCTET_LENGTH(idempotency_key) = 36),
+    CONSTRAINT chk_ti_fingerprint_version CHECK (fingerprint_version >= 1),
+    CONSTRAINT chk_ti_state CHECK (state IN ('PENDING', 'COMPLETED')),
+    CONSTRAINT chk_ti_result CHECK (
+        (
+            state = 'PENDING'
+            AND transaction_id IS NULL
+            AND response_version IS NULL
+            AND response_status IS NULL
+            AND response_body IS NULL
+            AND completed_at IS NULL
+        )
+        OR
+        (
+            state = 'COMPLETED'
+            AND transaction_id IS NOT NULL AND transaction_id > 0
+            AND response_version IS NOT NULL AND response_version >= 1
+            AND response_status IS NOT NULL AND response_status = 201
+            AND response_body IS NOT NULL AND JSON_VALID(response_body) = 1
+            AND completed_at IS NOT NULL
+        )
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/

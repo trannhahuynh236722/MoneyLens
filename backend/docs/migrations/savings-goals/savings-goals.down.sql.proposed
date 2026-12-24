@@ -1,0 +1,7 @@
+-- MVP-05D4A rollback proposal for financial savings goals.
+-- Intentionally inert; NOT executed automatically.
+-- WARNING: Dropping savings_goals permanently deletes all persisted goal records.
+-- Always run backup-moneylens.manual.ps1 and verify backup integrity before rollback.
+/*
+DROP TABLE IF EXISTS savings_goals;
+*/

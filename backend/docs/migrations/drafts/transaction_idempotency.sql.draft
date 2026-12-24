@@ -1,0 +1,96 @@
+-- DRAFT ONLY: NOT APPROVED, NOT EXECUTED.
+-- The DDL is deliberately inside a block comment; sourcing this file is a no-op.
+-- After approval: test a reviewed migration in isolated MariaDB first.
+-- Do not move into an automatic migration/resource directory in this design phase.
+-- No USE, CREATE DATABASE, ALTER, DROP, data backfill or account data is included.
+-- Design: ../../design/transaction-idempotency.md
+--
+-- Baseline: retain receipts for account lifetime, no automatic expiry.
+-- Users FK cascades with account deletion. transaction_id is a historical ID,
+-- intentionally has no FK so a receipt survives transaction deletion/archive.
+-- Confirm this tradeoff and full users DDL before approving a real migration.
+-- UTC times must be supplied using UTC_TIMESTAMP(6), not JVM/local DATETIME defaults.
+
+/*
+CREATE TABLE transaction_idempotency (
+    idempotency_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    idempotency_key VARBINARY(36) NOT NULL,
+    fingerprint_version SMALLINT UNSIGNED NOT NULL,
+    request_fingerprint BINARY(32) NOT NULL,
+    state ENUM('PENDING', 'COMPLETED') NOT NULL,
+    transaction_id BIGINT DEFAULT NULL,
+    response_version SMALLINT UNSIGNED DEFAULT NULL,
+    response_status SMALLINT UNSIGNED DEFAULT NULL,
+    response_body MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+    created_at DATETIME(6) NOT NULL,
+    completed_at DATETIME(6) DEFAULT NULL,
+
+    PRIMARY KEY (idempotency_id),
+    UNIQUE KEY uq_ti_user_key (user_id, idempotency_key),
+    KEY idx_ti_transaction_id (transaction_id),
+
+    CONSTRAINT fk_ti_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT,
+
+    CONSTRAINT chk_ti_key_size CHECK (OCTET_LENGTH(idempotency_key) = 36),
+    CONSTRAINT chk_ti_fingerprint_version CHECK (fingerprint_version >= 1),
+    CONSTRAINT chk_ti_state CHECK (state IN ('PENDING', 'COMPLETED')),
+    CONSTRAINT chk_ti_result CHECK (
+        (
+            state = 'PENDING'
+            AND transaction_id IS NULL
+            AND response_version IS NULL
+            AND response_status IS NULL
+            AND response_body IS NULL
+            AND completed_at IS NULL
+        )
+        OR
+        (
+            state = 'COMPLETED'
+            AND transaction_id IS NOT NULL AND transaction_id > 0
+            AND response_version IS NOT NULL AND response_version >= 1
+            AND response_status IS NOT NULL AND response_status = 201
+            AND response_body IS NOT NULL AND JSON_VALID(response_body) = 1
+            AND completed_at IS NOT NULL
+        )
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/
+
+-- Parameterized runtime statements below are explanatory only, also commented.
+-- They belong to ONE application transaction with transaction creation, not a
+-- separately committed claim. On duplicate: rollback that attempt completely,
+-- then read/replay in a fresh transaction through a separate Spring proxy.
+
+/*
+-- Claim; user_id from verified JWT, key/fingerprint supplied as byte arrays:
+INSERT INTO transaction_idempotency
+    (user_id, idempotency_key, fingerprint_version, request_fingerprint, state, created_at)
+VALUES (?, ?, ?, ?, 'PENDING', UTC_TIMESTAMP(6));
+
+-- Create and read back the MANUAL transaction here using the existing repository.
+-- Serialize the original TransactionResponse before completing the receipt.
+
+UPDATE transaction_idempotency
+SET state = 'COMPLETED', transaction_id = ?, response_version = 1,
+    response_status = 201, response_body = ?, completed_at = UTC_TIMESTAMP(6)
+WHERE user_id = ? AND idempotency_key = ? AND request_fingerprint = ?
+    AND fingerprint_version = ? AND state = 'PENDING';
+-- Require exactly one updated row and validate COMPLETED before COMMIT.
+
+-- Replay query AFTER the conflicting claim transaction has rolled back:
+SELECT fingerprint_version, request_fingerprint, state, transaction_id,
+       response_version, response_status, response_body
+FROM transaction_idempotency
+WHERE user_id = ? AND idempotency_key = ?
+FOR UPDATE;
+*/
+
+-- CHECK validates shape, not the invariant that PENDING must never be committed.
+-- That invariant requires application commit guards and concurrency/failure tests.
+-- Do not infer creator ownership from affected-row counts of an upsert.
+-- No cleanup statement: deleting old keys would permit late duplicate POSTs.
+-- MariaDB DDL implicitly commits; do not assume wrapping DDL in BEGIN allows rollback.

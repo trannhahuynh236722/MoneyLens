@@ -1,0 +1,16 @@
+-- SS-02P compensating rollback proposal for Smart Snap Scan Transaction Foundation.
+-- Intentionally inert; NOT executed automatically.
+-- Removes only SS-02P additive tables and additive columns/indexes on snaps.
+-- Preserves users, transactions, categories, wallets, and existing snaps rows.
+-- Note: MariaDB 10.4 DDL statements commit implicitly; take a verified backup before running UP or DOWN.
+/*
+DROP TABLE IF EXISTS smart_snap_scan_confirm_idempotency;
+DROP TABLE IF EXISTS smart_snap_transaction_links;
+
+ALTER TABLE snaps
+    DROP CONSTRAINT chk_snaps_client_uuid,
+    DROP INDEX uq_snaps_user_client_uuid,
+    DROP INDEX uq_snaps_user_snap,
+    DROP COLUMN image_storage_mode,
+    DROP COLUMN client_uuid;
+*/

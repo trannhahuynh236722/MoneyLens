@@ -32,7 +32,8 @@ fun ReceiptSaveSuccessDialog(
     title: String,
     onViewTransaction: () -> Unit,
     onHome: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    confirmedTotalDiffers: Boolean = false
 ) {
     val parentDensity = LocalDensity.current
     val primaryFill = with(parentDensity) {
@@ -60,6 +61,10 @@ fun ReceiptSaveSuccessDialog(
                     Text("${money(amount)} · $title", fontSize = 12.7.sp, lineHeight = 17.sp,
                         fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center)
+                    if (confirmedTotalDiffers) {
+                        Text("Tổng các dòng hàng chênh lệch với số tiền đã xác nhận.",
+                            color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+                    }
                     Spacer(Modifier.height(11.dp))
                     Text("Đã thêm vào danh sách Giao dịch.", fontSize = 11.7.sp, lineHeight = 16.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -100,7 +105,7 @@ private fun SuccessArtwork() {
         FigmaAsset("75c8b.svg", Modifier.offset(21.dp, 0.dp).size(138.dp))
         FigmaAsset("925e5.svg", Modifier.offset(124.dp, 13.dp).size(26.dp))
         FigmaAsset("fa9be.svg", Modifier.offset(29.dp, 25.dp).size(14.dp))
-        FigmaAsset("96b1e.png", Modifier.offset(24.dp, 9.dp).size(131.dp, 135.dp))
+        FigmaAsset("moneylens_buddy_white.png", Modifier.offset(24.dp, 9.dp).size(131.dp, 135.dp))
         FigmaAsset("937f0.svg", Modifier.offset(7.dp, 42.dp).size(22.dp))
         FigmaAsset("c097e.svg", Modifier.offset(154.dp, 89.dp).size(16.dp))
         FigmaAsset("1cbce.svg", Modifier.offset(121.dp, 118.dp).size(30.dp))

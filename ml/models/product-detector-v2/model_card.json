@@ -1,0 +1,87 @@
+{
+  "modelName": "moneylens-product-detector-v2",
+  "version": "moneylens-product-detector-v2-grid20-sparse-v1",
+  "license": "Apache-2.0",
+  "inputShape": [
+    1,
+    320,
+    320,
+    3
+  ],
+  "outputShape": [
+    1,
+    20,
+    20,
+    5
+  ],
+  "sizeBytes": 1082144,
+  "sha256": "d5b8eba90557eca61956330090ccaff261ea0946ea6a933d82eebb6a7e89b84f",
+  "sparseEvalMetrics": {
+    "score_threshold": 0.35,
+    "scenes": 60,
+    "tp": 94,
+    "fp": 167,
+    "fn": 117,
+    "precision_iou50": 0.3602,
+    "recall_iou50": 0.4455,
+    "f1_iou50": 0.3983,
+    "counting_mae": 0.933,
+    "negative_scenes": 10,
+    "negative_false_detections": 0,
+    "mean_latency_ms": 20.44,
+    "buckets": {
+      "negative_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "scenes": 10
+      },
+      "single_1": {
+        "tp": 8,
+        "fp": 8,
+        "fn": 2,
+        "scenes": 10
+      },
+      "sparse_2_3": {
+        "tp": 30,
+        "fp": 20,
+        "fn": 9,
+        "scenes": 15
+      },
+      "basket_4_6": {
+        "tp": 36,
+        "fp": 70,
+        "fn": 43,
+        "scenes": 15
+      },
+      "crowded_7_10": {
+        "tp": 20,
+        "fp": 69,
+        "fn": 63,
+        "scenes": 10
+      }
+    }
+  },
+  "sku110kTestMetrics": {
+    "score_threshold": 0.35,
+    "scenes": 120,
+    "tp": 1210,
+    "fp": 2390,
+    "fn": 15957,
+    "precision_iou50": 0.3361,
+    "recall_iou50": 0.0705,
+    "f1_iou50": 0.1165,
+    "counting_mae": 113.058,
+    "negative_scenes": 0,
+    "negative_false_detections": 0,
+    "mean_latency_ms": 18.24,
+    "buckets": {
+      "sku110k_test": {
+        "tp": 1210,
+        "fp": 2390,
+        "fn": 15957,
+        "scenes": 120
+      }
+    }
+  }
+}

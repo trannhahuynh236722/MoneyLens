@@ -1,0 +1,11 @@
+-- BACKEND-03B1 explicit DOWN proposal; intentionally inert.
+-- DDL is not transactional. Stop session writers first; this destroys session/token history.
+-- Only use before session rollout, or with an approved forced-sign-in/security rollback plan.
+-- No users row or pre-existing users column is deleted or updated.
+/*
+DROP TABLE auth_refresh_tokens;
+DROP TABLE auth_sessions;
+ALTER TABLE users
+    DROP CONSTRAINT chk_users_auth_version,
+    DROP COLUMN auth_version;
+*/

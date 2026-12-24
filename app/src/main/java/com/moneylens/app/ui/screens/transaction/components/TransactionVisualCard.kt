@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moneylens.app.ui.screens.transaction.TransactionTypeUi
 import com.moneylens.app.ui.screens.transaction.TransactionUi
+import com.moneylens.app.ui.screens.transaction.displayTitle
 import com.moneylens.app.ui.theme.MoneyLensError
 import com.moneylens.app.ui.theme.MoneyLensSuccess
 import com.moneylens.app.ui.theme.MoneyLensSurface
@@ -48,7 +49,7 @@ fun TransactionVisualCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MoneyLensSurface),
+        colors = CardDefaults.cardColors(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column {
@@ -69,7 +70,7 @@ fun TransactionVisualCard(
 
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
-                    text = transaction.title,
+                    text = transaction.displayTitle(),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                     color = MoneyLensTextPrimary,

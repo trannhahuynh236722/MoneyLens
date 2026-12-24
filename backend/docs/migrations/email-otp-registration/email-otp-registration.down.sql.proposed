@@ -1,0 +1,6 @@
+-- MONEYLENS BACKEND-04B3 DOWN PROPOSAL
+-- Rollback for pending_registrations table.
+-- Active accounts in users table are unaffected. Only in-flight unverified registrations are discarded.
+/*
+DROP TABLE IF EXISTS pending_registrations;
+*/

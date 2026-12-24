@@ -67,7 +67,7 @@ private fun ToggleItem(
             .fillMaxHeight()
             .padding(4.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isSelected) MoneyLensSurface else Color.Transparent)
+            .background(if (isSelected) androidx.compose.material3.MaterialTheme.colorScheme.surface else Color.Transparent)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {

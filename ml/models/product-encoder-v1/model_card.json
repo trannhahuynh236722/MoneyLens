@@ -1,0 +1,58 @@
+{
+  "modelName": "moneylens-product-encoder-v1",
+  "architecture": "MobileNetV3Small + Dense(256) + L2Normalize",
+  "license": "Apache-2.0 (model & weights); trained on MIT GroceryStoreDataset (disjoint from Real16)",
+  "framework": "tensorflow-cpu==2.18.0",
+  "seed": 42,
+  "datasetManifestSha256": "a70e4b40507ac3a3738c45e2debbe4292937032c48067546b3dbdaefa6a923e9",
+  "counts": {
+    "classes": 13,
+    "train": 283,
+    "val": 49,
+    "gallery": 146,
+    "query": 137
+  },
+  "inputSpec": {
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "<class 'numpy.float32'>",
+    "norm": "[0.0, 1.0] RGB"
+  },
+  "outputSpec": {
+    "shape": [
+      1,
+      256
+    ],
+    "dtype": "<class 'numpy.float32'>",
+    "l2Normalized": true
+  },
+  "artifact": {
+    "file": "moneylens_product_encoder_v1.tflite",
+    "bytes": 1252744,
+    "sha256": "68041613d4035d890dfc470e355ea237df92c9a8c4c3ec3141281503249d26d3"
+  },
+  "valMetrics": {
+    "accuracy": 0.9388,
+    "macroF1": 0.9326
+  },
+  "independentTestRetrievalBaseline": {
+    "queries": 137,
+    "top1_retrieval": 0.9197,
+    "top3_retrieval": 0.9708,
+    "same_class_mean_sim": 0.8164,
+    "diff_class_mean_sim": 0.7434,
+    "separation_margin": 0.073
+  },
+  "independentTestRetrievalFinetuned": {
+    "queries": 137,
+    "top1_retrieval": 0.9124,
+    "top3_retrieval": 0.9854,
+    "same_class_mean_sim": 0.4764,
+    "diff_class_mean_sim": 0.0377,
+    "separation_margin": 0.4387
+  }
+}

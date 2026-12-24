@@ -1,0 +1,145 @@
+[ {
+  "imageId" : "NEW01",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "dc27492d-7087-4917-a43d-e69a90ef85fe",
+  "sha256" : "418a15ad061436676d2c333b9a0539a75a70caf75c18d86e3204cf6b9d3f925a",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 5016,
+  "errorCode" : "BadSqlGrammarException",
+  "errorMessage" : "PreparedStatementCallback; bad SQL grammar [SELECT dispatch_status, provider_http_status, actual_input_tokens, actual_output_tokens, latency_ms, error_code FROM smart_snap_provider_dispatches WHERE request_id = ?]"
+}, {
+  "imageId" : "NEW02",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "3a2cb41a-ee23-439e-b459-4d34a66d623e",
+  "sha256" : "9b10fcb0414664d583d17e31cdd688197e25fb95b83adf1df1e64c2f8df790e3",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 3486,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Unsupported packageUnit: litre"
+}, {
+  "imageId" : "NEW03",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "a3389fed-2785-425e-ba8a-ca569b11ffcb",
+  "sha256" : "41c7189747b037ba29275eb21c99837d61ed5b1da72d91ecfdafe299e2ecc6b2",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 2873,
+  "errorCode" : "BadSqlGrammarException",
+  "errorMessage" : "PreparedStatementCallback; bad SQL grammar [SELECT dispatch_status, provider_http_status, actual_input_tokens, actual_output_tokens, latency_ms, error_code FROM smart_snap_provider_dispatches WHERE request_id = ?]"
+}, {
+  "imageId" : "NEW04",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "c4227a76-08e5-4634-869c-6458f6976e4c",
+  "sha256" : "4387af3ddb2a3ee4f7352fdbca190fb85b207bc6fc88eb92213ffb37a8922745",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 4826,
+  "errorCode" : "BadSqlGrammarException",
+  "errorMessage" : "PreparedStatementCallback; bad SQL grammar [SELECT dispatch_status, provider_http_status, actual_input_tokens, actual_output_tokens, latency_ms, error_code FROM smart_snap_provider_dispatches WHERE request_id = ?]"
+}, {
+  "imageId" : "NEW05",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "045a0987-e421-4abc-bf85-17cfcee46c14",
+  "sha256" : "e414129c8ac514432de0da25d0652c4aaffcd906a6df9b52551aebf35a295673",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 3746,
+  "errorCode" : "BadSqlGrammarException",
+  "errorMessage" : "PreparedStatementCallback; bad SQL grammar [SELECT dispatch_status, provider_http_status, actual_input_tokens, actual_output_tokens, latency_ms, error_code FROM smart_snap_provider_dispatches WHERE request_id = ?]"
+}, {
+  "imageId" : "NEW06",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "4e127223-d26c-4af4-b4a6-a15ae1e0d58f",
+  "sha256" : "d189624640e42192d6e9dbdebfb2b56beae59253efb936a50d2796a095dc2ddb",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 2604,
+  "errorCode" : "BadSqlGrammarException",
+  "errorMessage" : "PreparedStatementCallback; bad SQL grammar [SELECT dispatch_status, provider_http_status, actual_input_tokens, actual_output_tokens, latency_ms, error_code FROM smart_snap_provider_dispatches WHERE request_id = ?]"
+}, {
+  "imageId" : "NEW07",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "a69ab0db-fe5b-4e5d-aa2c-45102fd10231",
+  "sha256" : "4e26b83e528dec5dbfbc8abfd3818e10f38d5aa244470cd73f4d2ce6cdf00f5e",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 2920,
+  "errorCode" : "BadSqlGrammarException",
+  "errorMessage" : "PreparedStatementCallback; bad SQL grammar [SELECT dispatch_status, provider_http_status, actual_input_tokens, actual_output_tokens, latency_ms, error_code FROM smart_snap_provider_dispatches WHERE request_id = ?]"
+}, {
+  "imageId" : "NEW08",
+  "modelId" : "gemini-3.5-flash-lite",
+  "clientRequestId" : "f700eea7-153a-4808-bc5d-cad44669a318",
+  "sha256" : "24108d2f34219ddf503cb277f9828558e41a6ef8018082122a77481827a45117",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 2835,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Unsupported packageUnit: dl"
+}, {
+  "imageId" : "NEW01",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "c0c010cf-e5d9-468b-a1e7-63ebdb0a5139",
+  "sha256" : "418a15ad061436676d2c333b9a0539a75a70caf75c18d86e3204cf6b9d3f925a",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 667,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW02",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "b351b0cd-49c4-4f88-aa04-c9360f566b4d",
+  "sha256" : "9b10fcb0414664d583d17e31cdd688197e25fb95b83adf1df1e64c2f8df790e3",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 625,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW03",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "b39f1228-3f20-4c6f-810f-5fc9646cbe29",
+  "sha256" : "41c7189747b037ba29275eb21c99837d61ed5b1da72d91ecfdafe299e2ecc6b2",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 751,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW04",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "6592a33b-5282-4535-873d-e2450f6218cf",
+  "sha256" : "4387af3ddb2a3ee4f7352fdbca190fb85b207bc6fc88eb92213ffb37a8922745",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 989,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW05",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "bd0f144b-608c-406f-98b2-b45386beba23",
+  "sha256" : "e414129c8ac514432de0da25d0652c4aaffcd906a6df9b52551aebf35a295673",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 595,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW06",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "f12c073b-f6cd-46c0-ae87-c0bd8ff755a0",
+  "sha256" : "d189624640e42192d6e9dbdebfb2b56beae59253efb936a50d2796a095dc2ddb",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 563,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW07",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "90ffb002-7be7-4ca6-a36e-3b85a941340c",
+  "sha256" : "4e26b83e528dec5dbfbc8abfd3818e10f38d5aa244470cd73f4d2ce6cdf00f5e",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 704,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+}, {
+  "imageId" : "NEW08",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "7ae84c3f-b042-4792-a235-ea95788c4e7f",
+  "sha256" : "24108d2f34219ddf503cb277f9828558e41a6ef8018082122a77481827a45117",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 763,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Project per-minute Gemini Free Tier limit reached; falling back to local AI"
+} ]

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.moneylens.app.ui.screens.transaction.TransactionTypeUi
 import com.moneylens.app.ui.screens.transaction.TransactionUi
+import com.moneylens.app.ui.screens.transaction.displayTitle
 import com.moneylens.app.ui.theme.MoneyLensError
 import com.moneylens.app.ui.theme.MoneyLensSoftBlue
 import com.moneylens.app.ui.theme.MoneyLensSoftMint
@@ -81,13 +82,13 @@ fun TransactionListItem(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = transaction.title,
+                text = transaction.displayTitle(),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
                 color = MoneyLensTextPrimary
             )
             Text(
-                text = "${transaction.category} • ${transaction.time}",
+                text = if (transaction.title.isBlank()) transaction.time else "${transaction.category} • ${transaction.time}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MoneyLensTextSecondary
             )

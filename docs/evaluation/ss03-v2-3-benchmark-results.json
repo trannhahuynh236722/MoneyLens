@@ -1,0 +1,100 @@
+{
+  "benchmarkVersion": "SS-03-V2.3",
+  "generatedAt": "2026-12-06T16:06:00+07:00",
+  "verdict": "CONDITIONAL-PASS — ADDITIONAL REAL IMAGE EVALUATION REQUIRED",
+  "dataset": {
+    "manifestPath": "docs/evaluation/ss03-v2-3-ground-truth-manifest.json",
+    "requiredRealImages": 12,
+    "actualRealImages": 0,
+    "missingRealImages": 12,
+    "priorV21TextFixtureCount": 24,
+    "approvedHashesCount": 0
+  },
+  "authorizationAndBudget": {
+    "priorV22SmokeCallsUsed": 3,
+    "v23AuthorizedMaxNewCalls": 16,
+    "v23CallsUsed": {
+      "gemini-3.5-flash-lite": 0,
+      "gemini-3.8-flash": 0,
+      "total": 0
+    },
+    "v23CallsRemaining": {
+      "gemini-3.5-flash-lite": 8,
+      "gemini-3.8-flash": 8,
+      "total": 16
+    },
+    "billingEnabled": false,
+    "freeTierQuota": {
+      "gemini-3.5-flash-lite": { "rpm": 15, "tpm": 250000, "rpdTotal": 500, "rpdRemainingAfterV22": 497 },
+      "gemini-3.8-flash": { "rpm": 5, "tpm": 250000, "rpdTotal": 20, "rpdRemainingAfterV22": 20 }
+    }
+  },
+  "priorV22ObservedRealGeminiCalls": [
+    {
+      "session": "SS-03-V2.2",
+      "inputType": "synthetic_rendered_product_label_jpeg_not_real_camera",
+      "model": "gemini-3.5-flash-lite",
+      "productName": "Sua Tuoi It Duong",
+      "brand": "Vinamilk",
+      "packageSize": "180",
+      "inputTokens": 1271,
+      "outputTokens": 205,
+      "providerLatencyMs": 4288
+    },
+    {
+      "session": "SS-03-V2.2",
+      "inputType": "synthetic_rendered_product_label_jpeg_not_real_camera",
+      "model": "gemini-3.5-flash-lite",
+      "productName": "Mì Xốt Bò Hầm",
+      "brand": "Omachi",
+      "packageSize": "80",
+      "inputTokens": 1270,
+      "outputTokens": 198,
+      "providerLatencyMs": 1774
+    },
+    {
+      "session": "SS-03-V2.2",
+      "inputType": "synthetic_rendered_product_label_jpeg_not_real_camera",
+      "model": "gemini-3.5-flash-lite",
+      "productName": "Sữa Tươi 100%",
+      "brand": "Vinamilk",
+      "packageSize": "180",
+      "inputTokens": 1271,
+      "outputTokens": 232,
+      "providerLatencyMs": 1800
+    }
+  ],
+  "pipelines": [
+    {
+      "pipeline": "PIPELINE_A_QUICK_SCAN_ONLY",
+      "status": "NOT_VERIFIED",
+      "reason": "0 real camera images in workspace and no active Android device/emulator for on-device ML Kit execution.",
+      "metrics": null
+    },
+    {
+      "pipeline": "PIPELINE_B_QUICK_SCAN_PLUS_MEMORY",
+      "status": "NOT_VERIFIED_ON_REAL_IMAGES",
+      "reason": "0 real camera images and no active Android runtime; repository/fusion logic verified on JVM unit tests.",
+      "metrics": null
+    },
+    {
+      "pipeline": "PIPELINE_C_HYBRID_FLASH_LITE",
+      "model": "gemini-3.5-flash-lite",
+      "status": "PENDING_REAL_IMAGES",
+      "v23CallsUsed": 0,
+      "metrics": null
+    },
+    {
+      "pipeline": "PIPELINE_D_HYBRID_FLASH",
+      "model": "gemini-3.8-flash",
+      "status": "PENDING_REAL_IMAGES",
+      "v23CallsUsed": 0,
+      "metrics": null
+    }
+  ],
+  "modelRecommendation": {
+    "status": "PROVISIONAL",
+    "recommendedPrimaryModel": "gemini-3.5-flash-lite",
+    "reason": "Provisional recommendation based on Free Tier quota advantage (15 RPM / 500 RPD vs 5 RPM / 20 RPD for gemini-3.8-flash) and 3/3 successful V2.2 smoke calls (1774-4288ms). Final model selection requires real camera image benchmark across both models."
+  }
+}

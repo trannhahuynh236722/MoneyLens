@@ -1,0 +1,10 @@
+-- SS-01 compensating rollback proposal for Smart Snap Credit & Entitlement Foundation.
+-- Intentionally inert; NOT executed automatically.
+-- Drops only the 3 additive Smart Snap credit tables in reverse FK order.
+-- users, transactions, snaps, and all Finance tables remain completely untouched.
+-- Note: MariaDB 10.4 DDL statements commit implicitly; take a verified backup before running UP or DOWN.
+/*
+DROP TABLE IF EXISTS smart_snap_credit_ledger;
+DROP TABLE IF EXISTS smart_snap_analysis_requests;
+DROP TABLE IF EXISTS smart_snap_entitlement_grants;
+*/

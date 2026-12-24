@@ -1,0 +1,9 @@
+# VISION-06 Progress Log
+
+- **M1 — Recover and preserve VISION-05**: Verified VISION-05 reports and JSON artifacts; preserved Git HEAD `6fa0c673a9c8b080896b7be52f37f2c0741c8f4b` and all working-tree changes.
+- **M2 — Fix product transaction title persistence**: Traced `ReceiptReviewScreen` -> `MoneyLensNavHost` -> `AiConfirmationScreen` -> `SmartSnapConfirmRepository` -> Backend. Fixed `MoneyLensNavHost` (`title` navArg), `AiConfirmationScreen` (`initialTitle` param + async `cachedDraft` title sync), and `ReceiptReviewScreen` (`extractedTitle ?: productName` fallback). Added unit tests in `ProductTitleAndFailureHandlingTest.kt`.
+- **M3 — Audit canonical SmartSnap pipeline**: Verified end-to-end flow, fail-closed `ProductProviderPolicy`, zero API keys in Android, frozen V1/V2/P3 preservation, and stale-attempt rejection.
+- **M4 — Verify recognition failure handling**: Added `BuddyState.IMAGE_SELECTED`, `CLOUD_AI_UNAVAILABLE`, `LOCAL_FALLBACK`, `MANUAL_ENTRY` and `HybridRecognitionState.CLOUD_UNAVAILABLE`; updated `ProductRecognitionCoordinator` and `HybridRecognitionEngine` so provider unavailability is never classified as confirmed `UNKNOWN` product and never auto-retried.
+- **M5 — Integrated offline regression**: Ran `96` Android SmartSnap unit tests (`96 passed, 0 failed`), `95` backend unit/controller tests (`171 run, 76 MariaDB tests skipped offline, 0 failures`), verified `compileReleaseKotlin`, and built consolidated Debug APK (`F3234C7B5DE6A9123009EEE45798B9107C7468CCDF28797BB275193011536E56`).
+- **M6 — Controlled live readiness**: Prepared [proposed-live-acceptance.json](file:///d:/doan2/qa/vision-06/proposed-live-acceptance.json) for remaining 3 benchmark cases + 1 canonical app live test (`0` Gemini requests dispatched).
+- **M7 & M8 — Physical device preparation & reports**: Consolidated APK ready; waiting for owner confirmation to run the single consolidated physical acceptance session on Vivo V2022 (`c2c7dab2`).

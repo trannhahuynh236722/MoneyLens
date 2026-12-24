@@ -12,7 +12,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.moneylens.app.data.*
-import com.moneylens.app.ui.screens.analytics.AnalyticsScreen
+import com.moneylens.app.ui.screens.analytics.ManHinhThongKe
 import com.moneylens.app.ui.screens.transaction.*
 import com.moneylens.app.ui.theme.MoneyLensTheme
 import kotlinx.coroutines.runBlocking
@@ -45,7 +45,7 @@ class DashboardChartsTest {
             compose.setContent {
                 MoneyLensTheme {
                     CompositionLocalProvider(LocalTransactionStore provides store) {
-                        Scaffold { padding -> androidx.compose.foundation.layout.Box(Modifier.padding(padding)) { AnalyticsScreen() } }
+                        Scaffold { padding -> androidx.compose.foundation.layout.Box(Modifier.padding(padding)) { ManHinhThongKe() } }
                     }
                 }
             }

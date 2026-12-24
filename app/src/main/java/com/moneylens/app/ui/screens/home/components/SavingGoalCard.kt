@@ -44,13 +44,14 @@ fun SavingGoalCard(
     modifier: Modifier = Modifier
 ) {
 
-    val percent = (progress * 100).toInt()
+    val safeProgress = progress.coerceIn(0f, 1f)
+    val percent = (safeProgress * 100).toInt()
 
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MoneyLensSurface
+            containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp
@@ -123,7 +124,7 @@ fun SavingGoalCard(
 
             LinearProgressIndicator(
                 progress = {
-                    progress.coerceIn(0f, 1f)
+                    safeProgress
                 },
                 modifier = Modifier
                     .fillMaxWidth()

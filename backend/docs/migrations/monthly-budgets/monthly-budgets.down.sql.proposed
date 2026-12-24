@@ -1,0 +1,11 @@
+-- MVP-05D3C rollback proposal for monthly budgets.
+-- Intentionally inert; NOT executed automatically against personal MariaDB.
+-- WARNING: Dropping monthly_budgets permanently removes saved remote budget limits.
+-- Take a verified backup before executing in any non-QA environment.
+/*
+DROP TABLE IF EXISTS monthly_budgets;
+
+ALTER TABLE categories
+    DROP INDEX uq_categories_owner_cat,
+    DROP COLUMN owner_scope_id;
+*/

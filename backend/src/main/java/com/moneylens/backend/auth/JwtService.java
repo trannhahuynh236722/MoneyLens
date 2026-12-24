@@ -35,6 +35,19 @@ public class JwtService {
         this.accessTokenMinutes = accessTokenMinutes;
     }
 
+    /** Session-bound token; callers must establish and commit a matching session. */
+    public String generateAccessToken(long userId, byte[] sessionId, long authVersion) {
+        if (userId <= 0 || authVersion < 0) throw new IllegalArgumentException("Invalid token claims");
+        String sid = com.moneylens.backend.auth.session.SessionIdCodec.encode(sessionId);
+        Instant now = Instant.now();
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+                .issuer(issuer).subject(Long.toString(userId))
+                .claim("sid", sid).claim("auth_version", authVersion)
+                .issuedAt(now).expiresAt(now.plus(Duration.ofMinutes(accessTokenMinutes))).build();
+        JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).type("JWT").build();
+        return jwtEncoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
+    }
+
     public String generateAccessToken(long userId) {
 
         if (userId <= 0) {

@@ -4,7 +4,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import com.moneylens.app.data.*
-import com.moneylens.app.ui.screens.home.HomeScreen
+import com.moneylens.app.ui.screens.home.ManHinhTrangChu
 import com.moneylens.app.ui.screens.auth.LoginScreen
 import com.moneylens.app.ui.theme.MoneyLensTheme
 
@@ -15,7 +15,7 @@ fun HomeLightPreview() {
     val context = LocalContext.current
     val store = remember { TransactionStore(context) }
     CompositionLocalProvider(LocalTransactionStore provides store) {
-        MoneyLensTheme(darkTheme = false) { HomeScreen() }
+        MoneyLensTheme(darkTheme = false) { ManHinhTrangChu() }
     }
 }
 @Preview(name = "Home Dark 390", widthDp = 390, heightDp = 844)
@@ -25,7 +25,7 @@ fun HomeDarkPreview() {
     val context = LocalContext.current
     val store = remember { TransactionStore(context) }
     CompositionLocalProvider(LocalTransactionStore provides store) {
-        MoneyLensTheme(darkTheme = true) { HomeScreen() }
+        MoneyLensTheme(darkTheme = true) { ManHinhTrangChu() }
     }
 }
 @Preview(name = "Login Light", widthDp = 390, heightDp = 844)

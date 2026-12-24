@@ -1,0 +1,5 @@
+-- MVP-05D2A optional additive rollback proposal. Intentionally inert.
+-- Compensating DDL drops only the new additive table; existing categories and transactions remain untouched.
+/*
+DROP TABLE IF EXISTS user_category_preferences;
+*/

@@ -47,6 +47,16 @@ data class SavingsGoal(
     val note: String = "",
     val archived: Boolean = false
 ) {
+    fun safeTotalSaved(contributions: List<GoalContribution>): Long? {
+        var total = initialAmount
+        for (contribution in contributions) {
+            if (contribution.goalId != id) continue
+            if (contribution.amount < 0L) return null
+            total = safeAddLong(total, contribution.amount) ?: return null
+        }
+        return total
+    }
+
     fun totalSaved(contributions: List<GoalContribution>): Long {
         val totalDeposited = contributions.filter { it.goalId == id }.sumOf { it.amount }
         return initialAmount + totalDeposited
@@ -54,16 +64,26 @@ data class SavingsGoal(
 
     fun status(contributions: List<GoalContribution>): GoalStatus {
         if (archived) return GoalStatus.ARCHIVED
-        return if (totalSaved(contributions) >= targetAmount) GoalStatus.COMPLETED else GoalStatus.IN_PROGRESS
+        val safeSaved = safeTotalSaved(contributions)
+        return if (safeSaved == null || safeSaved >= targetAmount) GoalStatus.COMPLETED else GoalStatus.IN_PROGRESS
     }
 
     fun progressPercentage(contributions: List<GoalContribution>): Float {
-        if (targetAmount <= 0) return 0f
-        return (totalSaved(contributions).toFloat() / targetAmount.toFloat()).coerceIn(0f, 1f)
+        if (targetAmount <= 0L) return 0f
+        val safeSaved = safeTotalSaved(contributions)
+        if (safeSaved != null) {
+            return (safeSaved.toDouble() / targetAmount.toDouble()).toFloat().coerceIn(0f, 1f)
+        }
+        val exactTotal = contributions
+            .asSequence()
+            .filter { it.goalId == id && it.amount >= 0L }
+            .fold(initialAmount.toBigDecimal()) { acc, item -> acc + item.amount.toBigDecimal() }
+        return if (exactTotal >= targetAmount.toBigDecimal()) 1f else 0f
     }
 
     fun remainingAmount(contributions: List<GoalContribution>): Long {
-        return (targetAmount - totalSaved(contributions)).coerceAtLeast(0L)
+        val safeSaved = safeTotalSaved(contributions) ?: return 0L
+        return (targetAmount - safeSaved).coerceAtLeast(0L)
     }
 }
 
@@ -100,6 +120,41 @@ fun FinanceState.allCategories(transactions: List<TransactionUi>): List<FinanceC
             name, type, if (type == TransactionTypeUi.INCOME) "wallet" else "other")
     }
     return categories + legacy
+}
+
+fun FinanceState.safeWalletBalance(walletId: String, transactions: List<TransactionUi>): Long? {
+    var balance = wallets.find { it.id == walletId }?.openingBalance ?: 0L
+    for (tx in transactions) {
+        if (assignments[tx.id] != walletId) continue
+        if (tx.amount < 0L) return null
+        balance = when (tx.type) {
+            TransactionTypeUi.INCOME -> safeAddLong(balance, tx.amount) ?: return null
+            TransactionTypeUi.EXPENSE -> safeSubtractLong(balance, tx.amount) ?: return null
+        }
+    }
+    for (transfer in transfers) {
+        if (transfer.amount < 0L) return null
+        if (transfer.toWallet == walletId) {
+            balance = safeAddLong(balance, transfer.amount) ?: return null
+        }
+        if (transfer.fromWallet == walletId) {
+            balance = safeSubtractLong(balance, transfer.amount) ?: return null
+        }
+    }
+    return balance
+}
+
+fun FinanceState.safeTotalWalletBalance(
+    transactions: List<TransactionUi>,
+    includeArchived: Boolean = true
+): Long? {
+    var total = 0L
+    for (wallet in wallets) {
+        if (!includeArchived && wallet.archived) continue
+        val walletBal = safeWalletBalance(wallet.id, transactions) ?: return null
+        total = safeAddLong(total, walletBal) ?: return null
+    }
+    return total
 }
 
 fun FinanceState.walletBalance(walletId: String, transactions: List<TransactionUi>): Long {

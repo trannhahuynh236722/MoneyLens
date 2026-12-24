@@ -1,3 +1,4 @@
+/** Màn hình xem đầy đủ một giao dịch và các dòng hàng đính kèm. */
 package com.moneylens.app.ui.screens.transaction.detail
 
 import androidx.compose.foundation.background
@@ -60,7 +61,7 @@ import androidx.compose.ui.unit.sp
 import com.moneylens.app.ui.screens.transaction.TransactionTypeUi
 import com.moneylens.app.ui.screens.transaction.TransactionUi
 import com.moneylens.app.ui.screens.transaction.components.formatVnd
-import com.moneylens.app.ui.theme.MoneyLensBackground
+import com.moneylens.app.ui.screens.transaction.displayTitle
 import com.moneylens.app.ui.theme.MoneyLensError
 import com.moneylens.app.ui.theme.MoneyLensPurple
 import com.moneylens.app.ui.theme.MoneyLensSoftBlue
@@ -68,13 +69,14 @@ import com.moneylens.app.ui.theme.MoneyLensSoftMint
 import com.moneylens.app.ui.theme.MoneyLensSoftPeach
 import com.moneylens.app.ui.theme.MoneyLensSoftPink
 import com.moneylens.app.ui.theme.MoneyLensSuccess
-import com.moneylens.app.ui.theme.MoneyLensSurface
-import com.moneylens.app.ui.theme.MoneyLensTextPrimary
-import com.moneylens.app.ui.theme.MoneyLensTextSecondary
 
+/**
+ * Nhận mã giao dịch cùng callback quay lại, sửa và xóa; đọc giao dịch từ kho cục bộ rồi hiển thị
+ * tổng tiền, thông tin hóa đơn và các dòng hàng.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TransactionDetailScreen(
+fun ManHinhChiTietGiaoDich(
     transactionId: Long,
     onBack: () -> Unit,
     onEdit: () -> Unit,
@@ -127,10 +129,10 @@ fun TransactionDetailScreen(
                         Icon(Icons.Default.Edit, contentDescription = "Chỉnh sửa", tint = MoneyLensPurple)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MoneyLensBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
             )
         },
-        containerColor = MoneyLensBackground
+        containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -140,11 +142,23 @@ fun TransactionDetailScreen(
         ) {
             if (transaction != null) {
                 val context = androidx.compose.ui.platform.LocalContext.current
-                val receiptFile = remember(transaction.id, transaction.hasImage) {
-                    java.io.File(context.filesDir, "receipts/receipt_${transaction.id}.jpg")
+                val mediaRepo = remember(context) { com.moneylens.app.data.smartsnap.TransactionMediaRepository(context) }
+                val fallbackMediaRecord by androidx.compose.runtime.produceState<com.moneylens.app.data.smartsnap.TransactionMediaRecord?>(
+                    initialValue = null,
+                    transaction.id
+                ) {
+                    value = mediaRepo.getMediaForTransaction("local", transaction.id)
                 }
-                val receiptBitmap: androidx.compose.ui.graphics.ImageBitmap? = remember(receiptFile) {
-                    if (transaction.hasImage && receiptFile.exists()) {
+                val receiptFile = remember(transaction.id, transaction.hasImage, fallbackMediaRecord) {
+                    val legacy = java.io.File(context.filesDir, "receipts/receipt_${transaction.id}.jpg")
+                    if (legacy.isFile && legacy.length() > 0L) {
+                        legacy
+                    } else {
+                        fallbackMediaRecord?.preferredDisplayPath?.let { java.io.File(it) } ?: legacy
+                    }
+                }
+                val receiptBitmap: androidx.compose.ui.graphics.ImageBitmap? = remember(receiptFile, transaction.hasImage) {
+                    if ((transaction.hasImage || fallbackMediaRecord != null) && receiptFile.exists()) {
                         runCatching {
                             val opts = android.graphics.BitmapFactory.Options().apply { inSampleSize = 2 }
                             val bmp = android.graphics.BitmapFactory.decodeFile(receiptFile.absolutePath, opts)
@@ -153,12 +167,12 @@ fun TransactionDetailScreen(
                     } else null
                 }
 
-                // 1. Image Preview Box
+                if (receiptBitmap != null) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1.8f)
-                        .background(Color(0xFFF0F0F5)),
+                        .height(160.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
                     if (receiptBitmap != null) {
@@ -172,9 +186,11 @@ fun TransactionDetailScreen(
                             imageVector = Icons.Default.Image,
                             contentDescription = null,
                             modifier = Modifier.size(48.dp),
-                            tint = MoneyLensTextSecondary.copy(alpha = 0.3f)
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
                         )
                     }
+                }
+
                 }
 
                 Column(
@@ -197,7 +213,7 @@ fun TransactionDetailScreen(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = transaction.title,
+                        text = transaction.displayTitle(),
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -229,6 +245,7 @@ fun TransactionDetailScreen(
                             DetailRow("Ngày", transaction.dateLabel)
                             DetailRow("Thời gian", transaction.time)
                             DetailRow("Ghi chú", transaction.note ?: "Không có ghi chú", isLast = true)
+                            TransactionItemsSection(transaction.items, transaction.itemTotalWarning, transaction.receiptBreakdown)
                         }
                     }
 

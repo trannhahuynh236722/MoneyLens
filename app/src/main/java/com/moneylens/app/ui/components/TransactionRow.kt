@@ -28,8 +28,9 @@ fun TransactionRow(transaction: TransactionUi, sourceStyle: Boolean = false, exp
                 }
             }
             Column(Modifier.weight(1f)) {
-                Text(transaction.title, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = if (largeText && sourceStyle) 2 else 1, overflow = TextOverflow.Ellipsis)
-                Text("${transaction.dateLabel} · ${transaction.category}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Text(transaction.displayTitle(), fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = if (largeText && sourceStyle) 2 else 1, overflow = TextOverflow.Ellipsis)
+                val subtitleText = if (transaction.title.isBlank()) transaction.dateLabel else "${transaction.dateLabel} · ${transaction.category}"
+                Text(subtitleText, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = if (largeText && sourceStyle) 2 else 1, overflow = TextOverflow.Ellipsis)
                 if (sourceStyle && largeText) Text((if (income) "+" else "-") + money(transaction.amount), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = foreground)
             }

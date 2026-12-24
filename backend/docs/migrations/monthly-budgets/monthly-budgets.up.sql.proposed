@@ -1,0 +1,41 @@
+-- MVP-05D3C additive migration proposal for monthly budgets.
+-- Intentionally inert; NOT executed automatically at startup or against personal MariaDB.
+-- QA integration tests extract and execute this exact DDL inside a disposable MariaDB 10.4.32 container.
+/*
+ALTER TABLE categories
+    ADD COLUMN owner_scope_id BIGINT GENERATED ALWAYS AS (COALESCE(user_id, 0)) PERSISTENT,
+    ADD UNIQUE KEY uq_categories_owner_cat (owner_scope_id, category_id);
+
+CREATE TABLE monthly_budgets (
+    budget_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    budget_month CHAR(7) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    category_id BIGINT DEFAULT NULL,
+    category_owner_scope BIGINT DEFAULT NULL,
+    scope_key VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin GENERATED ALWAYS AS (
+        IF(category_id IS NULL, 'OVERALL', CONCAT('CAT:', category_id))
+    ) PERSISTENT,
+    limit_amount BIGINT NOT NULL,
+    note VARCHAR(500) DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP(),
+    PRIMARY KEY (budget_id),
+    UNIQUE KEY uq_mb_user_month_scope (user_id, budget_month, scope_key),
+    KEY idx_mb_user_month (user_id, budget_month, category_id, budget_id),
+    KEY idx_mb_category_owner (category_owner_scope, category_id),
+    CONSTRAINT fk_mb_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_mb_category_owner FOREIGN KEY (category_owner_scope, category_id)
+        REFERENCES categories (owner_scope_id, category_id) ON DELETE RESTRICT ON UPDATE RESTRICT,
+    CONSTRAINT chk_mb_month CHECK (budget_month REGEXP '^[1-9][0-9]{3}-(0[1-9]|1[0-2])$'),
+    CONSTRAINT chk_mb_limit_amount CHECK (limit_amount >= 1 AND limit_amount <= 999999999999999),
+    CONSTRAINT chk_mb_category_scope CHECK (
+        (category_id IS NULL AND category_owner_scope IS NULL)
+        OR (
+            category_id IS NOT NULL
+            AND category_owner_scope IS NOT NULL
+            AND (category_owner_scope = 0 OR category_owner_scope = user_id)
+        )
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/

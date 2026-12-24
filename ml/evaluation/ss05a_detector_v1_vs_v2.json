@@ -1,0 +1,145 @@
+{
+  "sparse_benchmark_origin": "SYNTHETIC_COMPOSITION_FROM_MIT_GROCERYSTORE_TEST",
+  "v1_model": "ml/models/product-detector-v1/moneylens_product_detector_v1.tflite",
+  "v2_model": "ml/models/product-detector-v2/moneylens_product_detector_v2.tflite",
+  "v2_size_bytes": 1082144,
+  "v2_sha256": "d5b8eba90557eca61956330090ccaff261ea0946ea6a933d82eebb6a7e89b84f",
+  "v1_sparse": {
+    "score_threshold": 0.25,
+    "scenes": 60,
+    "tp": 13,
+    "fp": 1548,
+    "fn": 198,
+    "precision_iou50": 0.0083,
+    "recall_iou50": 0.0616,
+    "f1_iou50": 0.0147,
+    "counting_mae": 22.5,
+    "negative_scenes": 10,
+    "negative_false_detections": 61,
+    "mean_latency_ms": 24.43,
+    "buckets": {
+      "negative_0": {
+        "tp": 0,
+        "fp": 61,
+        "fn": 0,
+        "scenes": 10
+      },
+      "single_1": {
+        "tp": 0,
+        "fp": 300,
+        "fn": 10,
+        "scenes": 10
+      },
+      "sparse_2_3": {
+        "tp": 0,
+        "fp": 450,
+        "fn": 39,
+        "scenes": 15
+      },
+      "basket_4_6": {
+        "tp": 2,
+        "fp": 448,
+        "fn": 77,
+        "scenes": 15
+      },
+      "crowded_7_10": {
+        "tp": 11,
+        "fp": 289,
+        "fn": 72,
+        "scenes": 10
+      }
+    }
+  },
+  "v2_sparse": {
+    "score_threshold": 0.35,
+    "scenes": 60,
+    "tp": 94,
+    "fp": 167,
+    "fn": 117,
+    "precision_iou50": 0.3602,
+    "recall_iou50": 0.4455,
+    "f1_iou50": 0.3983,
+    "counting_mae": 0.933,
+    "negative_scenes": 10,
+    "negative_false_detections": 0,
+    "mean_latency_ms": 20.44,
+    "buckets": {
+      "negative_0": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "scenes": 10
+      },
+      "single_1": {
+        "tp": 8,
+        "fp": 8,
+        "fn": 2,
+        "scenes": 10
+      },
+      "sparse_2_3": {
+        "tp": 30,
+        "fp": 20,
+        "fn": 9,
+        "scenes": 15
+      },
+      "basket_4_6": {
+        "tp": 36,
+        "fp": 70,
+        "fn": 43,
+        "scenes": 15
+      },
+      "crowded_7_10": {
+        "tp": 20,
+        "fp": 69,
+        "fn": 63,
+        "scenes": 10
+      }
+    }
+  },
+  "v1_sku110k_test": {
+    "score_threshold": 0.25,
+    "scenes": 120,
+    "tp": 889,
+    "fp": 2711,
+    "fn": 16278,
+    "precision_iou50": 0.2469,
+    "recall_iou50": 0.0518,
+    "f1_iou50": 0.0856,
+    "counting_mae": 113.058,
+    "negative_scenes": 0,
+    "negative_false_detections": 0,
+    "mean_latency_ms": 17.4,
+    "buckets": {
+      "sku110k_test": {
+        "tp": 889,
+        "fp": 2711,
+        "fn": 16278,
+        "scenes": 120
+      }
+    }
+  },
+  "v2_sku110k_test": {
+    "score_threshold": 0.35,
+    "scenes": 120,
+    "tp": 1210,
+    "fp": 2390,
+    "fn": 15957,
+    "precision_iou50": 0.3361,
+    "recall_iou50": 0.0705,
+    "f1_iou50": 0.1165,
+    "counting_mae": 113.058,
+    "negative_scenes": 0,
+    "negative_false_detections": 0,
+    "mean_latency_ms": 18.24,
+    "buckets": {
+      "sku110k_test": {
+        "tp": 1210,
+        "fp": 2390,
+        "fn": 15957,
+        "scenes": 120
+      }
+    }
+  },
+  "train_epochs": 18,
+  "final_val_loss": 3.38849
+}

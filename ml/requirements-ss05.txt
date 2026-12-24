@@ -1,0 +1,7 @@
+tensorflow-cpu==2.18.0
+pillow==11.1.0
+numpy==2.0.2
+scikit-learn==1.6.1
+matplotlib==3.10.0
+datasets==3.3.2
+huggingface_hub==0.29.1

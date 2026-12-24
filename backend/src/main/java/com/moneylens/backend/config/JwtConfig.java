@@ -42,10 +42,21 @@ public class JwtConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(
-            SecretKey key,
-            @Value("${moneylens.jwt.issuer}") String issuer
-    ) {
+    public JwtDecoder configuredJwtDecoder(SecretKey key,
+            @Value("${moneylens.jwt.issuer}") String issuer,
+            com.moneylens.backend.auth.session.SessionMode mode,
+            com.moneylens.backend.auth.session.SessionRepository sessions,
+            java.time.Clock sessionClock) {
+        NimbusJwtDecoder decoder = (NimbusJwtDecoder) jwtDecoder(key, issuer);
+        if (mode.enabled()) {
+            decoder.setJwtValidator(new org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator<>(
+                    JwtValidators.createDefaultWithIssuer(issuer),
+                    new com.moneylens.backend.auth.session.SessionJwtValidator(sessions, sessionClock)));
+        }
+        return decoder;
+    }
+
+    public JwtDecoder jwtDecoder(SecretKey key, String issuer) {
         NimbusJwtDecoder decoder =
                 NimbusJwtDecoder.withSecretKey(key)
                         .macAlgorithm(MacAlgorithm.HS256)

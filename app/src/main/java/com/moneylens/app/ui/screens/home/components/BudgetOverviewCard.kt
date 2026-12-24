@@ -35,13 +35,14 @@ fun BudgetOverviewCard(
     modifier: Modifier = Modifier
 ) {
 
-    val percent = (progress * 100).toInt()
+    val safeProgress = if (progress.isNaN()) 0f else progress.coerceAtLeast(0f)
+    val percent = (safeProgress * 100).toInt()
 
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MoneyLensSurface
+            containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp

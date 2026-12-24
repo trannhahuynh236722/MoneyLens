@@ -6,7 +6,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.moneylens.app.data.OnboardingPreferences
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class StartupViewModel(application: Application) : AndroidViewModel(application) {
@@ -19,7 +18,6 @@ class StartupViewModel(application: Application) : AndroidViewModel(application)
         private set
     init {
         viewModelScope.launch {
-            delay(900)
             nextRoute = if (preferences.isCompleted()) "home" else "onboarding/0"
         }
     }

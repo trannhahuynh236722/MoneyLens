@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.SharedPreferences
 import com.moneylens.app.data.*
+import com.moneylens.app.data.smartsnap.*
+import com.moneylens.app.ui.screens.transaction.TransactionItemUi
 import com.moneylens.app.ui.screens.transaction.TransactionUi
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -49,6 +51,8 @@ class ReceiptSaveRepositoryTest {
 
         override fun getCacheDir(): File = cacheFolder
         override fun getFilesDir(): File = filesFolder
+        override fun getNoBackupFilesDir(): File = File(tempDir, "no_backup").apply { mkdirs() }
+        override fun getApplicationContext(): Context = this
         override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
             return prefsMap.getOrPut(name) { TestSharedPreferences() }
         }
@@ -101,6 +105,38 @@ class ReceiptSaveRepositoryTest {
             state = state.copy(assignments = state.assignments + (transactionId to (walletId ?: "")))
             return null
         }
+    }
+
+    @Test
+    fun learnsOnlyAfterLocalTransactionAndWalletAssignmentSucceed() = runBlocking {
+        val context = TestContext()
+        val transactions = FakeTransactionStore(context)
+        val finance = FakeFinanceStore(context)
+        val repository = ReceiptSaveRepository(transactions, finance, context)
+        val memory = ProductMemoryRepository(context)
+        val item = TransactionItemUi("Trà hoa nhài 500ml", quantity = 1.toBigDecimal(),
+            unitPrice = 25000.toBigDecimal(), lineTotal = 25000.toBigDecimal())
+        val draft = SnapDraftResult(SnapDraftResult.newUuid(), "local", SmartSnapScanType.RECEIPT,
+            SmartSnapSourceType.RECEIPT_SCAN, AnalysisSource.QUICK_SCAN, AnalysisStatus.SUCCESS,
+            BuddyState.NEEDS_USER_REVIEW, "", transactionDateIso = "2026-12-10T08:00:00",
+            transactionItems = listOf(item), purchasePriceEvidence = mapOf(0 to PurchasePriceEvidence(
+                PriceObservationSource.RECEIPT_OBSERVED, ReceiptFieldProvenance.OBSERVED, 25000.toBigDecimal())))
+        suspend fun save() = repository.saveReceiptTransaction(
+            7L, 25000L, "Hóa đơn QA", "Ăn uống", "10/12/2026", "08:00",
+            null, null, "w1", "", items = listOf(item), priceDraft = draft)
+        finance.simulateAssignError = true
+        assertTrue(save() is ReceiptSaveResult.Error)
+        assertTrue(memory.listEntries("local").isEmpty())
+        assertTrue(transactions.transactions.isEmpty())
+        finance.simulateAssignError = false
+        assertTrue(save() is ReceiptSaveResult.Success)
+        assertTrue(save() is ReceiptSaveResult.Success)
+        val entry = memory.listEntries("local").single()
+        assertEquals(1, entry.priceObservationCount)
+        assertTrue(memory.deleteObservation("local", entry.memoryId, entry.activeObservations.single().observationId))
+        assertEquals(listOf(item), transactions.transactions.single().items)
+        assertEquals(25000L, transactions.transactions.single().amount)
+        assertEquals("w1", finance.state.assignments[transactions.transactions.single().id])
     }
 
     @Test

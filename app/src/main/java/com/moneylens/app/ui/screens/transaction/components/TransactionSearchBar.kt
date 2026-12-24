@@ -43,8 +43,8 @@ fun TransactionSearchBar(
         },
         shape = RoundedCornerShape(16.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MoneyLensSurface,
-            unfocusedContainerColor = MoneyLensSurface,
+            focusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = androidx.compose.material3.MaterialTheme.colorScheme.surface,
             focusedBorderColor = MoneyLensPurple,
             unfocusedBorderColor = MoneyLensTextSecondary.copy(alpha = 0.3f)
         ),

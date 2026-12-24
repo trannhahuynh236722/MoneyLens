@@ -1,0 +1,69 @@
+{
+  "benchmarkName": "SS-03-V2.3-GroceryStore-Real16",
+  "generatedAt": "2026-12-06T18:28:00+07:00",
+  "verdict": "REAL16-BENCHMARK-CONDITIONAL-PASS",
+  "datasetScope": {
+    "source": "marcusklasson/GroceryStoreDataset (MIT License, WACV 2019)",
+    "supplementaryOnly": true,
+    "representsVietnameseMarket": false,
+    "ss05TrainingExcluded": true,
+    "referenceCount": 4,
+    "memoryTestCount": 4,
+    "unseenToProductMemoryCount": 8
+  },
+  "androidLocalBenchmark": {
+    "device": "MoneyLens_QA_Device (AVD Android 17 / WHPX)",
+    "imagesEvaluated": 12,
+    "quickScanLatencyMs": { "min": 1226, "mean": 1691.8, "median": 1469.5, "max": 3156 },
+    "memoryAndRoutingLatencyMs": { "min": 7, "mean": 12.2, "median": 10.0, "max": 32 },
+    "barcodeDetectedCount": 0,
+    "productMemoryExactMatchesOn4MemoryTest": 0,
+    "productMemoryAmbiguousCandidatesOn4MemoryTest": 1,
+    "cloudCallsAvoidedOn4MemoryTest": 0,
+    "smartRouterCloudEligibleOn8Unseen": 8,
+    "resultsFile": "docs/evaluation/real-images/grocerystore-real16/android_local_results.json"
+  },
+  "geminiBenchmark": {
+    "totalExternalRequestsAttempted": 16,
+    "billingEnabled": false,
+    "automaticRetries": 0,
+    "gemini35FlashLite": {
+      "requestsAttempted": 8,
+      "http200FromGemini": 8,
+      "passedBackendValidation": 7,
+      "validatorRejected": 1,
+      "validatorRejectionReason": "Unsupported packageUnit: dl (NEW08)",
+      "parsedOutputsCaptured": 0,
+      "note": "NEW01-NEW07 returned HTTP 200 and passed validation, but parsed outputs were not captured due to test SQL column mismatch (provider_http_status vs http_status); not re-called to respect 8-request cap."
+    },
+    "gemini38Flash": {
+      "requestsAttempted": 8,
+      "succeeded": 0,
+      "timeouts": 5,
+      "http503Unavailable": 3,
+      "errorRate": 1.0,
+      "endToEndLatencyMs": { "min": 4599, "mean": 12612.8, "median": 16053.5, "max": 17090 },
+      "rawResultsFile": "docs/evaluation/real-images/grocerystore-real16/gemini_38_flash_raw.json"
+    }
+  },
+  "bugsDiscovered": [
+    {
+      "id": "BUG-REAL16-01",
+      "component": "StructuredResponseValidator.java",
+      "description": "Rejects valid Nordic/European volume unit 'dl' (deciliter) with 'Unsupported packageUnit: dl' on NEW08 (Arla Sommar Gräddfil 3 DL).",
+      "recommendation": "Add 'dl' to allowed packageUnit set in StructuredResponseValidator (or normalize dl -> 100ml)."
+    },
+    {
+      "id": "BUG-REAL16-02",
+      "component": "ProductScanParser.kt / QuickScanEngine.kt",
+      "description": "On supermarket shelf photos without bounding-box cropping, ML Kit OCR picks up neighboring shelf products ('alpro' behind Oatly, 'nnocent' next to Tropicana, 'anil' behind Valio), causing wrong quickProductName.",
+      "recommendation": "Use center-weighted bounding-box / ROI filtering or object detection (SS-05) before OCR title extraction."
+    },
+    {
+      "id": "BUG-REAL16-03",
+      "component": "ProductMemoryRepository.kt",
+      "description": "Text/barcode-only matching yielded 0/4 ExactMatch on memory_test without visible barcodes (PM02/PM03 low-quality reference angles; PM04 small top-flap text). Visual embedding matching is not yet implemented.",
+      "recommendation": "Add lightweight on-device visual embedding similarity (SS-04) as secondary signal when barcode is absent."
+    }
+  ]
+}

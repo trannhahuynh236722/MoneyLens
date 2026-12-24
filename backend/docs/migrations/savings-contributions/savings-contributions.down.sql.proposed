@@ -1,0 +1,9 @@
+-- MVP-05D4B rollback proposal for financial savings contributions.
+-- Intentionally inert; NOT executed automatically.
+-- WARNING: Dropping savings_contributions permanently deletes all persisted contribution records.
+-- Always run backup-moneylens.manual.ps1 and verify backup integrity before rollback.
+/*
+DROP TABLE IF EXISTS savings_contributions;
+ALTER TABLE savings_goals
+    DROP INDEX uq_sg_user_goal;
+*/

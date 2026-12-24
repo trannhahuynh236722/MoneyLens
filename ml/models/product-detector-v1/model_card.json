@@ -1,0 +1,88 @@
+{
+  "modelName": "moneylens-product-detector-v1",
+  "architecture": "MobileNetV2(alpha=0.5)+FPNLite-Grid20x20",
+  "license": "Apache-2.0 (model & weights); trained on Academic/Non-Commercial SKU-110K subset",
+  "framework": "tensorflow-cpu==2.18.0",
+  "seed": 42,
+  "datasetManifestSha256": "d8db1885f3a2929c781bbd4204ca747994218611cb64c630ec6e48c2badcbada",
+  "counts": {
+    "train": 800,
+    "val": 120,
+    "test": 120
+  },
+  "inputSpec": {
+    "shape": [
+      1,
+      320,
+      320,
+      3
+    ],
+    "dtype": "<class 'numpy.float32'>",
+    "norm": "[0.0, 1.0] RGB"
+  },
+  "outputSpec": {
+    "shape": [
+      1,
+      20,
+      20,
+      5
+    ],
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "artifacts": {
+    "quantized_tflite": {
+      "file": "moneylens_product_detector_v1.tflite",
+      "bytes": 1048288,
+      "sha256": "2194cee6e6216904d35aec6fdbc28987972e92a3700efcd6a972e04d397bc362"
+    },
+    "fp32_tflite": {
+      "file": "moneylens_product_detector_v1_fp32.tflite",
+      "bytes": 3424748,
+      "sha256": "ae9991520ee476f8e697ef4cf3892bb69ea07542078ba2be8adbfea278208a67"
+    }
+  },
+  "valMetrics": {
+    "score_threshold": 0.25,
+    "precision_iou50": 0.241,
+    "recall_iou50": 0.066,
+    "f1_iou50": 0.1036,
+    "mean_counting_mae": 106.08,
+    "tp": 1157,
+    "fp": 3643,
+    "fn": 16372
+  },
+  "testMetrics": {
+    "score_threshold": 0.25,
+    "precision_iou50": 0.2408,
+    "recall_iou50": 0.0673,
+    "f1_iou50": 0.1052,
+    "mean_counting_mae": 103.06,
+    "tp": 1156,
+    "fp": 3644,
+    "fn": 16011
+  },
+  "trainLossHistory": [
+    3.2483,
+    1.9995,
+    1.8506,
+    1.789,
+    1.8179,
+    1.7226,
+    1.6487,
+    1.5711,
+    1.5009,
+    1.4517
+  ],
+  "valLossHistory": [
+    3.3597,
+    3.3013,
+    2.9386,
+    2.5758,
+    2.2345,
+    2.0724,
+    1.9567,
+    1.9033,
+    1.912,
+    1.9055
+  ]
+}

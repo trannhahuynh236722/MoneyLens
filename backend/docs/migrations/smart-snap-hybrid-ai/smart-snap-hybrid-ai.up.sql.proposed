@@ -1,0 +1,82 @@
+-- SS-03 V2 additive migration proposal for Smart Snap Hybrid AI Budget Guard, Dispatch Audit & Cloud Consent.
+-- Intentionally inert; NOT executed automatically at startup or against live moneylens_db.
+-- Execute only after preflight, verified backup, and separate deployment approval.
+/*
+CREATE TABLE smart_snap_provider_usage_windows (
+    window_id BIGINT NOT NULL AUTO_INCREMENT,
+    scope_type ENUM('PROJECT_MINUTE', 'PROJECT_DAY', 'ACCOUNT_MINUTE', 'ACCOUNT_DAY', 'CONCURRENCY_GUARD') NOT NULL,
+    scope_key VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    request_count INT NOT NULL DEFAULT 0,
+    token_count BIGINT NOT NULL DEFAULT 0,
+    active_concurrency INT NOT NULL DEFAULT 0,
+    cooldown_until DATETIME DEFAULT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP(),
+    PRIMARY KEY (window_id),
+    UNIQUE KEY uq_ss_usage_scope (scope_type, scope_key),
+    CONSTRAINT chk_ss_usage_counts CHECK (
+        request_count >= 0 AND token_count >= 0 AND active_concurrency >= 0
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE smart_snap_provider_dispatches (
+    dispatch_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    request_id BIGINT NOT NULL,
+    client_request_id VARCHAR(64) DEFAULT NULL,
+    provider_type ENUM('GEMINI', 'FAKE_QA', 'DISABLED') NOT NULL,
+    model_name VARCHAR(100) NOT NULL,
+    analysis_mode ENUM('DEEP_OBJECT', 'DEEP_RECEIPT_REDACTED', 'DEEP_AUTO') NOT NULL,
+    sanitized_image_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    sanitized_image_bytes INT NOT NULL,
+    estimated_input_tokens INT NOT NULL DEFAULT 0,
+    actual_input_tokens INT DEFAULT NULL,
+    actual_output_tokens INT DEFAULT NULL,
+    http_status INT DEFAULT NULL,
+    dispatch_status ENUM('DISPATCHING', 'SUCCEEDED', 'FAILED', 'UNCERTAIN') NOT NULL DEFAULT 'DISPATCHING',
+    lease_expires_at DATETIME NOT NULL,
+    outcome_code VARCHAR(64) NOT NULL,
+    latency_ms BIGINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP(),
+    PRIMARY KEY (dispatch_id),
+    UNIQUE KEY uq_ss_dispatch_request (request_id),
+    KEY idx_ss_dispatch_user_created (user_id, created_at),
+    KEY idx_ss_dispatch_status_lease (dispatch_status, lease_expires_at),
+    CONSTRAINT fk_ss_dispatch_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ss_dispatch_req FOREIGN KEY (user_id, request_id)
+        REFERENCES smart_snap_analysis_requests (user_id, request_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ss_dispatch_sha CHECK (
+        sanitized_image_sha256 REGEXP '^[0-9a-f]{64}$'
+    ),
+    CONSTRAINT chk_ss_dispatch_bytes CHECK (sanitized_image_bytes > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE smart_snap_processing_consents (
+    consent_id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    request_id BIGINT NOT NULL,
+    client_request_id VARCHAR(64) DEFAULT NULL,
+    crop_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    privacy_notice_version VARCHAR(32) NOT NULL DEFAULT '2026-12-v1',
+    consent_purpose VARCHAR(64) NOT NULL DEFAULT 'CLOUD_GEMINI_RECOGNITION',
+    age_18_confirmed TINYINT(1) NOT NULL,
+    crop_preview_confirmed TINYINT(1) NOT NULL,
+    privacy_notice_acknowledged TINYINT(1) NOT NULL,
+    training_consent_separate TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    PRIMARY KEY (consent_id),
+    UNIQUE KEY uq_ss_consent_request (request_id),
+    KEY idx_ss_consent_user_created (user_id, created_at),
+    CONSTRAINT fk_ss_consent_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ss_consent_req FOREIGN KEY (user_id, request_id)
+        REFERENCES smart_snap_analysis_requests (user_id, request_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ss_consent_crop_sha CHECK (
+        crop_sha256 REGEXP '^[0-9a-f]{64}$'
+    ),
+    CONSTRAINT chk_ss_consent_flags CHECK (
+        age_18_confirmed = 1 AND crop_preview_confirmed = 1 AND privacy_notice_acknowledged = 1 AND training_consent_separate = 0
+    )
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/

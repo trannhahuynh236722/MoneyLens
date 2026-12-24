@@ -1,0 +1,41 @@
+{
+  "status": "READY_FOR_DATASET_INTAKE",
+  "targets": {
+    "PRODUCT": 12,
+    "RECEIPT": 7,
+    "BARCODE": 6,
+    "BASKET": 3,
+    "NEGATIVE": 2,
+    "GALLERY": 4
+  },
+  "independentHoldout": [],
+  "gallery": [],
+  "splits": [
+    "DEVELOPMENT",
+    "REGRESSION",
+    "CALIBRATION",
+    "INDEPENDENT_HOLDOUT"
+  ],
+  "excludedFromHoldout": [
+    "QA01–QA06",
+    "Real16",
+    "Smart Receipt V3 development/replay images",
+    "SS-05 synthetic scenes",
+    "Any image used to select a threshold or tune recognition"
+  ],
+  "schema": {
+    "id": "photographer-assigned ID",
+    "source": "capture provenance",
+    "captureSession": "session ID",
+    "sourceImageId": "same for crops or derivatives",
+    "rights": "owner confirmation",
+    "sha256": "from intake tool",
+    "sku": "human-verified when relevant",
+    "groundTruth": "human-verified and locked before benchmark",
+    "quality": "lighting, angle, blur, completeness",
+    "expectedBehavior": "human specified",
+    "split": "assigned after review",
+    "galleryOrQuery": "gallery/query",
+    "trainingProvenance": "known / unseen / unknown"
+  }
+}

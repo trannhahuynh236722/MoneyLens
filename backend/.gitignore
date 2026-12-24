@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Version the schema-only fixture used exclusively by the isolated MariaDB QA test.
+!/src/test/resources/qa/mariadb-schema.sql
+
+# Local runtime overrides and secrets (never commit)
+application-local.properties
+application-secret.properties

@@ -1,0 +1,73 @@
+[ {
+  "imageId" : "NEW01",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "e0299f9b-7c13-452d-9725-9844d031909d",
+  "sha256" : "418a15ad061436676d2c333b9a0539a75a70caf75c18d86e3204cf6b9d3f925a",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 17090,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini request timed out"
+}, {
+  "imageId" : "NEW02",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "133f7110-d340-4dfd-ad24-20e2fe062ddf",
+  "sha256" : "9b10fcb0414664d583d17e31cdd688197e25fb95b83adf1df1e64c2f8df790e3",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 8849,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini Free Tier service temporarily unavailable (HTTP 503); falling back to local AI"
+}, {
+  "imageId" : "NEW03",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "dd4b53fd-d966-46b4-88cb-0d4f9e2226d8",
+  "sha256" : "41c7189747b037ba29275eb21c99837d61ed5b1da72d91ecfdafe299e2ecc6b2",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 16478,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini request timed out"
+}, {
+  "imageId" : "NEW04",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "4d3eeb42-c7dc-46d6-90d4-032b96d2e60a",
+  "sha256" : "4387af3ddb2a3ee4f7352fdbca190fb85b207bc6fc88eb92213ffb37a8922745",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 16387,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini request timed out"
+}, {
+  "imageId" : "NEW05",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "6b3932bb-627c-4d5c-84fd-9917693d3a45",
+  "sha256" : "e414129c8ac514432de0da25d0652c4aaffcd906a6df9b52551aebf35a295673",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 4599,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini Free Tier service temporarily unavailable (HTTP 503); falling back to local AI"
+}, {
+  "imageId" : "NEW06",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "338d7b14-5889-4eca-b7b6-5a490e2552c8",
+  "sha256" : "d189624640e42192d6e9dbdebfb2b56beae59253efb936a50d2796a095dc2ddb",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 16120,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini request timed out"
+}, {
+  "imageId" : "NEW07",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "d1bf826f-4b8c-41e8-8afd-e22fcff80a3c",
+  "sha256" : "4e26b83e528dec5dbfbc8abfd3818e10f38d5aa244470cd73f4d2ce6cdf00f5e",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 5391,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini Free Tier service temporarily unavailable (HTTP 503); falling back to local AI"
+}, {
+  "imageId" : "NEW08",
+  "modelId" : "gemini-3.8-flash",
+  "clientRequestId" : "3b4a5973-0e29-4cec-9dce-e03e18cb5f84",
+  "sha256" : "24108d2f34219ddf503cb277f9828558e41a6ef8018082122a77481827a45117",
+  "requestStatus" : "EXCEPTION",
+  "endToEndLatencyMs" : 15987,
+  "errorCode" : "SmartSnapHybridException",
+  "errorMessage" : "Gemini request timed out"
+} ]

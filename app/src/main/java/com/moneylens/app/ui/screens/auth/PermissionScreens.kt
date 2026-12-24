@@ -73,7 +73,7 @@ fun PermissionScreen(kind: PermissionEducation, onBack: () -> Unit, onContinue: 
                 art("783d9.svg", 293f, 371f, 22f)
                 art("da00c.svg", 96f, 387f, 10f)
                 art("a25d8.svg", 282f, 167.5f, 30f, 27.5f)
-                art("1fd69.png", 72f, 182f, 246f, 242f)
+                art("moneylens_buddy_white.png", 72f, 182f, 246f, 242f)
                 label("Cho phép truy cập\nCamera?", 460f, 26f, true)
                 label("Chụp hóa đơn khi bạn cần nhập\ngiao dịch nhanh bằng Camera.", 545f, 14f, muted = true)
                 Surface(slot(25f, 614f, 340f, 75f), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {}

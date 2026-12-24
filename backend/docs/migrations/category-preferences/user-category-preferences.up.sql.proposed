@@ -1,0 +1,27 @@
+-- MVP-05D2A optional additive proposal. Intentionally inert; not executed automatically.
+-- Purpose: Allow per-user default/archive/icon/color overrides for global system categories
+-- (categories.user_id IS NULL) without mutating shared system category rows.
+-- Execute only after preflight, backup, and separate deployment approval.
+/*
+CREATE TABLE user_category_preferences (
+    user_id BIGINT NOT NULL,
+    category_id BIGINT NOT NULL,
+    is_hidden TINYINT(1) NOT NULL DEFAULT 0,
+    is_default_override TINYINT(1) NOT NULL DEFAULT 0,
+    icon_key_override VARCHAR(80) DEFAULT NULL,
+    color_hex_override CHAR(7) DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP(),
+    PRIMARY KEY (user_id, category_id),
+    KEY idx_ucp_category (category_id),
+    CONSTRAINT fk_ucp_user FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT fk_ucp_category FOREIGN KEY (category_id)
+        REFERENCES categories (category_id) ON DELETE CASCADE ON UPDATE RESTRICT,
+    CONSTRAINT chk_ucp_hidden_bool CHECK (is_hidden IN (0, 1)),
+    CONSTRAINT chk_ucp_default_bool CHECK (is_default_override IN (0, 1)),
+    CONSTRAINT chk_ucp_not_hidden_default CHECK (NOT (is_hidden = 1 AND is_default_override = 1)),
+    CONSTRAINT chk_ucp_color_hex CHECK (
+        color_hex_override IS NULL OR color_hex_override REGEXP '^#[0-9A-Fa-f]{6}$')
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+*/

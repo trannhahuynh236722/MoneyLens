@@ -121,29 +121,36 @@ class Group5UiTest {
         screenshot("search-empty")
         search.performTextClearance()
         search.performImeAction()
-        compose.onNodeWithText("Ăn uống", useUnmergedTree = false).performClick()
+        compose.onNodeWithTag("transaction-filter-button").performClick()
+        compose.onNodeWithTag("filter-category-Ăn uống").performScrollTo().performClick()
+        compose.onNodeWithTag("filter-apply-button").performScrollTo().performClick()
         compose.onNodeWithText("Highlands Coffee").assertIsDisplayed()
         compose.onNodeWithText("Grab").assertDoesNotExist()
         screenshot("category-filter")
-        compose.onNodeWithText("Tất cả", substring = false).performClick()
-        compose.onNodeWithTag("type-Thu nhập").performScrollTo().performClick()
+        compose.onNodeWithText("Danh mục: Ăn uống").performClick()
+        compose.onNodeWithTag("transaction-options").performScrollToNode(hasTestTag("type-Thu nhập"))
+        compose.onNodeWithTag("type-Thu nhập").performClick()
         compose.onNodeWithText("Lương tháng").assertIsDisplayed()
         compose.onNodeWithText("Highlands Coffee").assertDoesNotExist()
         screenshot("income-filter")
-        compose.onNodeWithTag("type-Chi tiêu").performScrollTo().performClick()
+        compose.onNodeWithTag("transaction-options").performScrollToNode(hasTestTag("type-Chi tiêu"))
+        compose.onNodeWithTag("type-Chi tiêu").performClick()
         compose.onNodeWithText("Highlands Coffee").assertIsDisplayed()
         compose.onNodeWithText("Lương tháng").assertDoesNotExist()
-        compose.onNodeWithTag("type-Mọi loại").performScrollTo().performClick()
-        compose.onNodeWithTag("transaction-options").performScrollToNode(hasTestTag("transaction-sort"))
-        compose.onNodeWithTag("transaction-sort").performClick()
-        compose.onNodeWithText("Số tiền tăng").performClick()
+        compose.onNodeWithTag("transaction-options").performScrollToNode(hasTestTag("type-Mọi loại"))
+        compose.onNodeWithTag("type-Mọi loại").performClick()
+        compose.onNodeWithTag("transaction-filter-button").performClick()
+        compose.onNodeWithText("Số tiền tăng").performScrollTo().performClick()
+        compose.onNodeWithTag("filter-apply-button").performScrollTo().performClick()
+        compose.onNodeWithTag("view-mode-list").performClick()
         compose.onNodeWithText("Grab").assertIsDisplayed()
         compose.onNodeWithText("Highlands Coffee").assertIsDisplayed()
         assertTrue(compose.onNodeWithText("Grab").fetchSemanticsNode().boundsInRoot.top <
             compose.onNodeWithText("Highlands Coffee").fetchSemanticsNode().boundsInRoot.top)
         for ((order, first) in listOf("Số tiền giảm" to "Lương tháng", "Cũ nhất" to "Lương tháng", "Mới nhất" to "Highlands Coffee")) {
-            compose.onNodeWithTag("transaction-sort").performClick()
-            compose.onNodeWithText(order).performClick()
+            compose.onNodeWithTag("transaction-filter-button").performClick()
+            compose.onNodeWithText(order).performScrollTo().performClick()
+            compose.onNodeWithTag("filter-apply-button").performScrollTo().performClick()
             compose.onNodeWithTag("transaction-list").performScrollToIndex(0)
             compose.onNodeWithText(first).assertIsDisplayed()
             assertTrue("Expected first row for $order",
@@ -154,6 +161,50 @@ class Group5UiTest {
         compose.onNodeWithText("Highlands Coffee").assertIsDisplayed()
         compose.onNodeWithText("-" + com.moneylens.app.ui.screens.transaction.components.formatVnd(85000)).assertExists()
         compose.onNodeWithTag("transaction-search").assertDoesNotExist()
+    }
+
+    @Test fun scrolledTransactionListResetsToTopWhenSortOrFilterChanges() {
+        seed()
+        runBlocking {
+            val tx = TransactionStore(fixture).apply { load() }
+            val today = java.time.LocalDate.now()
+            val expense = com.moneylens.app.ui.screens.transaction.TransactionTypeUi.EXPENSE
+            for (i in 1..8) {
+                val item = com.moneylens.app.ui.screens.transaction.TransactionUi(
+                    id = 200L + i,
+                    title = "Chi tiêu phụ $i",
+                    category = "Ăn uống",
+                    amount = 200_000L + i * 10_000L,
+                    type = expense,
+                    dateLabel = today.minusDays(2).format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+                    time = "11:00",
+                    iconKey = "food"
+                )
+                assertTrue(tx.insertNewTransaction(item) is TransactionSaveResult.Inserted)
+            }
+        }
+        launch("transactions")
+
+        // Scroll far down the list so the top items leave the viewport
+        compose.onNodeWithTag("transaction-list").performScrollToNode(hasText("Lương tháng"))
+        compose.onNodeWithText("Lương tháng").assertIsDisplayed()
+
+        // Switching sort must automatically bring the new index-0 item ("Grab", 70k) into view
+        compose.onNodeWithTag("transaction-filter-button").performClick()
+        compose.onNodeWithText("Số tiền tăng").performScrollTo().performClick()
+        compose.onNodeWithTag("filter-apply-button").performScrollTo().performClick()
+        compose.onNodeWithText("Grab").assertIsDisplayed()
+        assertTrue(
+            compose.onNodeWithText("Grab").fetchSemanticsNode().boundsInRoot.top >=
+                compose.onNodeWithTag("transaction-list").fetchSemanticsNode().boundsInRoot.top
+        )
+
+        // Scroll down again, then change category filter -> must also reset to top
+        compose.onNodeWithTag("transaction-list").performScrollToIndex(7)
+        compose.onNodeWithTag("transaction-filter-button").performClick()
+        compose.onNodeWithTag("filter-category-Ăn uống").performScrollTo().performClick()
+        compose.onNodeWithTag("filter-apply-button").performScrollTo().performClick()
+        compose.onNodeWithText("Highlands Coffee").assertIsDisplayed()
     }
 
     @Test fun quickCategoryEnforcesFiveAndPersistsSelection() {
@@ -209,7 +260,7 @@ class Group5UiTest {
             compose.onNodeWithText("Chưa có giao dịch").assertIsDisplayed()
             screenshot("empty-home-${night}-${font}")
             tab("Giao dịch").performClick()
-            compose.onNodeWithText("Chưa có giao dịch").assertIsDisplayed()
+            compose.onNodeWithText("Chưa có giao dịch").performScrollTo().assertIsDisplayed()
             screenshot("empty-transactions-${night}-${font}")
             tab("Thống kê").performClick()
             for (label in listOf("Tháng", "Quý", "Năm")) {
